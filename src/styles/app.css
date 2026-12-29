@@ -1,0 +1,21 @@
+/* Master Stylesheet Entry — Loaded directly in <head> to guarantee zero FOUC on reload
+   while keeping every section and component stylesheet modular for GitHub readability. */
+
+@import './tokens.css';
+@import './base.css';
+
+/* Shared UI Components */
+@import '../components/AmbientMotionCanvas.css';
+@import '../components/InteractiveCursor.css';
+@import '../components/ScrollProgressUI.css';
+
+/* Dedicated Portfolio Sections (Top-to-Bottom Page Order) */
+@import '../sections/Header/Header.css';
+@import '../sections/Hero/HeroSection.css';
+@import '../sections/About/AboutSection.css';
+@import '../sections/Approach/ApproachSection.css';
+@import '../sections/Skills/SkillsSection.css';
+@import '../sections/Roadmap/RoadmapSection.css';
+@import '../sections/Projects/ProjectsSection.css';
+@import '../sections/Connect/ConnectSection.css';
+@import '../sections/Footer/FooterSection.css';

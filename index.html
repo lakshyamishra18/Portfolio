@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071936" />
+    <meta name="color-scheme" content="dark light" />
+    <!-- Pre-Paint Theme & Critical Background Lock (Eliminates black #121212 / unstyled flash on reload) -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('lakshya-theme');
+          var mode = saved === 'light' ? 'light' : 'dark';
+          document.documentElement.dataset.theme = mode;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', mode === 'light' ? '#e3ecff' : '#071936');
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background-color: #071936;
+        color: #ffffff;
+        font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      html[data-theme='light'],
+      html[data-theme='light'] body {
+        background-color: #e3ecff;
+        color: #060d26;
+      }
+    </style>
+
+    <!-- Local Variable Font Preload & Render-Blocking Master Stylesheet (Zero FOUC) -->
+    <link rel="preload" href="/assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/styles/app.css" />
+
+    <!-- Primary SEO Metadata -->
+    <title>Lakshya Mishra — B.Tech CSE (AI) Student &amp; Web Developer</title>
+    <meta
+      name="description"
+      content="Official portfolio of Lakshya Mishra (lakshya.dev), B.Tech CSE (AI) student at GLA University building React, TypeScript, Figma UI, Java DSA &amp; Python projects."
+    />
+    <meta name="author" content="Lakshya Mishra" />
+    <meta name="creator" content="Lakshya Mishra" />
+    <meta name="publisher" content="Lakshya Mishra" />
+    <meta
+      name="keywords"
+      content="Lakshya Mishra, Lakshya Mishra portfolio, lakshya.dev, lakshyamishra18, Laksh_ya18, laksh_ya18, Lakshya Mishra GLA University, B.Tech CSE AI, Web Developer India, React TypeScript Developer, Java DSA, Python AI, Figma UI Designer, Mathura Uttar Pradesh"
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta
+      name="googlebot"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+
+    <!-- Geographic & Local SEO Metadata -->
+    <meta name="geo.region" content="IN-UP" />
+    <meta name="geo.placename" content="Mathura, Uttar Pradesh, India" />
+    <meta name="geo.position" content="27.6057;77.5933" />
+    <meta name="ICBM" content="27.6057, 77.5933" />
+
+    <!-- OpenGraph Social Card -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Lakshya Mishra — lakshya.dev" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="Lakshya Mishra — B.Tech CSE (AI) Student &amp; Web Developer" />
+    <meta
+      property="og:description"
+      content="Official portfolio of Lakshya Mishra (lakshya.dev), B.Tech CSE (AI) student at GLA University building React, TypeScript, Figma UI, Java DSA &amp; Python projects."
+    />
+    <meta property="og:image" content="/assets/portfolio-full-dark.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+    <meta property="og:image:alt" content="Lakshya Mishra — Interactive Dual-Theme Web Developer Portfolio" />
+    <meta property="profile:first_name" content="Lakshya" />
+    <meta property="profile:last_name" content="Mishra" />
+    <meta property="profile:username" content="lakshyamishra18" />
+
+    <!-- Twitter / X Social Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lakshya Mishra — B.Tech CSE (AI) Student &amp; Web Developer" />
+    <meta
+      name="twitter:description"
+      content="Official portfolio of Lakshya Mishra (lakshya.dev), B.Tech CSE (AI) student at GLA University building React, TypeScript, Figma UI, Java DSA &amp; Python projects."
+    />
+    <meta name="twitter:image" content="/assets/portfolio-full-dark.jpg" />
+    <meta name="twitter:image:alt" content="Lakshya Mishra — Portfolio preview" />
+
+    <!-- Identity Graph & IndieWeb Verification Links -->
+    <link rel="me" href="https://github.com/lakshyamishra18" />
+    <link rel="me" href="https://www.linkedin.com/in/lakshya-mishra-53b80b434/" />
+    <link rel="me" href="https://leetcode.com/u/Laksh_ya18/" />
+    <link rel="me" href="https://codeforces.com/profile/laksh_ya18" />
+
+    <!-- Generative Engine Optimization (GEO) LLM Discovery Links -->
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Lakshya Mishra — Structured AI &amp; LLM Summary" />
+    <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Lakshya Mishra — Complete AI &amp; LLM Knowledge Profile" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any" />
+
+    <!-- Dynamic Canonical & OpenGraph URL Resolution -->
+    <script>
+      (function () {
+        try {
+          var canonicalUrl = window.location.origin + window.location.pathname;
+          var link = document.createElement('link');
+          link.rel = 'canonical';
+          link.href = canonicalUrl;
+          document.head.appendChild(link);
+
+          var ogUrl = document.createElement('meta');
+          ogUrl.setAttribute('property', 'og:url');
+          ogUrl.content = canonicalUrl;
+          document.head.appendChild(ogUrl);
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Rich Multi-Entity Schema.org JSON-LD (SEO + GEO Knowledge Graph) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "#website",
+            "name": "Lakshya Mishra — lakshya.dev",
+            "alternateName": ["lakshya.dev", "Lakshya Mishra Portfolio"],
+            "description": "Official personal portfolio and engineering showcase of Lakshya Mishra, B.Tech CSE (AI) student at GLA University.",
+            "inLanguage": "en",
+            "publisher": { "@id": "#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "#person",
+            "name": "Lakshya Mishra",
+            "givenName": "Lakshya",
+            "familyName": "Mishra",
+            "alternateName": ["lakshya.dev", "lakshyamishra18", "Laksh_ya18", "laksh_ya18"],
+            "image": "/assets/portfolio-full-dark.jpg",
+            "description": "Lakshya Mishra is a first-year B.Tech Computer Science and Engineering (Artificial Intelligence) undergraduate at GLA University, Mathura, Uttar Pradesh, India (Class of 2029). He builds responsive web applications with React and TypeScript, designs dual-theme UI systems in Figma, solves Data Structures & Algorithms problems in Java, and studies Python for AI.",
+            "jobTitle": "B.Tech CSE (AI) Student & Web Developer",
+            "hasOccupation": {
+              "@type": "Occupation",
+              "name": "Web Developer & Computer Science (AI) Student",
+              "skills": "React, TypeScript, HTML5, CSS3, JavaScript, Java, Data Structures and Algorithms, Python, Figma, Git, GitHub"
+            },
+            "nationality": {
+              "@type": "Country",
+              "name": "India"
+            },
+            "homeLocation": {
+              "@type": "Place",
+              "name": "Mathura, Uttar Pradesh, India",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Mathura",
+                "addressRegion": "Uttar Pradesh",
+                "addressCountry": "IN"
+              }
+            },
+            "affiliation": {
+              "@type": "CollegeOrUniversity",
+              "name": "GLA University",
+              "sameAs": "https://www.gla.ac.in/",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Mathura",
+                "addressRegion": "Uttar Pradesh",
+                "addressCountry": "IN"
+              }
+            },
+            "knowsLanguage": ["English", "Hindi"],
+            "knowsAbout": [
+              "React",
+              "TypeScript",
+              "HTML5",
+              "CSS3",
+              "JavaScript",
+              "Java",
+              "Data Structures and Algorithms",
+              "Competitive Programming",
+              "Python",
+              "Artificial Intelligence",
+              "Figma",
+              "UI/UX Design Systems",
+              "Responsive Web Design",
+              "Git and GitHub"
+            ],
+            "sameAs": [
+              "https://github.com/lakshyamishra18",
+              "https://www.linkedin.com/in/lakshya-mishra-53b80b434/",
+              "https://leetcode.com/u/Laksh_ya18/",
+              "https://codeforces.com/profile/laksh_ya18"
+            ]
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "#profilepage",
+            "name": "Lakshya Mishra — B.Tech CSE (AI) Student & Web Developer",
+            "description": "Official portfolio of Lakshya Mishra showcasing web engineering projects, Java/DSA and Python foundations, Figma UI systems, learning roadmap, and direct contact.",
+            "inLanguage": "en",
+            "dateCreated": "2026-01-01",
+            "dateModified": "2026-12-19",
+            "isPartOf": { "@id": "#website" },
+            "mainEntity": { "@id": "#person" }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "#portfolio-webapp",
+            "name": "lakshya.dev — Lakshya Mishra Portfolio",
+            "applicationCategory": "PortfolioApplication",
+            "operatingSystem": "All",
+            "description": "Interactive dual-theme developer portfolio engineered in React and TypeScript from a custom Figma design system, featuring Dark/Light transitions, an interactive 50/50 theme comparator, fluid code constellation canvas, and Formspree inbox integration.",
+            "author": { "@id": "#person" },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "#portfolio-project",
+            "name": "lakshya.dev — Personal Portfolio",
+            "description": "Personal portfolio website designed from scratch in Figma and built with React, TypeScript, Vite, and Tailwind CSS.",
+            "author": { "@id": "#person" },
+            "programmingLanguage": ["React", "TypeScript", "Vite", "Tailwind CSS"],
+            "codeRepository": "https://github.com/lakshyamishra18"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "#breadcrumbs",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "/#top" },
+              { "@type": "ListItem", "position": 2, "name": "About Lakshya Mishra", "item": "/#about" },
+              { "@type": "ListItem", "position": 3, "name": "Technical Skills", "item": "/#skills" },
+              { "@type": "ListItem", "position": 4, "name": "Learning Roadmap", "item": "/#roadmap" },
+              { "@type": "ListItem", "position": 5, "name": "Projects", "item": "/#projects" },
+              { "@type": "ListItem", "position": 6, "name": "Connect", "item": "/#connect" }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Who is Lakshya Mishra?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Lakshya Mishra (online as lakshya.dev and lakshyamishra18) is a first-year B.Tech Computer Science and Engineering (Artificial Intelligence) student at GLA University (Class of 2029) in Mathura, Uttar Pradesh, India. He focuses on responsive React and TypeScript web engineering, Figma UI design systems, Java with Data Structures & Algorithms, and Python for AI."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where does Lakshya Mishra study?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Lakshya Mishra is pursuing a B.Tech degree in Computer Science and Engineering with a specialization in Artificial Intelligence (Class of 2029) at GLA University in Mathura, Uttar Pradesh, India."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What technologies and programming languages does Lakshya Mishra know?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Lakshya Mishra works with React, TypeScript, HTML5, CSS3, JavaScript, SVG, HTML5 Canvas, and Figma for front-end UI engineering; Java, Data Structures & Algorithms (DSA), and Python for core programming and AI foundations; and Git and GitHub for version control."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What projects has Lakshya Mishra built?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Lakshya Mishra designed and engineered lakshya.dev, a live dual-theme personal portfolio built from a custom Figma design system using React, TypeScript, CSS3, HTML5 Canvas, SVG, and Formspree—featuring synchronized Dark and Light themes, an interactive 50/50 theme comparison slider, and responsive mobile navigation."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I contact or find Lakshya Mishra online?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You can contact Lakshya Mishra directly through the contact form on lakshya.dev or connect via GitHub (github.com/lakshyamishra18), LinkedIn (linkedin.com/in/lakshya-mishra-53b80b434), LeetCode (leetcode.com/u/Laksh_ya18), and Codeforces (codeforces.com/profile/laksh_ya18)."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!-- Safe fetch getter/setter shim -->
+    <script>
+      (function () {
+        try {
+          var desc = Object.getOwnPropertyDescriptor(window, 'fetch') || Object.getOwnPropertyDescriptor(Window.prototype, 'fetch');
+          if (desc && (!desc.writable || !desc.set)) {
+            var currentFetch = window.fetch.bind(window);
+            Object.defineProperty(window, 'fetch', {
+              configurable: true,
+              enumerable: true,
+              get: function () {
+                return currentFetch;
+              },
+              set: function (fn) {
+                currentFetch = fn;
+              }
+            });
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- Zero-JS Semantic Fallback for Non-JS Search, AEO & GEO Crawlers (Never flashes to JS users) -->
+    <noscript>
+      <main class="noscript-note">
+        <header>
+          <h1>Lakshya Mishra — B.Tech CSE (AI) Student &amp; Web Developer</h1>
+          <p>
+            Official portfolio of Lakshya Mishra (lakshya.dev), a first-year B.Tech Computer Science
+            and Engineering (Artificial Intelligence) undergraduate at GLA University, Mathura, Uttar
+            Pradesh, India (Class of 2029).
+          </p>
+        </header>
+        <section>
+          <h2>About Lakshya Mishra</h2>
+          <p>
+            Lakshya Mishra takes systems apart from first principles and translates clarity into
+            responsive web interfaces and dependable code—bridging Figma UI design systems with
+            React, TypeScript, Java Data Structures &amp; Algorithms, and Python.
+          </p>
+        </section>
+        <section>
+          <h2>Technical Skills</h2>
+          <ul>
+            <li>Web Engineering: React, TypeScript, HTML5, CSS3, JavaScript, SVG, HTML5 Canvas</li>
+            <li>Programming &amp; Algorithms: Java, Data Structures &amp; Algorithms (DSA), Python, AI Foundations</li>
+            <li>Design &amp; Workflow: Figma, Dual-Theme UI Systems, Responsive Design, Git, GitHub</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Featured Project — lakshya.dev</h2>
+          <p>
+            Interactive dual-theme personal portfolio designed in Figma and engineered in React &amp;
+            TypeScript with radial Dark/Light theme switching, a 50/50 theme comparator, ambient
+            celestial canvas, and direct Formspree contact.
+          </p>
+        </section>
+        <section>
+          <h2>Verified Profiles</h2>
+          <ul>
+            <li><a href="https://github.com/lakshyamishra18">GitHub — lakshyamishra18</a></li>
+            <li><a href="https://www.linkedin.com/in/lakshya-mishra-53b80b434/">LinkedIn — Lakshya Mishra</a></li>
+            <li><a href="https://leetcode.com/u/Laksh_ya18/">LeetCode — Laksh_ya18</a></li>
+            <li><a href="https://codeforces.com/profile/laksh_ya18">Codeforces — laksh_ya18</a></li>
+          </ul>
+        </section>
+      </main>
+    </noscript>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

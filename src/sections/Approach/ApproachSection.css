@@ -1,0 +1,674 @@
+/* Approach ("How I Learn") Section — Pipeline Track & 3-Step Cards */
+
+.learning-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.learning-step>img {
+  width: 100%;
+  height: 120px;
+  object-fit: contain;
+}
+
+.learning-step h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  border-top: 1px solid var(--rule);
+  padding-top: 19px;
+  margin-top: 16px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 29px;
+  letter-spacing: -.6px;
+}
+
+.learning-step h3 span {
+  flex: 0 0 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 15px;
+}
+
+.learning-step>p {
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 28px;
+}
+
+@media (min-width:1320px) {
+  .approach .section-intro {
+    min-height: 96px;
+  }
+}
+
+@media (max-width:1100px) {
+  .learning-step h3 {
+    font-size: 21px;
+    line-height: 27px;
+  }
+}
+
+@media (max-width:800px) {
+  .learning-grid {
+    gap: 20px;
+  }
+
+  .learning-step h3 {
+    font-size: 19px;
+    line-height: 25px;
+    gap: 8px;
+  }
+
+  .learning-step h3 span {
+    flex-basis: 14px;
+  }
+
+  .learning-step>p {
+    font-size: 14px;
+    line-height: 25px;
+  }
+}
+
+@media (max-width:600px) {
+  .learning-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-top: 28px;
+  }
+
+  .learning-step>img {
+    width: 100%;
+    height: 100px;
+  }
+
+  .learning-step h3 {
+    font-size: 23px;
+    line-height: 29px;
+    gap: 14px;
+    margin-top: 12px;
+    padding-top: 16px;
+  }
+
+  .learning-step>p {
+    font-size: 15px;
+    line-height: 27px;
+    margin-top: 12px;
+  }
+}
+
+.learning-icon {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  color: var(--text);
+}
+
+.learning-icon svg {
+  width: 48px;
+  height: 48px;
+  padding: 3px;
+}
+
+.learning-step h3 {
+  margin-top: 20px;
+}
+
+.learning-step {
+  display: grid;
+  grid-template-columns: 48px minmax(0,1fr);
+  column-gap: 16px;
+  align-content: start;
+  position: relative;
+}
+
+.learning-step .learning-icon {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 48px;
+  height: 48px;
+  margin-top: 4px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--skill);
+  justify-content: center;
+}
+
+.learning-step .learning-icon svg {
+  width: 38px;
+  height: 38px;
+  padding: 3px;
+}
+
+.learning-step h3 {
+  grid-column: 2;
+  grid-row: 1;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 21px;
+  line-height: 28px;
+  letter-spacing: -.4px;
+  min-height: 56px;
+}
+
+.learning-step h3 span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 1px;
+}
+
+.learning-step>p {
+  grid-column: 2;
+  grid-row: 2;
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 27px;
+}
+
+@media (max-width:600px) {
+  .learning-grid {
+    gap: 28px;
+  }
+
+  .learning-step h3 {
+    font-size: 21px;
+    min-height: 0;
+  }
+
+  .learning-step:not(:last-child):after {
+    content: '';
+    position: absolute;
+    left: 24px;
+    top: 60px;
+    bottom: -20px;
+    width: 1px;
+    background: var(--rule);
+  }
+}
+
+.learning-grid {
+  perspective: 1100px;
+}
+
+.learning-step {
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--skill);
+  box-shadow: var(--card-shadow), inset 0 0 0 1px var(--skill-outline);
+  overflow: hidden;
+  transition: transform 0.22s var(--ease-out-custom),
+    box-shadow 0.22s var(--ease-out-custom),
+    filter 0.22s var(--ease-out-custom);
+}
+
+.learning-step::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient);
+  opacity: 0.9;
+  transform: scaleX(0.45);
+  transform-origin: left center;
+  will-change: transform;
+  transition: transform 0.24s var(--ease-in-out-custom), opacity 0.2s var(--ease-out-custom);
+}
+
+.learning-step .learning-icon {
+  background: var(--gradient);
+  color: var(--text);
+  border-color: var(--skill-outline);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+  will-change: transform;
+  transition: transform 0.22s var(--ease-in-out-custom),
+    box-shadow 0.22s var(--ease-out-custom),
+    border-color 0.22s var(--ease-out-custom);
+}
+
+.learning-step h3,
+.learning-step > p {
+  will-change: transform;
+  transition: transform 0.22s var(--ease-in-out-custom);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .learning-step:hover {
+    filter: brightness(1.05);
+    box-shadow: var(--card-hover-shadow), inset 0 0 0 1px var(--focus);
+  }
+
+  .learning-step:hover::before {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  .learning-step:hover h3,
+  .learning-step:hover > p {
+    transform: translate3d(0, -3px, 12px);
+  }
+
+  .learning-step:hover .learning-icon {
+    animation: arc-travel-peak 0.24s var(--ease-in-out-custom) forwards;
+    border-color: var(--focus);
+  }
+}
+
+.learning-step .learning-icon {
+  animation: icon-zero-gravity 4.4s ease-in-out infinite;
+  animation-delay: calc(var(--float-idx, 0) * 0.55s);
+}
+
+.learning-stepper-track {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--rule) 32%, transparent);
+  margin-top: 28px;
+  margin-bottom: -16px;
+  overflow: hidden;
+}
+
+.learning-stepper-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--gradient);
+  transform-origin: left center;
+  transition: transform 0.24s var(--ease-in-out-custom);
+}
+
+.learning-step {
+  cursor: pointer;
+}
+
+.learning-step.is-step-active {
+  box-shadow: var(--card-hover-shadow), inset 0 0 0 1.5px var(--focus);
+}
+
+.learning-step.is-step-active::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.learning-step-takeaway {
+  grid-column: 1 / -1;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--rule);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 18px;
+  font-weight: 600;
+  opacity: 0.88;
+}
+
+.learning-step {
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.learning-step h3 {
+  min-height: 0;
+  padding-top: 6px;
+}
+
+.learning-stepper-track {
+  margin-top: 20px;
+}
+
+.learning-grid {
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.learning-step {
+  padding: 20px;
+}
+
+.learning-step h3 {
+  font-size: 19px;
+  line-height: 25px;
+}
+
+.learning-step p {
+  font-size: 14.5px;
+  line-height: 23px;
+  margin-top: 8px;
+}
+
+.learning-step-takeaway {
+  margin-top: 12px;
+  padding-top: 10px;
+  font-size: 12.5px;
+}
+
+.learning-step::before,
+.learning-step:hover::before,
+.learning-step.is-step-active::before,
+.learning-stepper-track {
+  display: none !important;
+  content: none !important;
+  opacity: 0 !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .learning-step:hover {
+    filter: none !important;
+    box-shadow: var(--card-hover-shadow), inset 0 0 0 1px var(--focus);
+  }
+
+  .learning-step:hover h3,
+  .learning-step:hover > p {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+.learning-step .learning-icon {
+  animation: none !important;
+  will-change: auto;
+}
+
+.learning-step {
+  will-change: auto;
+}
+
+.approach-pipeline-track {
+  display: none;
+}
+
+@media (min-width: 1101px) {
+  .approach-pipeline-track {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 16px;
+    margin-top: 28px;
+    margin-bottom: -10px;
+    padding-inline: 16.5%;
+  }
+
+  .approach-pipeline-track::before {
+    content: '';
+    position: absolute;
+    left: 16.5%;
+    right: 16.5%;
+    top: 50%;
+    height: 2px;
+    transform: translateY(-50%);
+    background: color-mix(in srgb, var(--rule) 32%, transparent);
+    border-radius: 999px;
+  }
+
+  .approach-pipeline-fill {
+    position: absolute;
+    left: 16.5%;
+    right: 16.5%;
+    top: 50%;
+    height: 2px;
+    transform: translateY(-50%) scaleX(0.18);
+    transform-origin: left center;
+    background: var(--focus);
+    box-shadow: 0 0 10px var(--focus-ring);
+    border-radius: 999px;
+  }
+
+  .approach-pipeline-node {
+    position: relative;
+    z-index: 2;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--page);
+    border: 2px solid var(--focus);
+    transform: scale(calc(0.86 + var(--node-energy, 0.5) * 0.28));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--page) 85%, transparent),
+      0 0 calc(var(--node-energy, 0.5) * 12px) var(--focus);
+  }
+}
+
+.learning-step {
+  position: relative;
+}
+
+.learning-step .learning-icon {
+  box-shadow: 0 0 calc(var(--step-energy, 0.5) * 14px) -2px color-mix(in srgb, var(--focus) 45%, transparent);
+}
+
+.approach-active-indicator {
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 2.5px;
+  border-radius: 0 0 4px 4px;
+  background: var(--focus);
+  box-shadow: 0 0 12px var(--focus-ring);
+  pointer-events: none;
+  z-index: 4;
+}
+
+@media (min-width: 1101px) {
+  .learning-grid {
+    gap: 20px;
+    margin-top: 28px;
+  }
+}
+
+@media (min-width: 1101px) {
+  .learning-step {
+    transform: perspective(1200px)
+      translate3d(0, var(--s-ty, 0px), 0)
+      rotateX(var(--s-rx, 0deg))
+      scale(var(--s-sc, 1)) !important;
+    transition: box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.22s ease,
+      opacity 0.22s ease;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .learning-step:hover {
+    border-color: color-mix(in srgb, var(--focus) 68%, transparent);
+    box-shadow: var(--card-hover-shadow), inset 0 0 0 1px color-mix(in srgb, var(--focus) 72%, transparent);
+  }
+}
+
+@media (max-width: 1100px) {
+  .learning-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    overflow-y: visible;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 12px;
+    margin-top: 22px;
+    padding: 6px 2px 10px;
+    scrollbar-width: none;
+  }
+
+  .learning-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .learning-step {
+    flex: 0 0 min(83%, 312px);
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    border-radius: 18px;
+    padding: 20px 18px;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.24s ease,
+      border-color 0.24s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .learning-step {
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .learning-step .learning-icon {
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    border-radius: 12px;
+  }
+
+  .learning-step h3,
+  .learning-step p,
+  .learning-step .learning-step-takeaway {
+    margin: 0;
+    width: 100%;
+  }
+
+  .learning-step .learning-step-takeaway {
+    margin-top: auto;
+    padding-top: 12px;
+  }
+
+  .learning-step.is-step-active {
+    box-shadow: 0 18px 34px -16px rgba(2, 8, 24, 0.58),
+      inset 0 0 0 1px color-mix(in srgb, var(--focus) 70%, transparent);
+  }
+
+  :root[data-theme="light"] .learning-step.is-step-active {
+    box-shadow: 0 16px 30px -16px rgba(11, 28, 82, 0.24),
+      inset 0 0 0 1px color-mix(in srgb, var(--focus) 75%, transparent);
+  }
+
+  .learning-step h3 {
+    font-size: 18px;
+    line-height: 1.28;
+  }
+
+  .learning-step p {
+    font-size: 14px;
+    line-height: 1.58;
+  }
+
+  .learning-step:active {
+    transform: scale(0.968);
+  }
+}
+
+@media (min-width: 601px) and (max-width: 1100px) {
+  .learning-grid {
+    gap: 16px;
+    margin-top: 26px;
+    padding: 8px 4px 12px;
+  }
+
+  .learning-step {
+    flex: 0 0 min(56%, 392px);
+    padding: 24px 22px;
+    border-radius: 20px;
+  }
+
+  .learning-step h3 {
+    font-size: 19.5px;
+  }
+
+  .learning-step p {
+    font-size: 14.8px;
+    line-height: 1.62;
+  }
+}
+
+.approach-pipeline-node {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--page) 85%, transparent) !important;
+}
+
+.learning-step .learning-icon {
+  box-shadow: none !important;
+}
+
+.learning-step {
+  transition: border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease !important;
+}
+
+@media (min-width: 1101px) {
+  .learning-step {
+    transform: translate3d(0, var(--s-ty, 0px), 0) !important;
+  }
+}
+
+.learning-step,
+.learning-icon {
+  will-change: auto !important;
+}
+
+.learning-step {
+  position: relative;
+  background: var(--polish-glass-bg) !important;
+  border: 1px solid var(--polish-glass-border) !important;
+  box-shadow: var(--polish-glass-shadow) !important;
+  border-radius: 20px !important;
+  overflow: hidden;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    box-shadow 0.24s ease,
+    background 0.24s ease,
+    opacity 0.22s ease !important;
+}
+
+.learning-step:hover {
+  border-color: var(--polish-glass-border-hover) !important;
+  box-shadow: var(--polish-glass-shadow-hover) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .learning-step:hover {
+    transform: translate3d(0, calc(var(--s-ty, 0px) - 3px), 0) !important;
+  }
+}
+
+.learning-step .learning-icon {
+  background: var(--polish-accent-soft) !important;
+  border: 1px solid var(--polish-accent-border) !important;
+  color: var(--polish-accent) !important;
+  box-shadow: var(--polish-glass-highlight) !important;
+}
+
+.approach-pipeline-fill {
+  background: linear-gradient(90deg, var(--polish-accent), rgba(165, 215, 255, 0.9)) !important;
+}
+
+.approach-pipeline-node {
+  border-color: var(--polish-accent) !important;
+}
+
+.learning-step.is-step-active {
+  border-color: var(--polish-accent-border) !important;
+}
+
+.learning-step-takeaway {
+  border-top: 1px solid var(--polish-glass-border) !important;
+  color: var(--polish-subtle) !important;
+  font-size: 13px !important;
+}
