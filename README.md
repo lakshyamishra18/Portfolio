@@ -59,6 +59,3 @@ npm test
 - GitHub: https://github.com/lakshyamishra18
 - LinkedIn: https://www.linkedin.com/in/lakshya-mishra-53b80b434/
 - LeetCode: https://leetcode.com/u/Laksh_ya18/
-
-## Note
-Built with help from AI tools as part of my learning journey.

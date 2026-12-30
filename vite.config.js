@@ -48,7 +48,7 @@ export default defineConfig(() => {
           './src/hooks/**/*.js',
         ],
       },
-      // HMR is disabled in AI Studio via DISABLE_HMR env var.
+      // DISABLE_HMR controls hot module replacement.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
