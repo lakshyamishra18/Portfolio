@@ -4,10 +4,7 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
-    "checkJs": false,
-    "paths": {
-      "@/*": ["./*"]
-    }
+    "checkJs": false
   },
   "include": ["src"],
   "exclude": ["node_modules", "dist"]

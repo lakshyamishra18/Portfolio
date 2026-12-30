@@ -1,18 +1,15 @@
 export const EASE_OUT = [0.16, 1, 0.3, 1];
 
-let spotlightRaf = 0;
+let pendingFrame = 0;
 
-/**
- * Lightweight rAF-throttled cursor radial spotlight coordinate tracker
- * for `.sheen-card` surfaces across all portfolio sections.
- */
+// Read the pointer position once per frame, even during fast mouse movement.
 export const handleCardPointerMove = (e) => {
   const target = e.currentTarget;
   const clientX = e.clientX;
   const clientY = e.clientY;
-  if (spotlightRaf) return;
-  spotlightRaf = requestAnimationFrame(() => {
-    spotlightRaf = 0;
+  if (pendingFrame) return;
+  pendingFrame = requestAnimationFrame(() => {
+    pendingFrame = 0;
     const rect = target.getBoundingClientRect();
     const localX = clientX - rect.left;
     const localY = clientY - rect.top;

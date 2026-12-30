@@ -1,0 +1,199 @@
+/* Orbit animation and portrait frame */
+
+@keyframes orbit-spin-clockwise {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-spin-counter {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes orbit-outer-arc-flow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes orbit-outer-arc-flow-reverse {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.identity-3d-wrap {
+  perspective: 1100px;
+  will-change: transform;
+}
+
+.identity {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transform: rotateX(var(--orbit-rot-x, 0deg)) rotateY(var(--orbit-rot-y, 0deg));
+  transition: transform 0.22s var(--ease-out-custom);
+}
+
+.identity::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 74%;
+  height: 74%;
+  transform: translate(-50%, -50%) translateZ(-20px);
+  border-radius: 50%;
+  background: var(--orbit-aura);
+  filter: blur(24px);
+  pointer-events: none;
+  z-index: 0;
+  transition:
+    transform 0.26s var(--ease-out-custom),
+    opacity 0.26s var(--ease-out-custom);
+}
+
+.orbit-art {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  animation: identity-gentle-float 6.5s ease-in-out infinite;
+}
+
+.orbit-art .orbit-outer-arc-stream {
+  animation: orbit-outer-arc-flow 5.5s linear infinite;
+}
+
+.orbit-art .orbit-outer-arc-stream-reverse {
+  animation: orbit-outer-arc-flow-reverse 6.2s linear infinite;
+}
+
+.orbit-art .orbit-outermost-spin {
+  transform-origin: 1010px 369px;
+  will-change: transform;
+  animation: orbit-spin-clockwise 26s linear infinite;
+}
+
+.orbit-art .orbit-ring-spin-reverse {
+  transform-origin: 1010px 369px;
+  will-change: transform;
+  animation: orbit-spin-counter 20s linear infinite;
+}
+
+.orbit-art .orbit-ring-spin-slow {
+  transform-origin: 1010px 369px;
+  will-change: transform;
+  animation: orbit-spin-clockwise 32s linear infinite;
+}
+
+.orbit-art .orbit-core-sphere {
+  animation: core-sphere-glow 4.8s ease-in-out infinite;
+}
+
+.orbit-art .orbit-satellite-pulse {
+  transform-origin: 1166px 280px;
+  will-change: transform, filter;
+  animation: satellite-beacon-pulse 2.8s ease-in-out infinite;
+}
+
+.orbit-caption {
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--orbit-caption-bg);
+  color: var(--text);
+  border: 1px solid var(--skill-outline);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  will-change: transform;
+  transform: translate3d(
+    calc(var(--orbit-shift-x, 0px) * 0.6),
+    calc(var(--orbit-shift-y, 0px) * 0.6),
+    20px
+  );
+  transition:
+    transform 0.22s var(--ease-out-custom),
+    border-color 0.22s var(--ease-out-custom),
+    letter-spacing 0.22s var(--ease-out-custom);
+}
+
+.hero-note {
+  padding-top: 8px;
+  border-top: 1px solid var(--rule);
+}
+
+.hero-note a {
+  position: relative;
+  min-height: 44px;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.hero-note a::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+
+.hero-note a span {
+  display: inline-block;
+  will-change: transform;
+  transition: transform 0.18s var(--ease-in-out-custom);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .identity:hover::before {
+    transform: translate(-50%, -50%) translateZ(-20px) scale(1.14);
+  }
+
+  .identity:hover .orbit-caption {
+    border-color: var(--focus);
+    letter-spacing: 1.4px;
+  }
+
+  .hero-note a:hover {
+    background-color: var(--nav-hover-bg);
+  }
+
+  .hero-note a:hover span {
+    transform: translateY(3px);
+  }
+}
+
+.orbit-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.hero {
+  position: relative;
+}
+
+.hero > .container {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .identity:hover .orbit-caption {
+    border-color: var(--focus);
+    letter-spacing: 1.4px;
+  }
+}

@@ -1,0 +1,271 @@
+/* Orbit highlights, hover and click effects */
+
+.identity.identity--aperture {
+  position: relative;
+}
+
+.identity.identity--aperture::before {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(127, 208, 255, 0.22) 0%,
+    rgba(56, 132, 232, 0.1) 46%,
+    transparent 72%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+:root[data-theme='light'] .identity.identity--aperture::before {
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(96, 148, 246, 0.18) 48%,
+    transparent 72%
+  );
+}
+
+.avatar-aperture {
+  box-shadow:
+    0 0 0 1px rgba(165, 215, 255, 0.34),
+    0 18px 42px -14px rgba(2, 8, 24, 0.68) !important;
+}
+
+:root[data-theme='light'] .avatar-aperture {
+  box-shadow:
+    0 0 0 1px rgba(11, 28, 82, 0.18),
+    0 18px 38px -14px rgba(11, 28, 82, 0.26) !important;
+}
+
+.orbit-caption--centered {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+  font-size: 10.5px !important;
+  letter-spacing: 0.22em !important;
+  color: var(--polish-subtle) !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.orbit-caption--centered::before,
+.orbit-caption--centered::after {
+  content: '';
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.4;
+}
+
+.hero-note {
+  color: var(--polish-subtle) !important;
+  letter-spacing: 0.12em !important;
+  font-size: 11px !important;
+}
+
+.identity.identity--aperture {
+  perspective: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+.orbit-stage .orbit-art {
+  transform: translate3d(
+    calc(var(--orbit-shift-x, 0px) * 0.45),
+    calc(var(--orbit-shift-y, 0px) * 0.45),
+    0
+  ) !important;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.3s ease !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .identity.identity--aperture:hover .orbit-stage .orbit-art {
+    filter: drop-shadow(0 0 14px rgba(125, 211, 252, 0.24));
+  }
+
+  :root[data-theme='light'] .identity.identity--aperture:hover .orbit-stage .orbit-art {
+    filter: drop-shadow(0 0 10px rgba(29, 78, 216, 0.16));
+  }
+}
+
+.orbit-stage .avatar-aperture {
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  margin: auto !important;
+  transform: none !important;
+  transition: box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.orbit-stage .avatar-photo,
+.identity.identity--aperture:hover .avatar-photo {
+  transform: none !important;
+  transition: opacity 0.2s ease !important;
+  image-rendering: auto !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .identity.identity--aperture:hover .avatar-aperture {
+    box-shadow:
+      0 0 0 1.5px rgba(186, 230, 253, 0.62),
+      0 0 26px -6px rgba(125, 211, 252, 0.38),
+      0 18px 42px -14px rgba(2, 8, 24, 0.72) !important;
+  }
+
+  :root[data-theme='light'] .identity.identity--aperture:hover .avatar-aperture {
+    box-shadow:
+      0 0 0 1.5px rgba(29, 78, 216, 0.45),
+      0 0 22px -6px rgba(37, 99, 235, 0.24),
+      0 18px 38px -14px rgba(11, 28, 82, 0.28) !important;
+  }
+}
+
+.orbit-hover-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(61.34% + 8px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  transform: translate3d(-50%, -50%, 0) scale(0.97);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(125, 211, 252, 0.14) 70deg,
+    rgba(224, 242, 254, 0.78) 120deg,
+    transparent 175deg,
+    transparent 230deg,
+    rgba(125, 211, 252, 0.14) 285deg,
+    rgba(224, 242, 254, 0.72) 335deg,
+    transparent 360deg
+  );
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 2px),
+    #000 calc(100% - 0.5px)
+  );
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 0.5px));
+  transition:
+    opacity 0.28s ease,
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme='light'] .orbit-hover-ring {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(29, 78, 216, 0.14) 70deg,
+    rgba(11, 28, 82, 0.62) 120deg,
+    transparent 175deg,
+    transparent 230deg,
+    rgba(29, 78, 216, 0.14) 285deg,
+    rgba(11, 28, 82, 0.56) 335deg,
+    transparent 360deg
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .identity.identity--aperture:hover .orbit-hover-ring {
+    opacity: 1;
+    transform: translate3d(-50%, -50%, 0) scale(1);
+    animation: polish-hover-orbit-spin 6s linear infinite;
+  }
+}
+
+@keyframes polish-hover-orbit-spin {
+  from {
+    transform: translate3d(-50%, -50%, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(-50%, -50%, 0) rotate(360deg);
+  }
+}
+
+.identity.identity--aperture.is-boosted .avatar-aperture {
+  animation: none !important;
+  box-shadow:
+    0 0 0 2px rgba(186, 230, 253, 0.85),
+    0 0 36px -4px rgba(125, 211, 252, 0.52),
+    0 18px 42px -14px rgba(2, 8, 24, 0.72) !important;
+}
+
+.orbit-art .orbit-astrolabe-ticks {
+  transform-origin: 1010px 369px;
+  animation: astrolabe-ticks-spin 64s linear infinite;
+}
+
+.identity.is-boosted .orbit-art .orbit-astrolabe-ticks {
+  animation-duration: 14s;
+}
+
+@keyframes astrolabe-ticks-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-art .orbit-outer-arc-stream {
+  animation: orbit-comet-flow 12s linear infinite !important;
+}
+
+.orbit-art .orbit-outer-arc-stream-reverse {
+  animation: orbit-comet-flow-rev 15s linear infinite !important;
+}
+
+.orbit-art .orbit-meridian-stream {
+  animation: orbit-comet-flow 18s linear infinite !important;
+}
+
+.identity.is-boosted .orbit-art .orbit-outer-arc-stream,
+.identity.is-boosted .orbit-art .orbit-outer-arc-stream-reverse,
+.identity.is-boosted .orbit-art .orbit-meridian-stream {
+  animation-duration: 3.2s !important;
+}
+
+@keyframes orbit-comet-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+
+@keyframes orbit-comet-flow-rev {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 1000;
+  }
+}
+
+.orbit-slingshot-origin {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: auto;
+  width: 61.34%;
+  aspect-ratio: 1 / 1;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.identity.identity--aperture.is-boosted .orbit-stage .orbit-art {
+  filter: drop-shadow(0 0 18px rgba(125, 211, 252, 0.42))
+    drop-shadow(0 0 8px rgba(129, 140, 248, 0.28)) !important;
+}

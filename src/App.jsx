@@ -1,57 +1,44 @@
-import { useCallback, useRef, useState } from 'react';
-import { AmbientMotionCanvas } from './components/AmbientMotionCanvas';
-import { InteractiveCursor } from './components/InteractiveCursor';
-import { FloatingScrollRing, ScrollProgressBar } from './components/ScrollProgressUI';
-import { SectionDivider } from './components/SectionDivider';
-import { useScrollChoreography } from './hooks/useScrollChoreography';
-import { useThemeTransition } from './hooks/useThemeTransition';
-import { AboutSection } from './sections/About/AboutSection';
-import { ApproachSection } from './sections/Approach/ApproachSection';
-import { ConnectSection } from './sections/Connect/ConnectSection';
-import { FooterSection } from './sections/Footer/FooterSection';
-import { Header } from './sections/Header/Header';
-import { HeroSection } from './sections/Hero/HeroSection';
-import { ProjectsSection } from './sections/Projects/ProjectsSection';
-import { RoadmapSection } from './sections/Roadmap/RoadmapSection';
-import { SkillsSection } from './sections/Skills/SkillsSection';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { BackgroundCanvas } from './components/background/BackgroundCanvas.jsx';
+import { InteractiveCursor } from './components/InteractiveCursor.jsx';
+import { ScrollRing, ScrollProgressBar } from './components/ScrollProgress.jsx';
+import { SectionDivider } from './components/SectionDivider.jsx';
+import { useScrollEffects } from './hooks/useScrollEffects.js';
+import { useTheme } from './hooks/useTheme.js';
+import { About } from './sections/About/About.jsx';
+import { Approach } from './sections/Approach/Approach.jsx';
+import { Connect } from './sections/Connect/Connect.jsx';
+import { Footer } from './sections/Footer/Footer.jsx';
+import { Header } from './sections/Header/Header.jsx';
+import { Hero } from './sections/Hero/Hero.jsx';
+import { Projects } from './sections/Projects/Projects.jsx';
+import { Roadmap } from './sections/Roadmap/Roadmap.jsx';
+import { Skills } from './sections/Skills/Skills.jsx';
 
 export default function App() {
-  const { theme, themeSwitching, toggleThemeOpposite } = useThemeTransition();
+  const { theme, themeSwitching, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Shared DOM refs for zero-re-render scroll choreography & direct focus
-  const headerRef = useRef(null);
-  const navRef = useRef(null);
-  const progressBarRef = useRef(null);
-  const ringCircleRef = useRef(null);
-  const ringPctRef = useRef(null);
-  const ringBtnRef = useRef(null);
-  const isRingScrolledRef = useRef(false);
-  const heroCopyRef = useRef(null);
-  const heroParallaxRef = useRef(null);
+  const { headerRef, navRef, heroCopyRef, heroParallaxRef, progressBarRef, ringRefs } =
+    useScrollEffects();
   const nameInputRef = useRef(null);
 
-  useScrollChoreography({
-    headerRef,
-    navRef,
-    progressBarRef,
-    ringCircleRef,
-    ringPctRef,
-    ringBtnRef,
-    isRingScrolledRef,
-    heroCopyRef,
-    heroParallaxRef,
-  });
+  const focusTimer = useRef(null);
+  useEffect(() => () => clearTimeout(focusTimer.current), []);
 
   const focusContactForm = useCallback(() => {
-    const el = document.getElementById('contact-form');
-    el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    window.setTimeout(() => nameInputRef.current?.focus({ preventScroll: true }), 380);
+    const form = document.getElementById('contact-form');
+    form?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    clearTimeout(focusTimer.current);
+    focusTimer.current = window.setTimeout(
+      () => nameInputRef.current?.focus({ preventScroll: true }),
+      380,
+    );
   }, []);
 
   return (
     <div id="top" className="app-shell">
-      <AmbientMotionCanvas theme={theme} />
+      <BackgroundCanvas theme={theme} />
       <InteractiveCursor />
       <ScrollProgressBar progressBarRef={progressBarRef} />
 
@@ -64,7 +51,7 @@ export default function App() {
         navRef={navRef}
         theme={theme}
         themeSwitching={themeSwitching}
-        onToggleTheme={toggleThemeOpposite}
+        onToggleTheme={toggleTheme}
         menuOpen={menuOpen}
         setMenuOpen={setMenuOpen}
       />
@@ -72,46 +59,32 @@ export default function App() {
       <SectionDivider />
 
       <main id="main">
-        <HeroSection
-          theme={theme}
-          heroCopyRef={heroCopyRef}
-          heroParallaxRef={heroParallaxRef}
-        />
+        <Hero theme={theme} heroCopyRef={heroCopyRef} heroParallaxRef={heroParallaxRef} />
         <SectionDivider />
 
-        <AboutSection />
+        <About />
         <SectionDivider />
 
-        <ApproachSection />
+        <Approach />
         <SectionDivider />
 
-        <SkillsSection />
+        <Skills />
         <SectionDivider />
 
-        <RoadmapSection />
+        <Roadmap />
         <SectionDivider />
 
-        <ProjectsSection />
+        <Projects />
         <SectionDivider />
 
-        <ConnectSection nameInputRef={nameInputRef} />
+        <Connect nameInputRef={nameInputRef} />
       </main>
 
       <SectionDivider />
 
-      <FooterSection
-        theme={theme}
-        onToggleTheme={toggleThemeOpposite}
-        onFocusContactForm={focusContactForm}
-      />
+      <Footer theme={theme} onToggleTheme={toggleTheme} onFocusContactForm={focusContactForm} />
 
-      <FloatingScrollRing
-        ringBtnRef={ringBtnRef}
-        ringCircleRef={ringCircleRef}
-        ringPctRef={ringPctRef}
-        isRingScrolledRef={isRingScrolledRef}
-        hidden={menuOpen}
-      />
+      <ScrollRing {...ringRefs} hidden={menuOpen} />
     </div>
   );
 }

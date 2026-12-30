@@ -52,7 +52,11 @@ test('compute3DScrollStage stays completely level inside reading deadzone and ti
   assert.equal(level.translateY, 0);
   assert.equal(level.scale, 1);
 
-  const entering = compute3DScrollStage(0.95, { maxRotateX: 10, maxTranslateY: 20, minScale: 0.95 });
+  const entering = compute3DScrollStage(0.95, {
+    maxRotateX: 10,
+    maxTranslateY: 20,
+    minScale: 0.95,
+  });
   assert.ok(entering.rotateX > 8.5 && entering.rotateX <= 10);
   assert.ok(entering.translateY > 17 && entering.translateY <= 20);
   assert.ok(entering.scale >= 0.95 && entering.scale < 0.96);

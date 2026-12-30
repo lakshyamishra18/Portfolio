@@ -1,0 +1,31 @@
+/* Dark and light transition layers */
+
+:root.is-view-transitioning,
+:root.is-view-transitioning *,
+:root.is-view-transitioning *::before,
+:root.is-view-transitioning *::after {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none !important;
+  mix-blend-mode: normal !important;
+}
+
+:root[data-theme-transition='to-light']::view-transition-old(root) {
+  z-index: 1 !important;
+}
+
+:root[data-theme-transition='to-light']::view-transition-new(root) {
+  z-index: 9999 !important;
+  clip-path: circle(0px at 50% 50%);
+}
+
+:root[data-theme-transition='to-dark']::view-transition-new(root) {
+  z-index: 1 !important;
+}
+
+:root[data-theme-transition='to-dark']::view-transition-old(root) {
+  z-index: 9999 !important;
+}

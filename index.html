@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#071936" />
     <meta name="color-scheme" content="dark light" />
-    <!-- Pre-Paint Theme & Critical Background Lock (Eliminates black #121212 / unstyled flash on reload) -->
+    <!-- Apply the saved theme before the first paint. -->
     <script>
       (function () {
         try {
@@ -33,7 +33,7 @@
       }
     </style>
 
-    <!-- Local Variable Font Preload & Render-Blocking Master Stylesheet (Zero FOUC) -->
+    <!-- Load the font and styles before React renders. -->
     <link rel="preload" href="/assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/src/styles/app.css" />
 
@@ -124,7 +124,7 @@
       })();
     </script>
 
-    <!-- Rich Multi-Entity Schema.org JSON-LD (SEO + GEO Knowledge Graph) -->
+    <!-- Structured data for search engines. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -298,32 +298,11 @@
       }
     </script>
 
-    <!-- Safe fetch getter/setter shim -->
-    <script>
-      (function () {
-        try {
-          var desc = Object.getOwnPropertyDescriptor(window, 'fetch') || Object.getOwnPropertyDescriptor(Window.prototype, 'fetch');
-          if (desc && (!desc.writable || !desc.set)) {
-            var currentFetch = window.fetch.bind(window);
-            Object.defineProperty(window, 'fetch', {
-              configurable: true,
-              enumerable: true,
-              get: function () {
-                return currentFetch;
-              },
-              set: function (fn) {
-                currentFetch = fn;
-              }
-            });
-          }
-        } catch (e) {}
-      })();
-    </script>
   </head>
   <body>
     <div id="root"></div>
 
-    <!-- Zero-JS Semantic Fallback for Non-JS Search, AEO & GEO Crawlers (Never flashes to JS users) -->
+    <!-- Fallback content for visitors with JavaScript disabled. -->
     <noscript>
       <main class="noscript-note">
         <header>

@@ -1,0 +1,218 @@
+/* Contact layout, profile links and form fields */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  padding-top: 88px;
+}
+
+.invitation {
+  text-align: center;
+}
+
+.invitation h2 {
+  font-size: 52px;
+  line-height: 60px;
+}
+
+.contact-copy {
+  font-size: 17px;
+  line-height: 28px;
+  margin-top: 24px;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.social-links a {
+  border-radius: 50%;
+  display: block;
+  transition: transform 0.16s ease;
+}
+
+.social-links a:hover {
+  transform: translateY(-3px);
+}
+
+.contact-form {
+  padding: 32px;
+  border: 1px solid var(--form-border);
+  border-radius: 16px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-self: start;
+  position: relative;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.form-field label {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 17px;
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  background: var(--input);
+  color: var(--text);
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  padding: 11px;
+  font-size: 16px;
+  line-height: 19px;
+  min-height: 43px;
+}
+
+.form-field textarea {
+  height: 112px;
+  min-height: 112px;
+  resize: vertical;
+  line-height: 22px;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: var(--text);
+  opacity: 1;
+}
+
+.send-button {
+  background: var(--primary);
+  color: var(--primary-text);
+  border-color: var(--primary);
+  width: 100%;
+}
+
+.field-error {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--error);
+}
+
+[aria-invalid='true'] {
+  border-color: var(--error) !important;
+}
+
+.form-status {
+  font-size: 14px;
+  line-height: 22px;
+  padding: 10px 12px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+.form-status[data-kind='error'] {
+  color: var(--error);
+}
+
+.form-status[data-kind='success'] {
+  color: var(--success);
+}
+
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.connect .contact-grid {
+  padding-bottom: 24px;
+}
+
+:root[data-theme='light'] .contact-form {
+  padding-bottom: 43px;
+}
+
+:root[data-theme='light'] .send-button {
+  background: #060421;
+  border-color: #1e1e1e;
+  color: #fff;
+}
+
+:root[data-theme='light'] .contact-copy {
+  color: var(--ink);
+}
+
+@media (max-width: 1100px) {
+  .contact-grid {
+    gap: 32px;
+  }
+
+  .invitation h2 {
+    font-size: 44px;
+    line-height: 52px;
+  }
+}
+
+@media (max-width: 800px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-top: 64px;
+  }
+
+  .invitation {
+    max-width: 600px;
+    margin-inline: auto;
+  }
+
+  .contact-form {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .invitation h2 {
+    font-size: 40px;
+    line-height: 48px;
+  }
+
+  .contact-copy {
+    font-size: 16px;
+    line-height: 27px;
+  }
+
+  .social-links {
+    gap: 12px;
+  }
+
+  .contact-form {
+    padding: 24px;
+    gap: 18px;
+  }
+
+  :root[data-theme='light'] .contact-form {
+    padding: 24px;
+  }
+
+  .form-field input {
+    min-height: 46px;
+  }
+
+  .form-field textarea {
+    min-height: 128px;
+  }
+
+  .contact-grid {
+    gap: 32px;
+  }
+}

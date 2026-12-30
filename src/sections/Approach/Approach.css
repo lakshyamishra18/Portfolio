@@ -1,0 +1,336 @@
+/* Learning steps and the connecting line */
+
+.learning-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.learning-step > img {
+  width: 100%;
+  height: 120px;
+  object-fit: contain;
+}
+
+.learning-step h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  border-top: 1px solid var(--rule);
+  padding-top: 19px;
+  margin-top: 16px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 29px;
+  letter-spacing: -0.6px;
+}
+
+.learning-step h3 span {
+  flex: 0 0 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 15px;
+}
+
+.learning-step > p {
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 28px;
+}
+
+@media (min-width: 1320px) {
+  .approach .section-intro {
+    min-height: 96px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .learning-step h3 {
+    font-size: 21px;
+    line-height: 27px;
+  }
+}
+
+@media (max-width: 800px) {
+  .learning-grid {
+    gap: 20px;
+  }
+
+  .learning-step h3 {
+    font-size: 19px;
+    line-height: 25px;
+    gap: 8px;
+  }
+
+  .learning-step h3 span {
+    flex-basis: 14px;
+  }
+
+  .learning-step > p {
+    font-size: 14px;
+    line-height: 25px;
+  }
+}
+
+@media (max-width: 600px) {
+  .learning-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-top: 28px;
+  }
+
+  .learning-step > img {
+    width: 100%;
+    height: 100px;
+  }
+
+  .learning-step h3 {
+    font-size: 23px;
+    line-height: 29px;
+    gap: 14px;
+    margin-top: 12px;
+    padding-top: 16px;
+  }
+
+  .learning-step > p {
+    font-size: 15px;
+    line-height: 27px;
+    margin-top: 12px;
+  }
+}
+
+.learning-icon {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  color: var(--text);
+}
+
+.learning-icon svg {
+  width: 48px;
+  height: 48px;
+  padding: 3px;
+}
+
+.learning-step h3 {
+  margin-top: 20px;
+}
+
+.learning-step {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  column-gap: 16px;
+  align-content: start;
+  position: relative;
+}
+
+.learning-step .learning-icon {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 48px;
+  height: 48px;
+  margin-top: 4px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--skill);
+  justify-content: center;
+}
+
+.learning-step .learning-icon svg {
+  width: 38px;
+  height: 38px;
+  padding: 3px;
+}
+
+.learning-step h3 {
+  grid-column: 2;
+  grid-row: 1;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 21px;
+  line-height: 28px;
+  letter-spacing: -0.4px;
+  min-height: 56px;
+}
+
+.learning-step h3 span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 1px;
+}
+
+.learning-step > p {
+  grid-column: 2;
+  grid-row: 2;
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 27px;
+}
+
+@media (max-width: 600px) {
+  .learning-grid {
+    gap: 28px;
+  }
+
+  .learning-step h3 {
+    font-size: 21px;
+    min-height: 0;
+  }
+
+  .learning-step:not(:last-child):after {
+    content: '';
+    position: absolute;
+    left: 24px;
+    top: 60px;
+    bottom: -20px;
+    width: 1px;
+    background: var(--rule);
+  }
+}
+
+.learning-grid {
+  perspective: 1100px;
+}
+
+.learning-step {
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--skill);
+  box-shadow:
+    var(--card-shadow),
+    inset 0 0 0 1px var(--skill-outline);
+  overflow: hidden;
+  transition:
+    transform 0.22s var(--ease-out-custom),
+    box-shadow 0.22s var(--ease-out-custom),
+    filter 0.22s var(--ease-out-custom);
+}
+
+.learning-step::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient);
+  opacity: 0.9;
+  transform: scaleX(0.45);
+  transform-origin: left center;
+  will-change: transform;
+  transition:
+    transform 0.24s var(--ease-in-out-custom),
+    opacity 0.2s var(--ease-out-custom);
+}
+
+.learning-step .learning-icon {
+  background: var(--gradient);
+  color: var(--text);
+  border-color: var(--skill-outline);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+  will-change: transform;
+  transition:
+    transform 0.22s var(--ease-in-out-custom),
+    box-shadow 0.22s var(--ease-out-custom),
+    border-color 0.22s var(--ease-out-custom);
+}
+
+.learning-step h3,
+.learning-step > p {
+  will-change: transform;
+  transition: transform 0.22s var(--ease-in-out-custom);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .learning-step:hover {
+    filter: brightness(1.05);
+    box-shadow:
+      var(--card-hover-shadow),
+      inset 0 0 0 1px var(--focus);
+  }
+
+  .learning-step:hover::before {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  .learning-step:hover h3,
+  .learning-step:hover > p {
+    transform: translate3d(0, -3px, 12px);
+  }
+
+  .learning-step:hover .learning-icon {
+    animation: arc-travel-peak 0.24s var(--ease-in-out-custom) forwards;
+    border-color: var(--focus);
+  }
+}
+
+.learning-step .learning-icon {
+  animation: icon-zero-gravity 4.4s ease-in-out infinite;
+  animation-delay: calc(var(--float-idx, 0) * 0.55s);
+}
+
+.learning-step {
+  cursor: pointer;
+}
+
+.learning-step.is-step-active {
+  box-shadow:
+    var(--card-hover-shadow),
+    inset 0 0 0 1.5px var(--focus);
+}
+
+.learning-step.is-step-active::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.learning-step-takeaway {
+  grid-column: 1 / -1;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--rule);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 18px;
+  font-weight: 600;
+  opacity: 0.88;
+}
+
+.learning-step {
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.learning-step h3 {
+  min-height: 0;
+  padding-top: 6px;
+}
+
+.learning-grid {
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.learning-step {
+  padding: 20px;
+}
+
+.learning-step h3 {
+  font-size: 19px;
+  line-height: 25px;
+}

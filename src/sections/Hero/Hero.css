@@ -1,0 +1,219 @@
+/* Hero layout and responsive spacing */
+
+.hero-main {
+  display: grid;
+  grid-template-columns: minmax(0, 676fr) minmax(0, 476fr);
+  gap: 24px;
+  min-height: 532px;
+  height: auto;
+  padding-block: 48px;
+  align-items: center;
+}
+
+.hero-copy {
+  padding-top: 0;
+}
+
+.hero h1 {
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 74px;
+  letter-spacing: -1.4px;
+  margin-top: 28px;
+}
+
+.hero-description {
+  max-width: 576px;
+  margin-top: 28px;
+  font-size: 17px;
+  line-height: 28px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding-top: 8px;
+  margin-top: 28px;
+}
+
+.identity {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 476/432;
+  align-self: center;
+}
+
+.orbit-art {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.orbit-caption {
+  position: absolute;
+  left: 74.579832%;
+  top: 84.259259%;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 12px;
+  white-space: nowrap;
+  letter-spacing: 1px;
+}
+
+.hero-note {
+  height: 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.hero-note p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-note a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.hero-note a > span {
+  font-size: 20px;
+}
+
+@media (max-width: 1100px) {
+  .hero-main {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    height: auto;
+    min-height: 532px;
+    padding-block: 56px;
+  }
+
+  .hero-copy {
+    padding-top: 0;
+  }
+
+  .hero h1 {
+    font-size: 56px;
+    line-height: 1.15;
+  }
+
+  .hero-description {
+    font-size: 16px;
+    line-height: 27px;
+  }
+
+  .identity {
+    align-self: center;
+  }
+
+  .orbit-caption {
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 800px) {
+  .hero-main {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 8px;
+    padding-block: 48px;
+    min-height: 450px;
+  }
+
+  .hero h1 {
+    font-size: 46px;
+  }
+
+  .hero-description {
+    line-height: 26px;
+  }
+
+  .hero-actions {
+    gap: 12px;
+  }
+
+  .hero-note {
+    height: auto;
+    min-height: 52px;
+    gap: 16px;
+    line-height: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-main {
+    grid-template-columns: 1fr;
+    padding-top: 44px;
+    padding-bottom: 28px;
+    gap: 28px;
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 10vw, 54px);
+    line-height: 1.15;
+    letter-spacing: -1.1px;
+    margin-top: 24px;
+  }
+
+  .hero-description {
+    margin-top: 24px;
+    font-size: 16px;
+    line-height: 27px;
+  }
+
+  .hero-actions {
+    margin-top: 24px;
+    padding-top: 0;
+    align-items: stretch;
+  }
+
+  .hero-actions .button {
+    gap: 14px;
+    font-size: 14px;
+    min-height: 48px;
+    padding-inline: 16px;
+  }
+
+  .identity {
+    width: min(100%, 360px);
+    justify-self: center;
+  }
+
+  .orbit-caption {
+    font-size: 7px;
+    letter-spacing: 0.6px;
+  }
+
+  .hero-note {
+    font-size: 9px;
+    gap: 12px;
+    min-height: 52px;
+  }
+
+  .hero-note p {
+    max-width: 180px;
+    gap: 8px;
+  }
+
+  .hero-note a {
+    gap: 8px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-main > .identity {
+    order: -1;
+  }
+}
+
+.hero {
+  max-width: 100%;
+}

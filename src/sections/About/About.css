@@ -1,0 +1,278 @@
+/* Biography, fact cards and responsive layout */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 660fr) minmax(0, 492fr);
+  gap: 24px;
+}
+
+.about-copy {
+  margin-top: 24px;
+  font-size: 17px;
+  line-height: 28px;
+}
+
+.about-copy p + p {
+  margin-top: 28px;
+}
+
+.student-facts {
+  display: flex;
+  flex-direction: column;
+}
+
+.student-facts > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: center;
+  min-height: 56px;
+  border-top: 1px solid var(--rule);
+}
+
+.student-facts dt {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  line-height: 22px;
+}
+
+.student-facts dd {
+  font-size: 15px;
+  line-height: 22px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 800px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .student-facts {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-copy {
+    font-size: 16px;
+    line-height: 27px;
+  }
+
+  .about-copy p + p {
+    margin-top: 24px;
+  }
+
+  .student-facts dt {
+    font-size: 11px;
+  }
+
+  .student-facts dd {
+    font-size: 14px;
+  }
+}
+
+.about-grid {
+  align-items: center;
+}
+
+.student-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-self: center;
+  background: transparent;
+  padding: 0;
+  perspective: 1000px;
+}
+
+.student-facts > div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 122px;
+  padding: 20px;
+  border-top: 0;
+  border-radius: 16px;
+  background: var(--skill);
+  box-shadow:
+    var(--card-shadow),
+    inset 0 0 0 1px var(--skill-outline);
+  overflow: hidden;
+  transition:
+    transform 0.22s var(--ease-out-custom),
+    box-shadow 0.22s var(--ease-out-custom),
+    filter 0.22s var(--ease-out-custom);
+}
+
+.student-facts > div .card-inner {
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.student-facts > div::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient);
+  opacity: 0.9;
+  transform: scaleX(0.45);
+  transform-origin: left center;
+  will-change: transform;
+  transition:
+    transform 0.24s var(--ease-in-out-custom),
+    opacity 0.2s var(--ease-out-custom);
+}
+
+.fact-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 10px;
+}
+
+.fact-tile-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--gradient);
+  color: var(--text);
+  border: 1px solid var(--skill-outline);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  will-change: transform;
+  transition:
+    transform 0.22s var(--ease-in-out-custom),
+    box-shadow 0.22s var(--ease-out-custom);
+}
+
+.student-facts dt {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  opacity: 0.85;
+}
+
+.student-facts dd {
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+@media (max-width: 520px) {
+  .student-facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .student-facts > div:hover {
+    filter: brightness(1.05);
+    box-shadow:
+      var(--card-hover-shadow),
+      inset 0 0 0 1px var(--focus);
+  }
+
+  .student-facts > div:hover::before {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  .student-facts > div:hover .card-inner {
+    transform: translate3d(0, -4px, 14px);
+  }
+
+  .student-facts > div:hover .fact-tile-icon {
+    animation: arc-travel-peak 0.24s var(--ease-in-out-custom) forwards;
+    border-color: var(--focus);
+  }
+}
+
+.student-facts > div .fact-tile-icon {
+  animation: icon-zero-gravity 4.4s ease-in-out infinite;
+  animation-delay: calc(var(--float-idx, 0) * 0.55s);
+}
+
+.interactive-bento-tile {
+  cursor: pointer;
+  user-select: none;
+}
+
+.interactive-bento-tile:active {
+  transform: scale(0.97) !important;
+}
+
+.interactive-bento-tile.is-flipped {
+  box-shadow:
+    var(--card-hover-shadow),
+    inset 0 0 0 1.5px var(--focus);
+}
+
+.fact-value-swap {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.fact-detail-note {
+  font-size: 14px !important;
+  line-height: 20px !important;
+  font-weight: 600 !important;
+  opacity: 0.94;
+}
+
+.fact-tap-hint {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  opacity: 0.65;
+  margin-top: 2px;
+}
+
+.student-facts > div {
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-grid {
+  gap: clamp(26px, 3.6vw, 48px);
+  align-items: center;
+}
+
+.about-copy {
+  margin-top: 18px;
+  font-size: 15.5px;
+  line-height: 1.64;
+}
+
+.about-copy p + p {
+  margin-top: 14px;
+}
+
+.student-facts {
+  gap: 14px;
+}
+
+.student-facts > div {
+  padding: 18px 20px;
+}
+
+.student-facts > div::before,
+.student-facts > div:hover::before {
+  display: none !important;
+  content: none !important;
+  opacity: 0 !important;
+}

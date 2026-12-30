@@ -1,70 +1,30 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronRight, X } from 'lucide-react';
-import { MoonIcon, SunIcon } from '../../components/PortfolioArtwork';
-import { NAV_ITEMS, SOCIAL_PROFILES } from '../../data/portfolioData';
-import { EASE_OUT } from '../../utils/cardSpotlight';
-import { computeCipherFrame, DEFAULT_CIPHER_GLYPHS } from '../../utils/cipherText';
-// Styles: ./Header.css (loaded in <head> via src/styles/app.css)
+import { EASE_OUT } from '../../utils/cardSpotlight.js';
+import { Brand } from './Brand.jsx';
+import { DrawerFooter } from './DrawerFooter.jsx';
+import { ThemeButtons } from './ThemeButtons.jsx';
+import { NAV_ITEMS, CONNECT_LINK } from './navigation.js';
 
-/**
- * ScrambleBrand: Creative developer micro-interaction on `lakshya.dev` brand logo.
- * Uses shared `computeCipherFrame` utility on hover.
- */
-const ScrambleBrand = () => {
-  const target = 'lakshya.dev';
-  const [display, setDisplay] = useState(target);
-  const [decoding, setDecoding] = useState(false);
-  const timerRef = useRef(null);
-
-  const triggerDecode = () => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (timerRef.current) window.clearInterval(timerRef.current);
-
-    let frame = 0;
-    setDecoding(true);
-    timerRef.current = window.setInterval(() => {
-      frame += 1;
-      const revealed = Math.floor(frame / 2);
-      const next = computeCipherFrame(target, revealed, frame, DEFAULT_CIPHER_GLYPHS);
-      setDisplay(next);
-      if (revealed >= target.length) {
-        setDisplay(target);
-        setDecoding(false);
-        if (timerRef.current) {
-          window.clearInterval(timerRef.current);
-          timerRef.current = null;
-        }
-      }
-    }, 30);
-  };
-
-  useEffect(
-    () => () => {
-      if (timerRef.current) window.clearInterval(timerRef.current);
-    },
-    []
-  );
-
-  const dotIdx = display.indexOf('.');
-  const leftPart = dotIdx >= 0 ? display.slice(0, dotIdx) : display;
-  const rightPart = dotIdx >= 0 ? display.slice(dotIdx) : '';
-
+function NavLink({ item, index, onClose }) {
   return (
     <a
-      className={`brand enhanced-brand ${decoding ? 'is-decoding' : ''}`}
-      href="#top"
-      aria-label="Lakshya Mishra, home"
-      data-cursor-label="Home"
-      onMouseEnter={triggerDecode}
+      href={item.href}
+      data-nav-id={item.id}
+      data-cursor-label="Go"
+      className="nav-pill-link"
+      style={{ '--drawer-stagger': index }}
+      onClick={onClose}
     >
-      <span className="brand-text">
-        {leftPart}
-        <span className="brand-tld">{rightPart}</span>
+      <span className="drawer-link-index mobile-only" aria-hidden="true">
+        {String(index + 1).padStart(2, '0')}
       </span>
+      <span className="nav-link-text">{item.label}</span>
+      <ChevronRight size={15} className="drawer-link-chevron mobile-only" aria-hidden="true" />
     </a>
   );
-};
+}
 
 export const Header = ({
   headerRef,
@@ -116,10 +76,15 @@ export const Header = ({
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('pointerdown', onPointerDown);
     return () => {
+      document.body.classList.remove('menu-is-open');
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('pointerdown', onPointerDown);
     };
   }, [menuOpen, resumePopoverOpen, setMenuOpen]);
+
+  function closeMenu() {
+    setMenuOpen(false);
+  }
 
   const handleToggleResumePopover = (e) => {
     const btnRect = e.currentTarget.getBoundingClientRect();
@@ -132,7 +97,7 @@ export const Header = ({
     <header ref={headerRef} className="site-header enhanced-header" data-scrolled="false">
       <div className="container navigation navigation--balanced">
         <div className="nav-zone-brand">
-          <ScrambleBrand />
+          <Brand />
         </div>
 
         <nav
@@ -149,9 +114,7 @@ export const Header = ({
               <span className="drawer-brand">
                 lakshya<span className="brand-tld">.dev</span>
               </span>
-              <span className="drawer-subtitle mobile-only">
-                B.Tech CSE (AI) · GLA University
-              </span>
+              <span className="drawer-subtitle mobile-only">B.Tech CSE (AI) · GLA University</span>
             </div>
             <button
               ref={drawerCloseRef}
@@ -167,32 +130,10 @@ export const Header = ({
             </button>
           </div>
 
-          {NAV_ITEMS.map((item, idx) => (
-            <a
-              key={item.id}
-              href={item.href}
-              data-nav-id={item.id}
-              data-cursor-label="Go"
-              className="nav-pill-link"
-              style={{ '--drawer-stagger': idx }}
-              onClick={() => setMenuOpen(false)}
-            >
-              <span className="drawer-link-index mobile-only" aria-hidden="true">
-                {String(idx + 1).padStart(2, '0')}
-              </span>
-              <span className="nav-link-text">{item.label}</span>
-              <ChevronRight
-                size={15}
-                className="drawer-link-chevron mobile-only"
-                aria-hidden="true"
-              />
-            </a>
+          {NAV_ITEMS.map((item, index) => (
+            <NavLink key={item.id} item={item} index={index} onClose={closeMenu} />
           ))}
-
-          <div
-            className="resume-popover-wrap"
-            style={{ '--drawer-stagger': NAV_ITEMS.length }}
-          >
+          <div className="resume-popover-wrap" style={{ '--drawer-stagger': NAV_ITEMS.length }}>
             <button
               ref={resumeBtnRef}
               className="resume-unavailable nav-pill-link"
@@ -203,7 +144,7 @@ export const Header = ({
               onClick={handleToggleResumePopover}
             >
               <span className="drawer-link-index mobile-only" aria-hidden="true">
-                05
+                {String(NAV_ITEMS.length + 1).padStart(2, '0')}
               </span>
               <span className="nav-link-text">Resume</span>
               <span className="drawer-resume-meta mobile-only" aria-hidden="true">
@@ -215,11 +156,9 @@ export const Header = ({
                 <motion.div
                   role="status"
                   className="anchored-popover"
-                  style={
-                    {
-                      '--popover-transform-origin': popoverOrigin,
-                    }
-                  }
+                  style={{
+                    '--popover-transform-origin': popoverOrigin,
+                  }}
                   initial={{ opacity: 0, scale: 0.95, y: 4 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95, y: 4 }}
@@ -231,131 +170,16 @@ export const Header = ({
             </AnimatePresence>
           </div>
 
-          <a
-            href="#connect"
-            data-nav-id="connect"
-            data-cursor-label="Go"
-            className="nav-pill-link"
-            style={{ '--drawer-stagger': NAV_ITEMS.length + 1 }}
-            onClick={() => setMenuOpen(false)}
-          >
-            <span className="drawer-link-index mobile-only" aria-hidden="true">
-              06
-            </span>
-            <span className="nav-link-text">Connect</span>
-            <ChevronRight
-              size={15}
-              className="drawer-link-chevron mobile-only"
-              aria-hidden="true"
-            />
-          </a>
-
-          <div className="drawer-footer mobile-only">
-            <button
-              type="button"
-              className="drawer-theme-row"
-              onClick={onToggleTheme}
-              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            >
-              <span className="drawer-theme-copy">
-                <span className="drawer-theme-kicker">APPEARANCE</span>
-                <span className="drawer-theme-value">
-                  {theme === 'dark' ? 'Dark Mode' : 'Light Mode'}
-                </span>
-              </span>
-              <span className="drawer-theme-pill" aria-hidden="true">
-                <span className="drawer-theme-icon">
-                  {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
-                </span>
-                <span className="drawer-theme-action">
-                  {theme === 'dark' ? 'Light' : 'Dark'}
-                </span>
-              </span>
-            </button>
-
-            <div className="drawer-social-dock" aria-label="Quick profile links">
-              {SOCIAL_PROFILES.map((profile) => {
-                const DrawerIcon = profile.drawerIcon;
-                return (
-                  <a
-                    key={profile.key}
-                    href={profile.href}
-                    target={profile.external ? '_blank' : undefined}
-                    rel={profile.external ? 'noopener noreferrer' : undefined}
-                    aria-label={profile.ariaLabel}
-                    title={profile.label}
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    <DrawerIcon />
-                    <span className="drawer-social-label">{profile.drawerLabel}</span>
-                  </a>
-                );
-              })}
-            </div>
-          </div>
+          <NavLink item={CONNECT_LINK} index={NAV_ITEMS.length + 1} onClose={closeMenu} />
+          <DrawerFooter theme={theme} onToggleTheme={onToggleTheme} onClose={closeMenu} />
         </nav>
 
         <div className="navigation-actions nav-zone-actions">
-          <button
-            type="button"
-            role="switch"
-            data-cursor-label={theme === 'dark' ? 'Light' : 'Dark'}
-            aria-checked={theme === 'dark'}
-            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            className={`theme-toggle unified-theme-switch ${themeSwitching ? 'pulse-confirm' : ''}`}
-            data-switching={String(themeSwitching)}
-            onClick={onToggleTheme}
-          >
-            <span className="theme-toggle-thumb" aria-hidden="true" />
-            <span
-              className={`theme-switch-half ${theme === 'light' ? 'is-active' : ''}`}
-              aria-hidden="true"
-            >
-              <SunIcon />
-            </span>
-            <span
-              className={`theme-switch-half ${theme === 'dark' ? 'is-active' : ''}`}
-              aria-hidden="true"
-            >
-              <MoonIcon />
-            </span>
-          </button>
-
-          <button
-            className={`mobile-theme-toggle ${themeSwitching ? 'pulse-confirm' : ''}`}
-            type="button"
-            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            onClick={onToggleTheme}
-          >
-            <AnimatePresence mode="popLayout" initial={false}>
-              {theme === 'dark' ? (
-                <motion.span
-                  key="mobile-sun"
-                  initial={{ opacity: 0, scale: 0.88, rotate: -25 }}
-                  animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                  exit={{ opacity: 0, scale: 0.88, rotate: 25 }}
-                  transition={{ duration: 0.2, ease: EASE_OUT }}
-                  style={{ display: 'grid', placeItems: 'center' }}
-                  aria-hidden="true"
-                >
-                  <SunIcon />
-                </motion.span>
-              ) : (
-                <motion.span
-                  key="mobile-moon"
-                  initial={{ opacity: 0, scale: 0.88, rotate: 25 }}
-                  animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                  exit={{ opacity: 0, scale: 0.88, rotate: -25 }}
-                  transition={{ duration: 0.2, ease: EASE_OUT }}
-                  style={{ display: 'grid', placeItems: 'center' }}
-                  aria-hidden="true"
-                >
-                  <MoonIcon />
-                </motion.span>
-              )}
-            </AnimatePresence>
-          </button>
-
+          <ThemeButtons
+            theme={theme}
+            themeSwitching={themeSwitching}
+            onToggleTheme={onToggleTheme}
+          />
           <button
             ref={menuToggleRef}
             className="menu-toggle"
@@ -379,7 +203,7 @@ export const Header = ({
         tabIndex={-1}
         aria-label="Close navigation overlay"
         hidden={!menuOpen}
-        onClick={() => setMenuOpen(false)}
+        onClick={closeMenu}
       />
     </header>
   );

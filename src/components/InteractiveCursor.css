@@ -1,4 +1,4 @@
-/* Precision Desktop Interactive Cursor */
+/* Desktop cursor, labels and pointer states */
 
 .interactive-cursor-layer {
   display: none;
@@ -36,7 +36,9 @@
     border-radius: 50%;
     background: var(--focus);
     box-shadow: 0 0 10px var(--focus);
-    transition: transform 0.14s var(--ease-out-custom), opacity 0.14s var(--ease-out-custom);
+    transition:
+      transform 0.14s var(--ease-out-custom),
+      opacity 0.14s var(--ease-out-custom);
   }
 
   .cursor-ring-visual {
@@ -49,7 +51,8 @@
     border-radius: 50%;
     border: 1.5px solid color-mix(in srgb, var(--focus) 68%, transparent);
     background: color-mix(in srgb, var(--focus) 6%, transparent);
-    transition: width 0.2s var(--ease-out-custom),
+    transition:
+      width 0.2s var(--ease-out-custom),
       height 0.2s var(--ease-out-custom),
       margin 0.2s var(--ease-out-custom),
       background-color 0.2s var(--ease-out-custom),
@@ -57,7 +60,7 @@
       transform 0.14s var(--ease-out-custom);
   }
 
-  .interactive-cursor-layer[data-mode="pointer"] .cursor-ring-visual {
+  .interactive-cursor-layer[data-mode='pointer'] .cursor-ring-visual {
     width: 46px;
     height: 46px;
     margin-left: -23px;
@@ -66,12 +69,12 @@
     background: color-mix(in srgb, var(--focus) 12%, transparent);
   }
 
-  .interactive-cursor-layer[data-mode="label"] .cursor-dot-visual {
+  .interactive-cursor-layer[data-mode='label'] .cursor-dot-visual {
     opacity: 0;
     transform: scale(0.4);
   }
 
-  .interactive-cursor-layer[data-mode="label"] .cursor-ring-visual {
+  .interactive-cursor-layer[data-mode='label'] .cursor-ring-visual {
     width: 64px;
     height: 64px;
     margin-left: -32px;
@@ -97,7 +100,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .interactive-cursor-layer[data-mode="label"] .cursor-ring-visual {
+  .interactive-cursor-layer[data-mode='label'] .cursor-ring-visual {
     width: 68px;
     height: 68px;
     margin-left: -34px;
@@ -107,7 +110,8 @@
     background: color-mix(in srgb, var(--page) 82%, transparent);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    box-shadow: 0 10px 26px rgba(4, 10, 32, 0.36),
+    box-shadow:
+      0 10px 26px rgba(4, 10, 32, 0.36),
       0 0 0 4px color-mix(in srgb, var(--focus) 16%, transparent),
       inset 0 1px 0 rgba(255, 255, 255, 0.22);
   }
@@ -133,14 +137,14 @@
     -webkit-backdrop-filter: none !important;
   }
 
-  .interactive-cursor-layer[data-mode="pointer"] .cursor-ring-visual {
+  .interactive-cursor-layer[data-mode='pointer'] .cursor-ring-visual {
     width: 28px;
     height: 28px;
     margin-left: -14px;
     margin-top: -14px;
   }
 
-  .interactive-cursor-layer[data-mode="label"] .cursor-ring-visual {
+  .interactive-cursor-layer[data-mode='label'] .cursor-ring-visual {
     width: 44px;
     height: 44px;
     margin-left: -22px;
@@ -148,7 +152,8 @@
     background: color-mix(in srgb, var(--page) 92%, var(--focus) 8%) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    box-shadow: 0 6px 16px rgba(4, 12, 34, 0.26),
+    box-shadow:
+      0 6px 16px rgba(4, 12, 34, 0.26),
       inset 0 1px 1px rgba(255, 255, 255, 0.22);
   }
 
@@ -159,7 +164,7 @@
     display: none;
   }
 
-  .interactive-cursor-layer[data-mode="label"] .cursor-ring-label {
+  .interactive-cursor-layer[data-mode='label'] .cursor-ring-label {
     display: inline-block;
   }
 }

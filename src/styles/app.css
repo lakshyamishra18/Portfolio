@@ -1,21 +1,57 @@
-/* Master Stylesheet Entry — Loaded directly in <head> to guarantee zero FOUC on reload
-   while keeping every section and component stylesheet modular for GitHub readability. */
+/* The order matters. Section rules build on the global styles above them. */
 
-@import './tokens.css';
+@import './theme.css';
+@import './themeTransition.css';
 @import './base.css';
+@import './motion.css';
+@import './buttons.css';
+@import './cards.css';
+@import './responsive.css';
+@import './themeOverrides.css';
 
-/* Shared UI Components */
-@import '../components/AmbientMotionCanvas.css';
+/* Page-wide components */
+@import '../components/background/BackgroundCanvas.css';
 @import '../components/InteractiveCursor.css';
-@import '../components/ScrollProgressUI.css';
+@import '../components/ScrollProgress.css';
 
-/* Dedicated Portfolio Sections (Top-to-Bottom Page Order) */
+/* Sections in page order */
 @import '../sections/Header/Header.css';
-@import '../sections/Hero/HeroSection.css';
-@import '../sections/About/AboutSection.css';
-@import '../sections/Approach/ApproachSection.css';
-@import '../sections/Skills/SkillsSection.css';
-@import '../sections/Roadmap/RoadmapSection.css';
-@import '../sections/Projects/ProjectsSection.css';
-@import '../sections/Connect/ConnectSection.css';
-@import '../sections/Footer/FooterSection.css';
+@import '../sections/Header/ThemeButtons.css';
+@import '../sections/Header/Navigation.css';
+@import '../sections/Header/MobileMenu.css';
+@import '../sections/Header/HeaderStates.css';
+
+@import '../sections/Hero/Hero.css';
+@import '../sections/Hero/Orbit.css';
+@import '../sections/Hero/HeroText.css';
+@import '../sections/Hero/Portrait.css';
+@import '../sections/Hero/PortraitMotion.css';
+@import '../sections/Hero/HeroResponsive.css';
+@import '../sections/Hero/HeroTitle.css';
+@import '../sections/Hero/OrbitEffects.css';
+@import '../sections/Hero/OrbitBoost.css';
+
+@import '../sections/About/About.css';
+@import '../sections/About/FactCard.css';
+
+@import '../sections/Approach/Approach.css';
+@import '../sections/Approach/LearningCards.css';
+
+@import '../sections/Skills/Skills.css';
+@import '../sections/Skills/SkillFilters.css';
+@import '../sections/Skills/SkillsResponsive.css';
+
+@import '../sections/Roadmap/Roadmap.css';
+
+@import '../sections/Projects/Projects.css';
+@import '../sections/Projects/ThemeComparison.css';
+@import '../sections/Projects/ProjectCard.css';
+@import '../sections/Projects/ProjectDetails.css';
+@import '../sections/Projects/ProjectLayout.css';
+
+@import '../sections/Connect/Connect.css';
+@import '../sections/Connect/ContactForm.css';
+@import '../sections/Connect/SocialLinks.css';
+@import '../sections/Connect/ContactLayout.css';
+
+@import '../sections/Footer/Footer.css';

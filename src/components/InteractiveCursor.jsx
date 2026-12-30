@@ -1,12 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { resolveDeviceTier } from '../utils/scrollMath';
-// Styles: ./InteractiveCursor.css (loaded in <head> via src/styles/app.css)
-
-/**
- * InteractiveCursor: On-demand rAF precision cursor (0% idle CPU, 0 React re-renders).
- * - Active strictly on desktop (>=1101px) with a fine mouse pointer.
- * - Automatically hidden on mobile, tablet, and any touch interaction.
- */
+import { resolveDeviceTier } from '../utils/scrollMath.js';
+import { getCursorTarget } from './cursorTarget.js';
 export const InteractiveCursor = () => {
   const layerRef = useRef(null);
   const dotRef = useRef(null);
@@ -31,8 +25,8 @@ export const InteractiveCursor = () => {
     let touchSuppressed = false;
     let currentMode = 'default';
     let currentLabel = '';
-    let activeInteractiveEl = null;
-    let dismissedEl = null;
+    let activeElement = null;
+    let dismissedElement = null;
 
     const applyCursorState = (mode, label) => {
       const layer = layerRef.current;
@@ -50,12 +44,12 @@ export const InteractiveCursor = () => {
       }
     };
 
-    const hideCursorCompletely = () => {
+    const hideCursor = () => {
       isVisible = false;
       loopRunning = false;
       cancelAnimationFrame(rafId);
-      dismissedEl = null;
-      activeInteractiveEl = null;
+      dismissedElement = null;
+      activeElement = null;
       layerRef.current?.classList.remove('is-visible', 'is-pressed');
       applyCursorState('default', '');
     };
@@ -63,56 +57,25 @@ export const InteractiveCursor = () => {
     const resolveTarget = (rawTarget) => {
       const el = rawTarget instanceof Element ? rawTarget : null;
 
-      if (dismissedEl && (!el || !dismissedEl.contains(el))) {
-        dismissedEl = null;
+      if (dismissedElement && (!el || !dismissedElement.contains(el))) {
+        dismissedElement = null;
       }
 
       if (!el) {
-        activeInteractiveEl = null;
+        activeElement = null;
         applyCursorState('default', '');
         return;
       }
 
-      if (dismissedEl && dismissedEl.contains(el)) {
-        activeInteractiveEl = dismissedEl;
+      if (dismissedElement && dismissedElement.contains(el)) {
+        activeElement = dismissedElement;
         applyCursorState('default', '');
         return;
       }
 
-      const pushedEl = el.closest('[data-cursor-pushed="true"]');
-      if (pushedEl) {
-        activeInteractiveEl = pushedEl;
-        applyCursorState('default', '');
-        return;
-      }
-
-      const labeledEl = el.closest('[data-cursor-label]');
-      if (labeledEl) {
-        const label = labeledEl.getAttribute('data-cursor-label') || '';
-        if (label) {
-          activeInteractiveEl = labeledEl;
-          applyCursorState('label', label);
-          return;
-        }
-      }
-
-      const controlEl = el.closest('button, a, [role="tab"], [role="button"]');
-      if (controlEl) {
-        activeInteractiveEl = controlEl;
-        const fallbackLabel = controlEl.tagName === 'A' ? 'Open' : 'Click';
-        applyCursorState('label', fallbackLabel);
-        return;
-      }
-
-      const inputEl = el.closest('input, textarea');
-      if (inputEl) {
-        activeInteractiveEl = inputEl;
-        applyCursorState('pointer', '');
-        return;
-      }
-
-      activeInteractiveEl = null;
-      applyCursorState('default', '');
+      const target = getCursorTarget(el);
+      activeElement = target.element;
+      applyCursorState(target.mode, target.label);
     };
 
     const scheduleLoop = () => {
@@ -140,7 +103,7 @@ export const InteractiveCursor = () => {
         ringRef.current.style.transform = `translate3d(${ring.x}px, ${ring.y}px, 0)`;
       }
 
-      // Stop rAF automatically once settled so scrolling & idle states incur 0 CPU cost
+      // Stop requesting frames when the ring reaches the pointer.
       if (Math.abs(dx) < 0.25 && Math.abs(dy) < 0.25) {
         ring.x = target.x;
         ring.y = target.y;
@@ -157,7 +120,7 @@ export const InteractiveCursor = () => {
     const onPointerMove = (e) => {
       if (e.pointerType !== 'mouse' || !isDesktopPointerAllowed()) {
         touchSuppressed = e.pointerType !== 'mouse';
-        if (isVisible) hideCursorCompletely();
+        if (isVisible) hideCursor();
         return;
       }
       touchSuppressed = false;
@@ -178,53 +141,46 @@ export const InteractiveCursor = () => {
 
     const onTouchStart = () => {
       touchSuppressed = true;
-      hideCursorCompletely();
+      hideCursor();
     };
 
-    const onMouseDown = (e) => {
+    function dismissLabel(e) {
       if (touchSuppressed || !isDesktopPointerAllowed()) return;
-      layerRef.current?.classList.add('is-pressed');
       const el = e.target instanceof Element ? e.target : null;
       const clickedTarget =
         el?.closest('[data-cursor-label], button, a, [role="tab"], [role="button"]') ??
-        activeInteractiveEl;
+        activeElement;
       if (clickedTarget) {
-        dismissedEl = clickedTarget;
+        dismissedElement = clickedTarget;
         applyCursorState('default', '');
       }
-    };
+    }
 
     const onMouseUp = () => {
       layerRef.current?.classList.remove('is-pressed');
     };
 
-    const onClick = (e) => {
+    function onMouseDown(event) {
       if (touchSuppressed || !isDesktopPointerAllowed()) return;
-      const el = e.target instanceof Element ? e.target : null;
-      const clickedTarget =
-        el?.closest('[data-cursor-label], button, a, [role="tab"], [role="button"]') ??
-        activeInteractiveEl;
-      if (clickedTarget) {
-        dismissedEl = clickedTarget;
-        applyCursorState('default', '');
-      }
-    };
+      layerRef.current?.classList.add('is-pressed');
+      dismissLabel(event);
+    }
 
     const onResize = () => {
       if (!isDesktopPointerAllowed() && isVisible) {
-        hideCursorCompletely();
+        hideCursor();
       }
     };
 
     const onMouseLeave = () => {
-      hideCursorCompletely();
+      hideCursor();
     };
 
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('touchstart', onTouchStart, { passive: true });
     window.addEventListener('mousedown', onMouseDown, { passive: true });
     window.addEventListener('mouseup', onMouseUp, { passive: true });
-    window.addEventListener('click', onClick, { passive: true });
+    window.addEventListener('click', dismissLabel, { passive: true });
     window.addEventListener('resize', onResize, { passive: true });
     document.addEventListener('mouseleave', onMouseLeave, { passive: true });
 
@@ -234,19 +190,14 @@ export const InteractiveCursor = () => {
       window.removeEventListener('touchstart', onTouchStart);
       window.removeEventListener('mousedown', onMouseDown);
       window.removeEventListener('mouseup', onMouseUp);
-      window.removeEventListener('click', onClick);
+      window.removeEventListener('click', dismissLabel);
       window.removeEventListener('resize', onResize);
       document.removeEventListener('mouseleave', onMouseLeave);
     };
   }, []);
 
   return (
-    <div
-      ref={layerRef}
-      className="interactive-cursor-layer"
-      data-mode="default"
-      aria-hidden="true"
-    >
+    <div ref={layerRef} className="interactive-cursor-layer" data-mode="default" aria-hidden="true">
       <div ref={ringRef} className="cursor-ring-shell">
         <div className="cursor-ring-visual">
           <span ref={labelRef} className="cursor-ring-label" />
