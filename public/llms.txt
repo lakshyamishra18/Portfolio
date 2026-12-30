@@ -11,19 +11,19 @@
 - **Location**: Mathura, Uttar Pradesh, India
 
 ## Executive Summary
-Lakshya Mishra builds responsive web experiences and strengthens core software engineering fundamentals from first principles. He translates dual-theme Figma UI design systems into React and TypeScript applications while practicing Data Structures & Algorithms in Java (LeetCode & Codeforces) and studying Python for Artificial Intelligence coursework.
+Lakshya Mishra builds responsive web experiences and strengthens core software engineering fundamentals from first principles. He translates dual-theme Figma UI design systems into React and JavaScript applications while practicing Data Structures & Algorithms in Java (LeetCode & Codeforces) and studying Python for Artificial Intelligence coursework.
 
 ## Core Skills
-- **Web Engineering**: React, TypeScript, HTML5, CSS3 (Grid, Flexbox, Custom Properties), JavaScript (ES6+), SVG, HTML5 Canvas, Motion
+- **Web Engineering**: React, JavaScript (ES6+), HTML5, CSS3 (Grid, Flexbox, Custom Properties), SVG, HTML5 Canvas, Motion
 - **Programming & CS Foundations**: Java, Data Structures & Algorithms (Arrays, Recursion, Graphs, Trees, Dynamic Programming), Python, Competitive Programming
 - **Design & Tooling**: Figma (UI systems, spacing rhythm, dual-theme architecture), Git, GitHub, Formspree
 
 ## Featured Build
-- **lakshya.dev — Interactive Dual-Theme Portfolio**: Designed in Figma and engineered in React & TypeScript. Includes synchronized Dark (`#0B2853`) and Light (`#B5CEFF`) themes with choreographed radial View Transitions, an interactive 50/50 theme comparator slider, a 60fps fluid coding-expression background canvas, responsive mobile navigation, and direct Formspree messaging.
+- **lakshya.dev — Interactive Dual-Theme Portfolio**: Designed in Figma and engineered in React & JavaScript. Includes synchronized Dark (`#0B2853`) and Light (`#B5CEFF`) themes with choreographed radial View Transitions, an interactive 50/50 theme comparator slider, a 60fps fluid coding-expression background canvas, responsive mobile navigation, and direct Formspree messaging.
 
 ## Learning Philosophy & Active Roadmap
 - **Approach**: Deconstruct first → Build to verify → Audit & sharpen.
-- **Currently Exploring**: Java DSA & Problem Solving, Full-Stack React & TypeScript, Python & AI Foundations, and UI Craft & Performance.
+- **Currently Exploring**: Java DSA & Problem Solving, Full-Stack React & JavaScript, Python & AI Foundations, and UI Craft & Performance.
 
 ## Verified Profiles & Knowledge Links
 - [Full Knowledge Profile (llms-full.txt)](/llms-full.txt)

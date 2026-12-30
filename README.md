@@ -11,35 +11,36 @@ My personal portfolio website: who I am, what I am learning, and what I am build
 
 ## Tech Stack
 - React 19
-- TypeScript
+- JavaScript (ES modules and JSX)
 - Vite
 - CSS
 - Motion (`motion/react`)
 - Lucide React
 - Formspree (contact form)
 
+Use .jsx for React components and .js for hooks, utilities, data, and configuration.
+
 ## Project Structure
 ```text
 ├── index.html          # HTML shell & metadata
 ├── package.json        # Dependencies and scripts
-├── vite.config.ts      # Vite configuration
+├── vite.config.js      # Vite configuration
 ├── public/             # Fonts, favicon, preview images, SEO files
 └── src/
-    ├── main.tsx        # App entry point
-    ├── App.tsx         # Page layout and section wiring
+    ├── main.jsx        # App entry point
+    ├── App.jsx         # Page layout and section wiring
     ├── assets/         # Portrait images
     ├── components/     # Shared UI components
     ├── data/           # Portfolio content data
     ├── hooks/          # Theme, carousel, and scroll hooks
     ├── sections/       # Header, Hero, About, Approach, Skills, Roadmap, Projects, Connect, Footer
     ├── styles/         # Design tokens and base CSS
-    ├── types/          # TypeScript types
     └── utils/          # Helper utilities and tests
 ```
 
 ## Run Locally
 ```bash
-npm install --legacy-peer-deps
+npm ci
 npm run dev
 ```
 
@@ -48,9 +49,10 @@ Build for production:
 npm run build
 ```
 
-Type check:
+Lint and run the unit tests:
 ```bash
 npm run lint
+npm test
 ```
 
 ## Links
