@@ -74,6 +74,9 @@ export function ProjectCard({ project }) {
       >
         <div className="project-details-body">
           <div className="project-details-grid">
+            {project.details.subtitle && (
+              <p className="project-details-subtitle">{project.details.subtitle}</p>
+            )}
             <DetailColumn blocks={project.details.overview} />
             <DetailColumn blocks={project.details.story} />
           </div>

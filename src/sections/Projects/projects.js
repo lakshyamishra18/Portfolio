@@ -11,61 +11,69 @@ export const PROJECTS = [
       'Lets farmers with small loads share one vehicle to the mandi. The fare is split between them, and a trip is booked only when everyone agrees to it.',
     tags: ['React', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'OR-Tools'],
     details: {
+      subtitle: 'Shared agricultural freight and intelligent vehicle routing',
       overview: [
         {
           title: 'About this project',
           paragraphs: [
-            'A farmer with only 10 crates of vegetables should not have to pay for a whole vehicle, especially when nearby farmers are sending produce the same way. Drivers lose money too when they run half empty. CropLift lets one vehicle carry loads from different farmers, even to different mandis (wholesale markets), when the route, timing and space allow it.',
-            'The idea came to me while I was going through rural freight problem statements for the CodeBuild 2.0 hackathon. It is meant for farmers who send small loads and for local pickup and mini-truck drivers.',
+            'Small-scale farmers often need to transport produce to wholesale markets without having enough cargo to justify hiring an entire vehicle. At the same time, local transport operators frequently travel with unused carrying capacity, reducing the profitability of their trips.',
+            'CropLift is an agricultural logistics prototype designed to address both problems through shared freight. It enables farmers travelling along compatible routes to share a single vehicle, even when their pickup points and destination markets differ. The system considers available vehicle capacity, delivery time windows, travel distances and the individual requirements of each shipment to coordinate shared transportation.',
+            'The goal is to make agricultural freight more affordable for farmers while helping local drivers make better use of their vehicles.',
           ],
         },
         {
-          title: 'What you can do',
+          title: 'Core features',
           items: [
-            'Farmers can describe a load, check prices and transport before booking, and accept or decline an offer',
-            'Drivers can register a vehicle with its weight and crate limits, open a shift, and see the route, stops and fare before accepting',
-            'Staff review each vehicle before it can take loads, and handle delivery problems',
-            'Every pickup and delivery is recorded, with a receipt for each load',
-            'If someone cancels before the trip starts, the route and fares are worked out again for the others',
+            'Farmer booking: Farmers can enter their pickup and destination, specify their load, compare available transport options and review estimated fares before confirming a booking.',
+            'Driver onboarding and trip management: Drivers can register their vehicles, define weight and crate capacity, set their availability and review proposed routes, pickup stops and earnings before accepting a trip.',
+            'Shared freight: Compatible shipments can be grouped into a single trip based on their routes, timing and available vehicle space.',
+            'Vehicle verification: An administrative workflow supports vehicle approval and the management of delivery-related issues.',
+            'Shipment tracking and records: The prototype includes workflows for recording pickups, deliveries and individual shipment receipts.',
+            'Cancellation recovery: The trip-planning design accounts for cancellations before departure, recalculating the route and fare terms for the remaining participants.',
           ],
         },
         {
           title: 'How it works',
           paragraphs: [
-            'A React front end talks to a Python (FastAPI) server with a PostgreSQL database. Google OR-Tools plans the order of pickups and drops within the time windows and within the vehicle’s weight and crate limits.',
-            'The fare is split in whole rupees by how much room each load takes and how far it rides. A trip is confirmed only after every farmer and the driver accept the same terms. The route planning uses an optimisation solver, not an AI model.',
+            'CropLift is designed as a full-stack application with a React frontend, a FastAPI backend and a PostgreSQL database. Google OR-Tools is used for route optimisation, considering multiple pickup and delivery locations, time windows, vehicle weight limits and crate capacity.',
+            'The fare allocation model accounts for both the space occupied by a shipment and the distance it travels. A proposed shared trip requires agreement from the participating farmers and the driver before confirmation, ensuring that pricing and trip conditions remain transparent.',
+            'The route-planning approach is based on mathematical optimisation rather than an AI-generated route.',
           ],
         },
       ],
       story: [
         {
-          title: 'The hardest part',
+          title: 'Key engineering challenge',
           paragraphs: [
-            'Cancellations. Say three farmers share a ₹1,080 trip and one drops out. If the other two are asked to pay more, they may cancel too, and the driver needs to know what they will now earn. My rule was to protect the fare the others had agreed to and to ask for approval again.',
+            'One of the most challenging aspects of designing a shared freight system is handling cancellations without creating a chain reaction. For example, if three farmers share a ₹1,080 trip and one cancels, the remaining farmers may no longer accept the revised price, while the driver\'s expected earnings also change.',
+            'The design addresses this by recalculating the remaining trip, avoiding automatic changes to previously agreed fares and requiring fresh approval when revised terms are necessary. This helps balance affordability for farmers with predictable earnings for drivers.',
+            'Another important challenge is fare allocation. A simple weight-based split does not account for the different distances travelled by each shipment or the physical space occupied by crates. The pricing model therefore considers multiple factors rather than weight alone.',
+          ],
+        },
+        {
+          title: 'My role and development process',
+          paragraphs: [
+            'I independently identified the problem, designed the product concept, defined the farmer and driver workflows, and established the rules governing shipment matching, pricing, booking confirmations and cancellations.',
+            'I explored different interface designs, refined the booking experience to reduce unnecessary complexity, and reviewed the prototype through practical user scenarios. AI-assisted development tools were used to support research, interface design and code implementation, while I directed the product decisions and evaluated the resulting workflows.',
           ],
         },
         {
           title: 'What I learned',
           paragraphs: [
-            'I first thought splitting the fare by weight would be enough. It is not. If two loads get off at the first mandi and the third goes further, that extra distance has to be counted, and space depends on crates as well as weight. Building with an AI agent also taught me to write the expected behaviour first and then run test cases against it.',
+            'Building CropLift helped me understand how a real-world logistics problem translates into software requirements, including resource allocation, route optimisation, pricing logic and coordination between multiple users.',
+            'It also taught me the importance of defining expected system behaviour before implementation, considering edge cases early and testing features against realistic scenarios rather than focusing only on whether individual screens work.',
           ],
         },
         {
-          title: 'How I built it',
+          title: 'Current status and limitations',
           paragraphs: [
-            'I picked the problem, worked out the farmer and driver workflows and set the product rules. I reviewed UI drafts made in Stitch and asked for separate farmer and driver screens, no ready-made trips at the start and a simpler booking. AI tools helped with research, drafts and planning, and an AI coding agent wrote most of the code. I checked the screens and sample bookings from a user’s point of view.',
+            'CropLift is currently a functional prototype, not a deployed commercial service. It has not yet been validated with real farmers or transport operators. Route-planning tests use a controlled map-service setup, so live truck routing is not yet verified. Payments are test-only, and the current interface is in English.',
           ],
         },
         {
-          title: 'Good to know',
+          title: 'Future scope',
           paragraphs: [
-            'This is a prototype that has not been tried with real farmers or drivers. Tests use a stand-in for the road map service, so live truck routing is not verified yet. Payments run in test mode only, the screens are in English, and it is not deployed yet.',
-          ],
-        },
-        {
-          title: 'What’s next',
-          paragraphs: [
-            'First I want to try it with farmers and drivers on a regular market-day route and see how transport cost, waiting time, vehicle fill and driver earnings change. After that: booking in Hindi, SMS updates, live GPS tracking, digital payments and finding loads for the drive back from the mandi.',
+            'The next step is to validate the concept with farmers and drivers along an actual market-day route, measuring transport costs, waiting times, vehicle utilisation and driver earnings. Future improvements include Hindi and regional-language booking, SMS notifications, live GPS tracking, production-ready digital payments and return-trip load matching.',
           ],
         },
       ],

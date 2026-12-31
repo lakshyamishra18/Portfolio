@@ -37,6 +37,14 @@
   gap: 32px;
 }
 
+.project-details-subtitle {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--polish-accent);
+}
+
 .project-detail-column {
   display: grid;
   align-content: start;
