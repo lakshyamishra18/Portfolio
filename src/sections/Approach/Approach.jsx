@@ -18,8 +18,8 @@ export const Approach = () => {
             <SectionHeading id="approach-title" text="How I learn." />
           </div>
           <p className="section-note">
-            First-principles curiosity, hands-on experimentation, and honest self-review guide every
-            problem I solve and every interface I ship.
+            I learn best when I can explain a solution, try it on a real example and spot where my
+            first attempt falls short.
           </p>
         </div>
 

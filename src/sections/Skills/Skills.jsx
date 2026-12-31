@@ -13,8 +13,8 @@ export const Skills = () => {
           <div>
             <SectionHeading id="skills-title" text="What I’m working with." />
             <p className="skills-intro">
-              The languages, tools, and habits I’m building across college coursework and personal
-              projects. Tap any skill to see how I use it.
+              What I’ve studied in college and practised in my own projects. Tap a skill to see
+              the topics I’ve covered.
             </p>
           </div>
 

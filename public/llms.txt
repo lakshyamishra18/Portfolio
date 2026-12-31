@@ -1,33 +1,27 @@
 # Lakshya Mishra (lakshya.dev)
 
-> Official portfolio and developer profile of Lakshya Mishra, a first-year B.Tech Computer Science & Engineering (Artificial Intelligence) student at GLA University, Mathura, Uttar Pradesh, India (Class of 2029).
+> First-year B.Tech CSE (AI) student in the CBSOT batch at GLA University, Greater Noida. Lakshya is from Delhi and enjoys maths, problem solving and web development.
 
-## Entity Disambiguation
-- **Full Name**: Lakshya Mishra
-- **Primary Brand / Handle**: `lakshya.dev`
-- **Coding Handles**: GitHub `@lakshyamishra18`, LeetCode `Laksh_ya18`, Codeforces `laksh_ya18`
-- **Role**: Undergraduate B.Tech CSE (AI) Student & Front-End Web Developer
-- **University**: GLA University, Mathura, Uttar Pradesh, India (Class of 2029)
-- **Location**: Mathura, Uttar Pradesh, India
+## Profile
 
-## Executive Summary
-Lakshya Mishra builds responsive web experiences and strengthens core software engineering fundamentals from first principles. He translates dual-theme Figma UI design systems into React and JavaScript applications while practicing Data Structures & Algorithms in Java (LeetCode & Codeforces) and studying Python for Artificial Intelligence coursework.
+- CBSOT stands for Coding Blocks School of Technology.
+- Lakshya studies DSA in Java and has solved 90+ problems on LeetCode, mostly in Java.
+- He is learning React and exploring open source and data science.
 
-## Core Skills
-- **Web Engineering**: React, JavaScript (ES6+), HTML5, CSS3 (Grid, Flexbox, Custom Properties), SVG, HTML5 Canvas, Motion
-- **Programming & CS Foundations**: Java, Data Structures & Algorithms (Arrays, Recursion, Graphs, Trees, Dynamic Programming), Python, Competitive Programming
-- **Design & Tooling**: Figma (UI systems, spacing rhythm, dual-theme architecture), Git, GitHub, Formspree
+## Skills
 
-## Featured Build
-- **lakshya.dev — Interactive Dual-Theme Portfolio**: Designed in Figma and engineered in React & JavaScript. Includes synchronized Dark (`#0B2853`) and Light (`#B5CEFF`) themes with choreographed radial View Transitions, an interactive 50/50 theme comparator slider, a 60fps fluid coding-expression background canvas, responsive mobile navigation, and direct Formspree messaging.
+- Java and DSA: arrays, strings, searching, sorting, recursion, backtracking and complexity analysis.
+- Python: collections, functions and object-oriented programming.
+- Web: HTML, CSS, Bootstrap 5, JavaScript, DOM, localStorage, fetch, Axios and React.
+- Tools: Git, GitHub, Figma basics and prompt engineering coursework.
 
-## Learning Philosophy & Active Roadmap
-- **Approach**: Deconstruct first → Build to verify → Audit & sharpen.
-- **Currently Exploring**: Java DSA & Problem Solving, Full-Stack React & JavaScript, Python & AI Foundations, and UI Craft & Performance.
+## Projects
+
+- **CropLift** is an in-progress prototype that lets farmers share transport to a mandi and split the fare. Its stack includes React, TypeScript, Python, FastAPI, PostgreSQL and OR-Tools.
+- **Personal Portfolio** uses React, JavaScript, CSS and Vite. It includes a theme comparison slider and a Formspree contact form.
 
 ## Verified Profiles & Knowledge Links
 - [Full Knowledge Profile (llms-full.txt)](/llms-full.txt)
 - [GitHub — lakshyamishra18](https://github.com/lakshyamishra18)
 - [LinkedIn — Lakshya Mishra](https://www.linkedin.com/in/lakshya-mishra-53b80b434/)
 - [LeetCode — Laksh_ya18](https://leetcode.com/u/Laksh_ya18/)
-- [Codeforces — laksh_ya18](https://codeforces.com/profile/laksh_ya18)

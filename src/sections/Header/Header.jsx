@@ -114,7 +114,7 @@ export const Header = ({
               <span className="drawer-brand">
                 lakshya<span className="brand-tld">.dev</span>
               </span>
-              <span className="drawer-subtitle mobile-only">B.Tech CSE (AI) · GLA University</span>
+              <span className="drawer-subtitle mobile-only">B.Tech CSE (AI) · CBSOT, GLA University</span>
             </div>
             <button
               ref={drawerCloseRef}
@@ -164,7 +164,7 @@ export const Header = ({
                   exit={{ opacity: 0, scale: 0.95, y: 4 }}
                   transition={{ duration: 0.18, ease: EASE_OUT }}
                 >
-                  A downloadable resume PDF will be published here once finalized.
+                  My resume isn’t available yet. Feel free to get in touch about internships or projects.
                 </motion.div>
               )}
             </AnimatePresence>

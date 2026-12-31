@@ -14,9 +14,8 @@ export function Connect({ nameInputRef }) {
               className="connect-heading-wrap"
             />
             <p className="contact-copy">
-              Whether you’re a recruiter, a fellow student, or someone with an idea or honest
-              feedback—I’d love to hear from you. Drop a note here or reach out on any platform
-              below.
+              If you’ve spotted something I could improve, have a project in mind or know of an
+              internship where I could contribute and learn, I’d love to hear from you.
             </p>
 
             <SocialLinks />

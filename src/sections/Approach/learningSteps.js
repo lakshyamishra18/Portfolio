@@ -4,22 +4,22 @@ export const LEARNING_STEPS = [
   {
     key: 'understand',
     title: 'Understand first',
-    body: 'Before writing a line of code, I break the problem into clear parts and think through edge cases so the approach actually makes sense.',
-    note: 'Clarity on the “why” saves hours of messy fixes later.',
+    body: 'Before I write a binary search, I work out what I’m searching for and which half I can safely rule out.',
+    note: 'Can I explain why the answer is still in range?',
     icon: UnderstandIcon,
   },
   {
     key: 'practice',
     title: 'Learn by building',
-    body: 'I test new ideas through small real projects and timed coding problems—where real gaps show up fast and turn into lasting intuition.',
-    note: 'Building something real beats passive reading every time.',
+    body: 'I try out a concept in a small project. A contact form, for example, gives me a reason to use React state, validation and fetch together.',
+    note: 'What should happen if the request fails?',
     icon: PracticeIcon,
   },
   {
     key: 'refine',
     title: 'Refine the details',
-    body: 'Once something works, I come back with fresh eyes to simplify the logic, tighten the layout, and polish the experience until it feels right.',
-    note: 'The second pass is what turns working work into memorable work.',
+    body: 'Once a solution works, I revisit it. I look for a simpler way to express the logic and check how much time and space it needs.',
+    note: 'Can I make the next read easier?',
     icon: RefineIcon,
   },
 ];

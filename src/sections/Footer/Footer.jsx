@@ -44,8 +44,8 @@ export const Footer = ({ theme, onToggleTheme, onFocusContactForm }) => {
               </span>
             </a>
             <p className="footer-bio">
-              First-year B.Tech CSE (AI) student at GLA University building clean web experiences,
-              solving problems in Java &amp; Python, and documenting my journey as I grow.
+              First-year B.Tech CSE (AI) student at CBSOT, GLA University. I’m learning React,
+              practising DSA in Java and exploring where maths and programming meet.
             </p>
             <button
               type="button"
@@ -91,7 +91,7 @@ export const Footer = ({ theme, onToggleTheme, onFocusContactForm }) => {
         </div>
 
         <div className="footer-bottom-bar">
-          <p className="footer-legal">© 2026 Lakshya Mishra. Designed and built from scratch.</p>
+          <p className="footer-legal">© {new Date().getFullYear()} Lakshya Mishra.</p>
           <a className="back-to-top" href="#top" data-cursor-label="Top">
             BACK TO TOP <span aria-hidden="true">↑</span>
           </a>

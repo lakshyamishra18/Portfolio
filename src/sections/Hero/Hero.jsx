@@ -9,16 +9,16 @@ export function Hero({ theme, heroCopyRef, heroParallaxRef }) {
         <div ref={heroCopyRef} className="hero-copy">
           <p className="hero-kicker">
             <span className="hero-kicker-dot" aria-hidden="true" />
-            <span className="cipher-text">First-year B.Tech CSE (AI) · GLA University</span>
+            <span className="cipher-text">First-year B.Tech CSE (AI) · CBSOT, GLA University</span>
           </p>
 
           <HeroTitle />
           <RoleTicker />
 
           <p className="hero-description">
-            I’m a first-year Computer Science &amp; AI student who enjoys understanding how things
-            work beneath the surface—and turning ideas into clean, thoughtful web experiences. This
-            is where I share what I build, what I’m learning, and where I’m headed next.
+            I enjoy the moment a tricky problem starts to make sense, whether I’m working through
+            a Java algorithm or figuring out how a React interface should behave. Here’s what I’m
+            learning, what I’m building, and where I’m headed next.
           </p>
 
           <div className="hero-actions">

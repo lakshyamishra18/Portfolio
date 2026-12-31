@@ -234,68 +234,6 @@ export const SocialLeetcodeIcon = () => (
   </>
 );
 
-export const SocialCodeforcesIcon = () => (
-  <>
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      fill="none"
-      width="48"
-      height="48"
-      viewBox="456 3464 48 48"
-      className="theme-art theme-art--dark social-icon"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <g>
-        <rect x="456" y="3464" width="48" height="48" rx="24" fill="#1A4A6D" />
-        <g>
-          <path
-            d="M472.2 3487H474.8C475.6 3487 476 3487.4 476 3488.2V3494.8C476 3495.6 475.6 3496 474.8 3496H472.2C471.4 3496 471 3495.6 471 3494.8V3488.2C471 3487.4 471.4 3487 472.2 3487Z"
-            fill="white"
-          />
-          <path
-            d="M478.7 3480H481.3C482.1 3480 482.5 3480.4 482.5 3481.2V3494.8C482.5 3495.6 482.1 3496 481.3 3496H478.7C477.9 3496 477.5 3495.6 477.5 3494.8V3481.2C477.5 3480.4 477.9 3480 478.7 3480Z"
-            fill="white"
-          />
-          <path
-            d="M485.2 3484H487.8C488.6 3484 489 3484.4 489 3485.2V3494.8C489 3495.6 488.6 3496 487.8 3496H485.2C484.4 3496 484 3495.6 484 3494.8V3485.2C484 3484.4 484.4 3484 485.2 3484Z"
-            fill="white"
-          />
-        </g>
-      </g>
-    </svg>
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      fill="none"
-      width="48"
-      height="48"
-      viewBox="456 3464 48 48"
-      className="theme-art theme-art--light social-icon"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <g>
-        <rect x="456" y="3464" width="48" height="48" rx="24" fill="transparent" />
-        <g>
-          <path
-            d="M472.2 3487H474.8C475.6 3487 476 3487.4 476 3488.2V3494.8C476 3495.6 475.6 3496 474.8 3496H472.2C471.4 3496 471 3495.6 471 3494.8V3488.2C471 3487.4 471.4 3487 472.2 3487Z"
-            fill="#0B1C52"
-          />
-          <path
-            d="M478.7 3480H481.3C482.1 3480 482.5 3480.4 482.5 3481.2V3494.8C482.5 3495.6 482.1 3496 481.3 3496H478.7C477.9 3496 477.5 3495.6 477.5 3494.8V3481.2C477.5 3480.4 477.9 3480 478.7 3480Z"
-            fill="#0B1C52"
-          />
-          <path
-            d="M485.2 3484H487.8C488.6 3484 489 3484.4 489 3485.2V3494.8C489 3495.6 488.6 3496 487.8 3496H485.2C484.4 3496 484 3495.6 484 3494.8V3485.2C484 3484.4 484.4 3484 485.2 3484Z"
-            fill="#0B1C52"
-          />
-        </g>
-      </g>
-    </svg>
-  </>
-);
-
-/* Crisp glyph-only icons (currentColor, zero clipPath) for the Mobile & Tablet Navigation Drawer */
 export const DrawerEmailIcon = () => (
   <svg
     width="20"
@@ -356,20 +294,5 @@ export const DrawerLeetcodeIcon = () => (
     <path d="M14.8 4.2 6.2 12.8c-1 1-1 2.1 0 3.1l3.2 3.2c1.1 1.1 2.2 1.1 3.3 0l2.6-2.6" />
     <path d="M9.1 10.1c1.4-1.4 2.9-1.4 4.3 0l2 2" />
     <path d="M11 14.3h8.4" />
-  </svg>
-);
-
-export const DrawerCodeforcesIcon = () => (
-  <svg
-    width="20"
-    height="20"
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    aria-hidden="true"
-    focusable="false"
-  >
-    <rect x="3" y="10.5" width="4.6" height="9.5" rx="1.3" />
-    <rect x="9.7" y="4" width="4.6" height="16" rx="1.3" />
-    <rect x="16.4" y="7.5" width="4.6" height="12.5" rx="1.3" />
   </svg>
 );

@@ -3,10 +3,10 @@ import { BrainCircuit, GitBranch, LayoutGrid, Terminal } from 'lucide-react';
 export const ROADMAP_ITEMS = [
   {
     key: 'dsa',
-    status: 'Daily Practice',
+    status: 'In Practice',
     title: 'Algorithmic Problem Solving',
     description:
-      'Building speed and clarity across recursion, binary search, and dynamic programming in Java through daily practice on LeetCode and Codeforces.',
+      'I’ve solved 90+ problems on LeetCode, mostly in Java. I’m working on recognising when a problem calls for a sliding window, binary search or backtracking.',
     focus: 'Java · DSA · Problem Solving',
     icon: Terminal,
   },
@@ -15,26 +15,26 @@ export const ROADMAP_ITEMS = [
     status: 'Active Build',
     title: 'Web & Interface Design',
     description:
-      'Turning Figma ideas into fast, responsive React websites with clean typography, smooth interactions, and consistent craft across devices.',
+      'I’m using this portfolio to practise responsive layouts, keyboard navigation and React interactions. My next goal is to learn how the front end and server work together.',
     focus: 'React · JavaScript · Figma',
     icon: LayoutGrid,
   },
   {
     key: 'ai',
     status: 'Exploring',
-    title: 'Python & AI Foundations',
+    title: 'Python & Data Science',
     description:
-      'Strengthening my Python, mathematics, and data fundamentals early to build a solid runway for upcoming AI and machine learning coursework.',
-    focus: 'Python · Math · CSE (AI)',
+      'I’m curious about how maths and Python can help me make sense of data. I’d like to explore data science before choosing a specialisation.',
+    focus: 'Python · Maths · Data',
     icon: BrainCircuit,
   },
   {
     key: 'workflow',
-    status: 'Continuous',
-    title: 'Building in Public',
+    status: 'Getting Started',
+    title: 'Exploring Open Source',
     description:
-      'Writing cleaner code, keeping clear project histories on GitHub, and steadily shipping projects that solve real problems.',
-    focus: 'Git · GitHub · Clean Code',
+      'I’m starting to explore open source by reading project documentation and following how changes move from an issue to a pull request.',
+    focus: 'Git · GitHub · Open Source',
     icon: GitBranch,
   },
 ];

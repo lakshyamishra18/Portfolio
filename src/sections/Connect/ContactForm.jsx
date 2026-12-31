@@ -66,7 +66,7 @@ export function ContactForm({ nameInputRef }) {
     try {
       await sendMessage(fields);
       setFormStatus({
-        message: 'Thanks for reaching out—your message is in my inbox.',
+        message: 'Thanks for reaching out. Your message has been sent.',
         kind: 'success',
       });
       pulseButton();
@@ -77,7 +77,7 @@ export function ContactForm({ nameInputRef }) {
       const isAbort = error instanceof Error && error.name === 'AbortError';
       setFormStatus({
         message: isAbort
-          ? 'This is taking longer than expected. Your message may not have arrived—please try again shortly.'
+          ? 'This is taking longer than expected. Your text is still here. Please try again in a minute.'
           : 'Your message could not be sent right now. Your text is still here—please try again.',
         kind: 'error',
       });
@@ -151,7 +151,7 @@ export function ContactForm({ nameInputRef }) {
           ref={messageInputRef}
           id="contact-message"
           name="message"
-          placeholder="Share your idea, feedback, or question..."
+          placeholder="What would you like to say?"
           rows={5}
           maxLength={5000}
           required

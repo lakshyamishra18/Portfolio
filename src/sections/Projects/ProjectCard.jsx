@@ -14,7 +14,7 @@ export function ProjectCard({ project }) {
       aria-labelledby={`${project.id}-project-title`}
       onMouseMove={handleCardPointerMove}
     >
-      <ThemeComparison />
+      {project.preview === 'compare' && <ThemeComparison />}
 
       <div className="project-copy project-copy--fluid">
         <div className="project-heading">

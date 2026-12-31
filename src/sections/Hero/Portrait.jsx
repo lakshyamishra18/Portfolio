@@ -100,7 +100,7 @@ export function Portrait({ theme, heroParallaxRef }) {
             <img
               className="avatar-photo avatar-photo--dark"
               src={PORTRAITS.dark}
-              alt="Lakshya Mishra — B.Tech CSE (AI) Student & Web Developer"
+              alt="Lakshya Mishra"
               loading={theme === 'dark' ? 'eager' : 'lazy'}
               decoding="async"
               fetchPriority={theme === 'dark' ? 'high' : 'low'}

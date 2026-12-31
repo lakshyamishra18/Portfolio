@@ -1,5 +1,9 @@
 /* Summary, highlights, tags and expand button */
 
+.project-card:has(.project-copy:only-child) {
+  min-height: 0;
+}
+
 .project-list {
   margin-top: 24px;
 }

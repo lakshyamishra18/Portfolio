@@ -17,8 +17,7 @@ export const Roadmap = () => {
             <SectionHeading id="roadmap-title" text="Currently exploring." />
           </div>
           <p className="section-note">
-            A live snapshot of the algorithms, interface craft, and CSE (AI) tracks where I’m
-            focusing my energy right now.
+            The questions I’m working through now and the areas I’d like to explore next.
           </p>
         </div>
 

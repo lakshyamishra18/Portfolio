@@ -3,12 +3,10 @@ import {
   SocialGithubIcon,
   SocialLinkedinIcon,
   SocialLeetcodeIcon,
-  SocialCodeforcesIcon,
   DrawerEmailIcon,
   DrawerGithubIcon,
   DrawerLinkedinIcon,
   DrawerLeetcodeIcon,
-  DrawerCodeforcesIcon,
 } from '../components/SocialIcons.jsx';
 
 export const SOCIAL_PROFILES = [
@@ -52,15 +50,5 @@ export const SOCIAL_PROFILES = [
     external: true,
     icon: SocialLeetcodeIcon,
     drawerIcon: DrawerLeetcodeIcon,
-  },
-  {
-    key: 'codeforces',
-    label: 'Codeforces',
-    drawerLabel: 'CF',
-    href: 'https://codeforces.com/profile/laksh_ya18',
-    ariaLabel: 'Lakshya on Codeforces',
-    external: true,
-    icon: SocialCodeforcesIcon,
-    drawerIcon: DrawerCodeforcesIcon,
   },
 ];

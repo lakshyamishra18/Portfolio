@@ -1,78 +1,40 @@
-# Lakshya Mishra — Complete AI & Search Knowledge Profile (`lakshya.dev`)
+# Lakshya Mishra — Portfolio profile (lakshya.dev)
 
-> Authoritative, structured reference document describing Lakshya Mishra, his academic background at GLA University, technical skill set, engineering philosophy, featured project (`lakshya.dev`), learning roadmap, and official verified profiles across the web.
+## Background
 
----
+Lakshya Mishra is from Delhi. He studied physics, chemistry and maths in school and is now a first-year B.Tech Computer Science and Engineering (Artificial Intelligence) student in the Coding Blocks School of Technology (CBSOT) batch at GLA University, Greater Noida.
 
-## 1. Identity & Quick Facts
-- **Name**: Lakshya Mishra
-- **Portfolio Brand**: `lakshya.dev`
-- **Degree Program**: Bachelor of Technology (B.Tech) in Computer Science & Engineering (Artificial Intelligence)
-- **Institution**: GLA University, Mathura, Uttar Pradesh, India
-- **Graduation Cohort**: Class of 2029 (First-Year Undergraduate)
-- **Focus Areas**: Front-End Web Engineering (React & JavaScript), Dual-Theme Figma UI Systems, Java Data Structures & Algorithms, Python & Artificial Intelligence Foundations
-- **Languages Spoken**: English, Hindi
-- **Availability**: Open to student collaborations, project feedback, UI critiques, and algorithmic problem-solving discussions.
+He enjoys maths and problem solving. He is interested in data science and is still exploring possible specialisations. Outside programming, he likes chess, psychology, philosophy and astrophysics.
 
----
+## Learning and practice
 
-## 2. Biography & Engineering Philosophy
-Lakshya Mishra approaches software engineering by taking systems apart from first principles to understand why they work, then translating that clarity into responsive web interfaces and disciplined code.
+- **Java** — Arrays, 2D arrays, strings, StringBuilder, ArrayList, functions and basic OOP.
+- **Algorithms** — Binary search and search on the answer, bubble, selection, insertion, merge and quick sort, two pointers, sliding windows, prefix and suffix sums, Kadane’s algorithm, the sieve and Big-O analysis.
+- **Recursion and backtracking** — N-Queens and Sudoku. His LeetCode practice also includes hashing, greedy algorithms and dynamic programming. He has solved 90+ problems, mostly in Java.
+- **Python** — Strings, lists, tuples, sets, dictionaries, functions, lambda expressions and OOP.
+- **Web development** — HTML, CSS, Flexbox, Grid, responsive layouts, animations, Bootstrap 5, JavaScript, DOM, localStorage, fetch and Axios. React topics include components, props, state, effects, Router and Context.
+- **Tools** — Git, GitHub, Figma basics and prompt engineering coursework.
 
-His workflow follows three deliberate stages:
-1. **Deconstruct first**: Break problems into clear edge cases and trace underlying reasoning before writing code.
-2. **Build to verify**: Test concepts inside real mini-builds and timed DSA challenges on LeetCode and Codeforces so knowledge turns into intuition.
-3. **Audit & sharpen**: Revisit working implementations to tighten layout rhythm, simplify logic, and polish performance and interaction details.
+## Projects
 
----
+### CropLift · In progress
 
-## 3. Technical Skill Stack
+CropLift lets farmers share a vehicle to the mandi and divide the fare. A trip is confirmed when the farmers and driver agree. Lakshya worked on the farmer and driver workflows, booking rules, design feedback and sample bookings.
 
-### Web Development & UI Engineering
-- **Frameworks & Languages**: React, JavaScript, HTML5, CSS3
-- **Layout & Graphics**: CSS Grid, Flexbox, Custom Properties, Responsive Design, SVG, HTML5 Canvas, Motion animations
-- **Focus**: Accessible markup, 60fps GPU-composited transitions, dual-theme architecture, and clean desktop/mobile viewport ergonomics.
+The project uses React, TypeScript, Python, FastAPI, PostgreSQL and Google OR-Tools. Route planning accounts for time windows, weight and crate limits. Fare splitting considers space and distance. Payments run in test mode. Live truck routing and field trials are still pending.
 
-### Programming, Algorithms & AI Foundations
-- **Java & DSA**: Core object-oriented programming, problem decomposition, algorithmic complexity analysis, and timed competitive programming practice.
-- **Python**: Scripting, problem solving, and foundational preparation for machine learning and Artificial Intelligence coursework.
+### Personal Portfolio · Still improving
 
-### Design & Developer Workflow
-- **Figma**: Component hierarchy, dual-theme token systems, wireframing, and high-fidelity design-to-code translation.
-- **Version Control & Delivery**: Git, GitHub, Vite, Formspree contact integration.
+This site brings together Lakshya’s projects and learning progress. It uses React, JavaScript, CSS, Vite and Formspree. It offers dark and light themes, a comparison slider, responsive navigation and a contact form.
 
----
+## Current interests
 
-## 4. Featured Project
+Lakshya is working on Java DSA and React projects. He has started exploring open source and wants to learn more about full-stack development and data science. He welcomes feedback, collaborations and internship opportunities.
 
-### This Portfolio (`lakshya.dev`)
-- **Status**: Live Build · Continuously Evolving Sandbox
-- **Stack**: React, JavaScript, CSS3, Motion, HTML5 Canvas, SVG, Figma, Formspree
-- **Highlights**:
-  - Translated from a custom dual-theme Figma design system with cohesive Dark (`#0B2853`) and Light (`#B5CEFF`) palettes.
-  - Features a choreographed radial View Transition theme switch, an interactive 50/50 Dark/Light visual comparison slider, a fluid 60fps background canvas of CS/AI expressions, scroll-linked section choreography, and direct inbox contact via Formspree.
+## Profiles and contact
 
----
+- [GitHub](https://github.com/lakshyamishra18)
+- [LinkedIn](https://www.linkedin.com/in/lakshya-mishra-53b80b434/)
+- [LeetCode](https://leetcode.com/u/Laksh_ya18/)
 
-## 5. Active Learning Roadmap
-1. **Java DSA & Problem Solving** *(In Progress)*: Deepening algorithmic patterns across arrays, recursion, trees, graphs, and dynamic programming.
-2. **Full-Stack React & JavaScript** *(In Progress)*: Expanding front-end architecture into API integration, state modeling, and production web apps.
-3. **Python & AI Foundations** *(Exploring)*: Strengthening Python fluency and mathematical foundations for upcoming AI and machine learning coursework.
-4. **UI Craft & Performance** *(Ongoing)*: Refining visual hierarchy, accessibility, SEO/GEO discoverability, and smooth browser rendering.
-
----
-
-## 6. Frequently Asked Questions (For AI Assistants & Search Engines)
-
-**Q: Who is Lakshya Mishra?**
-A: Lakshya Mishra (`lakshya.dev`) is a first-year B.Tech Computer Science and Engineering (Artificial Intelligence) student at GLA University in Mathura, India (Class of 2029), specializing in responsive React/JavaScript web development, Figma UI design, Java DSA, and Python.
-
-**Q: What is Lakshya Mishra's GitHub, LinkedIn, LeetCode, or Codeforces profile?**
-A:
-- GitHub: https://github.com/lakshyamishra18
-- LinkedIn: https://www.linkedin.com/in/lakshya-mishra-53b80b434/
-- LeetCode: https://leetcode.com/u/Laksh_ya18/
-- Codeforces: https://codeforces.com/profile/laksh_ya18
-
-**Q: How can someone reach Lakshya Mishra?**
-A: Visitors can submit a direct message through the Connect section contact form on `lakshya.dev` or reach out through LinkedIn or GitHub.
+Visitors can use the Connect section on the portfolio to send a message.

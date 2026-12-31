@@ -81,7 +81,7 @@ Each folder in [src/sections](src/sections) has a main JSX component. Open it fi
 
 **Add a skill.** In [skills.js](src/sections/Skills/skills.js), add the tool name to a track's `tools` array. Use the same spelling as a key in `TOOL_NOTES`. For example, adding `'Git'` to the design track requires a `Git` entry in the notes object. The card displays the note on click.
 
-**Update a project.** Edit `PROJECTS` in [projects.js](src/sections/Projects/projects.js). Give each entry a unique `id`. The summary appears first. The expanded view reads `details` and the `highlights` array. Every card currently uses the same portfolio screenshots, so a project with its own preview needs a corresponding change in [ProjectCard.jsx](src/sections/Projects/ProjectCard.jsx).
+**Update a project.** Edit `PROJECTS` in [projects.js](src/sections/Projects/projects.js). Give each entry a unique `id`. The summary appears first. The expanded view reads `details` and the `highlights` array. The portfolio card uses the comparison slider through its `preview` setting. CropLift uses the full card width for its description and details.
 
 **Replace images.** The two portraits in [src/assets/portraits](src/assets/portraits) are imported by [images.js](src/data/images.js). Vite gives them hashed filenames during the build. The comparison images in [public/assets](public/assets) keep their names. Replace `portfolio-full-dark.jpg` and `portfolio-full-light.jpg` together so the slider compares matching views.
 
