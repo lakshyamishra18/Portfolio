@@ -190,21 +190,9 @@
   }
 }
 
-.identity.identity--aperture.is-boosted .avatar-aperture {
-  animation: none !important;
-  box-shadow:
-    0 0 0 2px rgba(186, 230, 253, 0.85),
-    0 0 36px -4px rgba(125, 211, 252, 0.52),
-    0 18px 42px -14px rgba(2, 8, 24, 0.72) !important;
-}
-
 .orbit-art .orbit-astrolabe-ticks {
   transform-origin: 1010px 369px;
   animation: astrolabe-ticks-spin 64s linear infinite;
-}
-
-.identity.is-boosted .orbit-art .orbit-astrolabe-ticks {
-  animation-duration: 14s;
 }
 
 @keyframes astrolabe-ticks-spin {
@@ -229,11 +217,6 @@
     animation: orbit-comet-flow 18s linear infinite;
   }
 
-  .identity.is-boosted .orbit-art .orbit-outer-arc-stream,
-  .identity.is-boosted .orbit-art .orbit-outer-arc-stream-reverse,
-  .identity.is-boosted .orbit-art .orbit-meridian-stream {
-    animation-duration: 3.2s;
-  }
 }
 
 @keyframes orbit-comet-flow {
@@ -252,22 +235,4 @@
   to {
     stroke-dashoffset: 1000;
   }
-}
-
-.orbit-slingshot-origin {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  margin: auto;
-  width: 61.34%;
-  aspect-ratio: 1 / 1;
-  pointer-events: none;
-  z-index: 4;
-}
-
-.identity.identity--aperture.is-boosted .orbit-stage .orbit-art {
-  filter: drop-shadow(0 0 18px rgba(125, 211, 252, 0.42))
-    drop-shadow(0 0 8px rgba(129, 140, 248, 0.28)) !important;
 }

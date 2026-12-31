@@ -20,30 +20,6 @@
   overflow: visible;
 }
 
-.identity.is-boosted .orbit-outermost-spin {
-  animation-duration: 5.5s !important;
-}
-
-.identity.is-boosted .orbit-ring-spin-reverse {
-  animation-duration: 4.5s !important;
-}
-
-.identity.is-boosted .orbit-ring-spin-slow {
-  animation-duration: 4s !important;
-}
-
-@keyframes aperture-tactile-breath {
-  0% {
-    transform: translate(-50%, -50%) scale(1);
-  }
-  30% {
-    transform: translate(-50%, -50%) scale(1.036);
-  }
-  100% {
-    transform: translate(-50%, -50%) scale(1);
-  }
-}
-
 .orbit-stage::before {
   display: none;
   content: none;
@@ -67,25 +43,10 @@
     0 12px 28px rgba(4, 12, 34, 0.32);
 }
 
-.identity.identity--aperture.is-boosted .avatar-aperture {
-  animation: aperture-tactile-breath 0.62s cubic-bezier(0.22, 1, 0.36, 1);
-  box-shadow:
-    0 0 0 2px rgba(200, 232, 255, 0.72),
-    0 0 28px -4px rgba(124, 196, 250, 0.38),
-    0 12px 28px rgba(4, 12, 34, 0.36);
-}
-
 :root[data-theme='light'] .orbit-stage .avatar-aperture {
   box-shadow:
     0 0 0 1.5px rgba(11, 28, 82, 0.28),
     0 10px 22px rgba(11, 28, 82, 0.12);
-}
-
-:root[data-theme='light'] .identity.identity--aperture.is-boosted .avatar-aperture {
-  animation: aperture-tactile-breath 0.62s cubic-bezier(0.22, 1, 0.36, 1);
-  box-shadow:
-    0 0 0 2px rgba(11, 28, 82, 0.56),
-    0 12px 26px rgba(11, 28, 82, 0.16);
 }
 
 .orbit-stage .avatar-photo {

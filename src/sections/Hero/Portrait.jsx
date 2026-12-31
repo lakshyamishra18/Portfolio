@@ -1,23 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
+import { BOOST_DURATION, boostOrbit } from './orbitBoost.js';
 import { OrbitIllustration } from './OrbitIllustration.jsx';
 import { PORTRAITS } from '../../data/images.js';
 import { computePortraitTilt } from '../../utils/scrollMath.js';
 
-const STARDUST_ANGLES = [0, 36, 72, 108, 144, 180, 216, 252, 288, 324];
+const STARDUST_ANGLES = [0, 60, 120, 180, 240, 300];
 
 export function Portrait({ theme, heroParallaxRef }) {
   const [orbitBoost, setOrbitBoost] = useState(false);
   const [orbitPulseKey, setOrbitPulseKey] = useState(0);
   const orbitBoostTimerRef = useRef(null);
+  const frameRef = useRef(0);
+  const rateRef = useRef(1);
 
   useEffect(
     () => () => {
-      if (orbitBoostTimerRef.current) window.clearTimeout(orbitBoostTimerRef.current);
+      clearTimeout(orbitBoostTimerRef.current);
+      cancelAnimationFrame(frameRef.current);
     },
     [],
   );
 
   function handleOrbitMove(event) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const frame = event.currentTarget;
     const tilt = computePortraitTilt(event.clientX, event.clientY, frame.getBoundingClientRect());
     frame.style.setProperty('--orbit-rot-x', tilt.rotX + 'deg');
@@ -38,16 +43,28 @@ export function Portrait({ theme, heroParallaxRef }) {
     style.setProperty('--glint-y', '24%');
   }
 
-  const triggerOrbitBoost = () => {
-    if (orbitBoostTimerRef.current) {
-      window.clearTimeout(orbitBoostTimerRef.current);
-    }
-    setOrbitPulseKey((k) => k + 1);
+  function triggerOrbitBoost(event) {
+    clearTimeout(orbitBoostTimerRef.current);
+    cancelAnimationFrame(frameRef.current);
+    setOrbitPulseKey((key) => key + 1);
     setOrbitBoost(true);
-    orbitBoostTimerRef.current = window.setTimeout(() => {
-      setOrbitBoost(false);
-    }, 1050);
-  };
+    orbitBoostTimerRef.current = window.setTimeout(() => setOrbitBoost(false), BOOST_DURATION);
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const rings = event.currentTarget.querySelectorAll('.orbit-art g');
+    const animations = Array.from(rings).flatMap((ring) => ring.getAnimations?.() ?? []);
+    const startTime = performance.now();
+    const tick = boostOrbit(animations, startTime, rateRef.current);
+
+    function updateSpeed(time) {
+      rateRef.current = tick(time);
+      if (time - startTime < BOOST_DURATION) {
+        frameRef.current = requestAnimationFrame(updateSpeed);
+      }
+    }
+    frameRef.current = requestAnimationFrame(updateSpeed);
+  }
 
   return (
     <div ref={heroParallaxRef} className="identity-3d-wrap">
@@ -61,7 +78,7 @@ export function Portrait({ theme, heroParallaxRef }) {
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            triggerOrbitBoost();
+            triggerOrbitBoost(e);
           }
         }}
         onMouseMove={handleOrbitMove}
@@ -72,6 +89,7 @@ export function Portrait({ theme, heroParallaxRef }) {
 
           {orbitBoost && (
             <div key={orbitPulseKey} className="orbit-slingshot-origin" aria-hidden="true">
+              <span className="orbit-boost-rim" />
               <span className="orbit-eclipse-arc orbit-eclipse-arc--cyan" />
               <span className="orbit-eclipse-arc orbit-eclipse-arc--indigo" />
               <div className="orbit-stardust-spiral">
@@ -84,8 +102,8 @@ export function Portrait({ theme, heroParallaxRef }) {
                     <span
                       className={`orbit-star-mote ${index % 2 === 0 ? 'is-cyan' : 'is-indigo'}`}
                       style={{
-                        '--star-delay': `${(index % 5) * 0.035}s`,
-                        '--star-reach': `${index % 2 === 0 ? 54 : 38}px`,
+                        '--star-delay': `${index * 0.025}s`,
+                        '--star-reach': `${index % 2 === 0 ? 40 : 28}px`,
                       }}
                     />
                   </span>

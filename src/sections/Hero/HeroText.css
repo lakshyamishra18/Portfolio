@@ -96,18 +96,6 @@
   user-select: none;
 }
 
-.identity.is-boosted .orbit-outermost-spin {
-  animation-duration: 5s;
-}
-
-.identity.is-boosted .orbit-ring-spin-reverse {
-  animation-duration: 3.5s;
-}
-
-.identity.is-boosted .orbit-ring-spin-slow {
-  animation-duration: 6s;
-}
-
 @media (max-width: 600px) {
   .hero-main > .identity-3d-wrap {
     order: -1;
