@@ -285,13 +285,6 @@
     0 10px 22px -14px rgba(11, 28, 82, 0.2);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .hero-kinetic-role:hover {
-    border-color: color-mix(in srgb, var(--focus) 72%, var(--project-border));
-    transform: translateY(-1px);
-  }
-}
-
 .hero-role-marker {
   width: 3px;
   height: 18px;
@@ -317,6 +310,8 @@
   transition: transform 0.2s var(--ease-out-custom);
 }
 
-.scroll-explore-link:hover .scroll-arrow-glyph {
-  transform: translateY(3px);
+@media (hover: hover) and (pointer: fine) {
+  .scroll-explore-link:hover .scroll-arrow-glyph {
+    transform: translateY(3px);
+  }
 }

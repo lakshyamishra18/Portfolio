@@ -14,7 +14,7 @@
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
-  transition: grid-template-rows 0.42s var(--ease-out-custom), opacity 0.16s ease;
+  transition: grid-template-rows 0.32s var(--ease-out-custom), opacity 0.16s ease-out;
 }
 
 .project-card[data-expanded='true'] .project-details {
@@ -33,7 +33,7 @@
   border-top: 1px solid var(--polish-glass-border-hover);
   padding-top: 24px;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 32px;
 }
 
@@ -98,16 +98,12 @@
   .project-details-grid {
     grid-template-columns: 1fr;
     margin-top: 20px;
-    padding-top: 20px;
+    padding-top: 12px;
   }
 
   .project-details-grid,
   .project-detail-column {
     gap: 0;
-  }
-
-  .project-details-grid {
-    padding-top: 12px;
   }
 
   .project-details-subtitle {
@@ -143,6 +139,10 @@
     background: transparent;
     border: 0;
     font: inherit;
+  }
+
+  .project-detail-column button:active {
+    scale: 0.97;
   }
 
   .project-detail-column button svg {
@@ -304,14 +304,6 @@
 .showcase-preset-bar button {
   font-size: 10.5px;
   padding: 4px 8px;
-}
-
-.project-card::before,
-.project-card:before,
-.project-card:hover::before {
-  display: none !important;
-  content: none !important;
-  opacity: 0 !important;
 }
 
 @media (hover: hover) and (pointer: fine) {

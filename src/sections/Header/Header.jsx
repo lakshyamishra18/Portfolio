@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ChevronRight, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { EASE_OUT } from '../../utils/cardSpotlight.js';
 import { Brand } from './Brand.jsx';
 import { DrawerFooter } from './DrawerFooter.jsx';
@@ -21,7 +21,7 @@ function NavLink({ item, index, onClose }) {
         {String(index + 1).padStart(2, '0')}
       </span>
       <span className="nav-link-text">{item.label}</span>
-      <ChevronRight size={15} className="drawer-link-chevron mobile-only" aria-hidden="true" />
+
     </a>
   );
 }
@@ -42,26 +42,54 @@ export const Header = ({
   const drawerCloseRef = useRef(null);
   const resumeBtnRef = useRef(null);
 
-  useEffect(() => {
-    if (menuOpen) {
-      document.body.classList.add('menu-is-open');
-      drawerCloseRef.current?.focus();
-    } else {
-      document.body.classList.remove('menu-is-open');
-    }
+  useLayoutEffect(() => {
+    if (!menuOpen) return;
+    document.body.classList.add('menu-is-open');
 
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        if (menuOpen) {
-          setMenuOpen(false);
-          menuToggleRef.current?.focus();
-        }
+    // Keep the page still while focus moves to the drawer.
+    drawerCloseRef.current?.focus({ preventScroll: true });
+    const desktop = window.matchMedia('(min-width: 1101px)');
+    const handleResize = () => {
+      if (desktop.matches) {
+        setMenuOpen(false);
+        setResumePopoverOpen(false);
+      }
+    };
+    desktop.addEventListener('change', handleResize);
+    return () => {
+      desktop.removeEventListener('change', handleResize);
+      document.body.classList.remove('menu-is-open');
+    };
+  }, [menuOpen, setMenuOpen]);
+
+  function closeAndRestoreFocus() {
+    setResumePopoverOpen(false);
+    setMenuOpen(false);
+    requestAnimationFrame(() => menuToggleRef.current?.focus({ preventScroll: true }));
+  }
+
+  useEffect(() => {
+    function onKeyDown(event) {
+      if (event.key === 'Escape') {
         if (resumePopoverOpen) {
           setResumePopoverOpen(false);
           resumeBtnRef.current?.focus();
+        } else if (menuOpen) {
+          closeAndRestoreFocus();
         }
       }
-    };
+
+      if (!menuOpen || event.key !== 'Tab') return;
+      const controls = navRef.current.querySelectorAll('a[href], button:not(:disabled)');
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      const active = document.activeElement;
+      const outside = !navRef.current.contains(active);
+      if (outside || active === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
+    }
 
     const onPointerDown = (e) => {
       if (
@@ -76,13 +104,13 @@ export const Header = ({
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('pointerdown', onPointerDown);
     return () => {
-      document.body.classList.remove('menu-is-open');
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('pointerdown', onPointerDown);
     };
-  }, [menuOpen, resumePopoverOpen, setMenuOpen]);
+  }, [menuOpen, navRef, resumePopoverOpen, setMenuOpen]);
 
   function closeMenu() {
+    setResumePopoverOpen(false);
     setMenuOpen(false);
   }
 
@@ -122,10 +150,7 @@ export const Header = ({
               className="drawer-close"
               type="button"
               aria-label="Close navigation"
-              onClick={() => {
-                setMenuOpen(false);
-                menuToggleRef.current?.focus();
-              }}
+              onClick={closeAndRestoreFocus}
             >
               <X size={18} strokeWidth={2.2} aria-hidden="true" />
             </button>
@@ -204,7 +229,7 @@ export const Header = ({
         tabIndex={-1}
         aria-label="Close navigation overlay"
         hidden={!menuOpen}
-        onClick={closeMenu}
+        onClick={closeAndRestoreFocus}
       />
     </header>
   );

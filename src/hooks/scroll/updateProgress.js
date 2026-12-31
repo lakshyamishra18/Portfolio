@@ -5,7 +5,7 @@ export function updateProgress(
   { progressBarRef, ringCircleRef, ringPctRef, ringBtnRef, isRingScrolledRef },
 ) {
   if (progressBarRef.current) {
-    progressBarRef.current.style.transform = `scaleX(${progress.toFixed(4)})`;
+    progressBarRef.current.style.transform = `translateX(${((progress - 1) * 100).toFixed(2)}%)`;
   }
   if (ringCircleRef.current) {
     ringCircleRef.current.style.strokeDashoffset = `${(RING_CIRCUMFERENCE * (1 - progress)).toFixed(2)}`;

@@ -112,23 +112,6 @@
   gap: 14px;
 }
 
-.student-facts > div::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: var(--gradient);
-  opacity: 0.9;
-  transform: scaleX(0.45);
-  transform-origin: left center;
-  will-change: transform;
-  transition:
-    transform 0.24s var(--ease-in-out-custom),
-    opacity 0.2s var(--ease-out-custom);
-}
-
 .fact-tile-top {
   display: flex;
   align-items: center;
@@ -181,20 +164,6 @@
       inset 0 0 0 1px var(--focus);
   }
 
-  .student-facts > div:hover::before {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-
-  .student-facts > div:hover .fact-tile-icon {
-    animation: arc-travel-peak 0.24s var(--ease-in-out-custom) forwards;
-    border-color: var(--focus);
-  }
-}
-
-.student-facts > div .fact-tile-icon {
-  animation: icon-zero-gravity 4.4s ease-in-out infinite;
-  animation-delay: calc(var(--float-idx, 0) * 0.55s);
 }
 
 .interactive-bento-tile {
@@ -256,11 +225,4 @@
 
 .student-facts > div {
   padding: 18px 20px;
-}
-
-.student-facts > div::before,
-.student-facts > div:hover::before {
-  display: none !important;
-  content: none !important;
-  opacity: 0 !important;
 }

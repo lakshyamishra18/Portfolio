@@ -20,7 +20,11 @@ export function Portrait({ theme, heroParallaxRef }) {
   );
 
   function handleOrbitMove(event) {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (event.pointerType !== 'mouse') return;
+    const canTilt = window.matchMedia(
+      '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
+    );
+    if (!canTilt.matches) return;
     const frame = event.currentTarget;
     const tilt = computePortraitTilt(event.clientX, event.clientY, frame.getBoundingClientRect());
     frame.style.setProperty('--orbit-rot-x', tilt.rotX + 'deg');
@@ -83,8 +87,8 @@ export function Portrait({ theme, heroParallaxRef }) {
             triggerOrbitBoost(e);
           }
         }}
-        onMouseMove={handleOrbitMove}
-        onMouseLeave={handleOrbitLeave}
+        onPointerMove={handleOrbitMove}
+        onPointerLeave={handleOrbitLeave}
       >
         <div className="orbit-stage">
           <OrbitIllustration />

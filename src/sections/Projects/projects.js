@@ -40,8 +40,6 @@ export const PROJECTS = [
             'The route-planning approach is based on mathematical optimisation rather than an AI-generated route.',
           ],
         },
-      ],
-      story: [
         {
           title: 'Key engineering challenge',
           paragraphs: [
@@ -50,6 +48,8 @@ export const PROJECTS = [
             'Another important challenge is fare allocation. A simple weight-based split does not account for the different distances travelled by each shipment or the physical space occupied by crates. The pricing model therefore considers multiple factors rather than weight alone.',
           ],
         },
+      ],
+      story: [
         {
           title: 'My role and development process',
           paragraphs: [

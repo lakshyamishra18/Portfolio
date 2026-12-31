@@ -14,13 +14,17 @@ export function FactCard({ fact }) {
       data-cursor-label={isOpen ? undefined : 'Peek'}
       data-cursor-pushed={isOpen ? 'true' : undefined}
       onPointerEnter={(event) => {
-        if (event.pointerType === 'mouse') setIsOpen(true);
+        if (event.pointerType === 'mouse' && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+          setIsOpen(true);
+        }
       }}
       onPointerLeave={(event) => {
         if (event.pointerType === 'mouse') setIsOpen(false);
       }}
       onClick={(event) => {
-        if (event.detail === 0 || event.nativeEvent.pointerType !== 'mouse') {
+        const mouseHover = event.nativeEvent.pointerType === 'mouse' &&
+          window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        if (event.detail === 0 || !mouseHover) {
           setIsOpen((open) => !open);
         }
       }}

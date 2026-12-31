@@ -297,3 +297,14 @@ header[data-scrolled='true'] {
     min-height: 44px;
   }
 }
+
+@media (pointer: coarse) {
+  .navigation .enhanced-nav-links .nav-pill-link,
+  .navigation .theme-toggle {
+    min-height: 44px;
+  }
+}
+
+.nav-pill-link:active {
+  scale: 0.97;
+}

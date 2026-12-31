@@ -12,14 +12,6 @@
   font-size: 12.5px;
 }
 
-.learning-step::before,
-.learning-step:hover::before,
-.learning-step.is-step-active::before {
-  display: none !important;
-  content: none !important;
-  opacity: 0 !important;
-}
-
 @media (hover: hover) and (pointer: fine) {
   .learning-step:hover {
     filter: none !important;
@@ -171,12 +163,12 @@
   }
 
   .learning-step {
-    flex: 0 0 min(83%, 312px);
+    flex: 0 0 min(92%, 326px);
     min-width: 0;
     scroll-snap-align: start;
     scroll-snap-stop: always;
     border-radius: 18px;
-    padding: 20px 18px;
+    padding: 20px 16px;
     transition:
       transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 0.24s ease,
@@ -336,5 +328,34 @@
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .learning-step:hover .learning-icon {
     transform: translateY(-2px) rotate(-4deg);
+  }
+}
+
+@media (min-width: 1101px) {
+  .learning-grid {
+    gap: clamp(24px, 4vw, 56px);
+  }
+
+  .learning-step,
+  .learning-step:hover,
+  .learning-step.is-step-active {
+    padding: 16px 0;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    transform: none !important;
+  }
+
+  .approach-active-indicator {
+    left: 0;
+    right: 0;
+    height: 2px;
+    border-radius: 2px;
+  }
+
+  .learning-step-takeaway {
+    font-size: 14px !important;
+    line-height: 1.55;
   }
 }

@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react';
-import { resolveCarouselActiveIndex, resolveDeviceTier } from '../utils/scrollMath.js';
+import { resolveCarouselActiveIndex } from '../utils/scrollMath.js';
 
 export function useCarousel(itemCount) {
   const containerRef = useRef(null);
   const drag = useRef(null);
+  const requested = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   function handleScroll() {
@@ -11,8 +12,14 @@ export function useCarousel(itemCount) {
     const firstCard = container?.firstElementChild;
     if (!firstCard) return;
 
-    const isCoarse = window.matchMedia('(hover: none), (pointer: coarse)').matches;
-    if (resolveDeviceTier(window.innerWidth, isCoarse) === 'desktop') return;
+    if (window.innerWidth > 1100) return;
+
+    if (requested.current !== null) {
+      const target = container.children[requested.current];
+      const offset = target.offsetLeft - firstCard.offsetLeft;
+      if (Math.abs(container.scrollLeft - offset) > 1) return;
+      requested.current = null;
+    }
 
     const style = window.getComputedStyle(container);
     const gap = Number.parseFloat(style.columnGap || style.gap) || 14;
@@ -26,7 +33,8 @@ export function useCarousel(itemCount) {
     if (!card) return;
 
     setActiveIndex(index);
-    // Use the distance between the two edges, even when the parent is positioned.
+    requested.current = index;
+    // Use layout positions so the depth effect cannot shift the scroll target.
     const offset = card.offsetLeft - container.firstElementChild.offsetLeft;
     const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       ? 'instant'
@@ -35,7 +43,9 @@ export function useCarousel(itemCount) {
   }
 
   function startDrag(event) {
-    if (event.touches.length !== 1 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    requested.current = null;
+    if (event.touches.length !== 1 || window.innerWidth > 1100) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const touch = event.touches[0];
     drag.current = { x: touch.clientX, y: touch.clientY };
   }
@@ -49,7 +59,8 @@ export function useCarousel(itemCount) {
     if (Math.abs(dx) <= Math.abs(dy)) return;
     const atEnd = deck.scrollLeft >= deck.scrollWidth - deck.clientWidth - 1;
     const pulling = (dx > 0 && deck.scrollLeft <= 0) || (dx < 0 && atEnd);
-    deck.style.setProperty('--edge-pull', pulling ? Math.sign(dx) * Math.min(24, Math.abs(dx) * 0.2) + 'px' : '0px');
+    const distance = pulling ? Math.sign(dx) * Math.min(24, Math.abs(dx) * 0.2) : 0;
+    deck.style.setProperty('--edge-pull', distance + 'px');
   }
 
   function endDrag() {
@@ -59,6 +70,12 @@ export function useCarousel(itemCount) {
 
   const deckEvents = {
     onScroll: handleScroll,
+    onWheel: () => { requested.current = null; },
+    onPointerDown: () => { requested.current = null; },
+    onScrollEnd: () => {
+      requested.current = null;
+      handleScroll();
+    },
     onTouchStart: startDrag,
     onTouchMove: stretchEdge,
     onTouchEnd: endDrag,

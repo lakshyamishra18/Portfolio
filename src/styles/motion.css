@@ -203,24 +203,9 @@ main,
   }
 }
 
-@keyframes arc-travel-peak {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translateY(-3px) scale(1.06);
-    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
-  }
-  100% {
-    transform: translateY(-2px) scale(1.03);
-    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.24));
-  }
-}
-
 @media (hover: hover) and (pointer: fine) {
   .button:hover {
     filter: brightness(1.07);
-    transform: translateY(-2px);
     box-shadow: 0 14px 28px -8px rgba(6, 4, 33, 0.35);
   }
 
@@ -230,50 +215,6 @@ main,
 
   .sheen-card:hover::after {
     left: 145%;
-  }
-}
-
-@keyframes icon-zero-gravity {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -4px, 0);
-  }
-}
-
-@keyframes chip-wave-float {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -3px, 0);
-  }
-}
-
-@keyframes social-wave-float {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -5px, 0);
-  }
-}
-
-@keyframes comparison-handle-breathe {
-  0%,
-  100% {
-    box-shadow:
-      0 2px 6px rgba(0, 0, 0, 0.25),
-      0 0 0 0 var(--focus-ring);
-  }
-  50% {
-    box-shadow:
-      0 6px 14px rgba(0, 0, 0, 0.35),
-      0 0 0 6px transparent;
   }
 }
 

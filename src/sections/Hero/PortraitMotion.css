@@ -108,7 +108,9 @@
   opacity: 0.74;
 }
 
-.identity.identity--aperture:hover .orbit-caption.orbit-caption--centered {
-  opacity: 1;
-  letter-spacing: 2.6px;
+@media (hover: hover) and (pointer: fine) {
+  .identity.identity--aperture:hover .orbit-caption.orbit-caption--centered {
+    opacity: 1;
+    letter-spacing: 2.6px;
+  }
 }

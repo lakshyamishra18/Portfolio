@@ -18,11 +18,9 @@ function moveCard(card, offset, brightness) {
 }
 
 export function resetCardMotion(layout) {
-  const { facts, steps, skills, roadmap, projects, contact, footer, nodes } = layout;
+  const { facts, roadmap, projects, contact, footer, nodes } = layout;
   for (const { element } of [
     ...facts,
-    ...steps,
-    ...skills,
     ...roadmap,
     ...projects,
     ...contact,
@@ -90,17 +88,6 @@ export function updateSections(layout, sections, scrollY, desktopMotion, reduced
           node.style.transform = 'scale(' + (0.88 + energy * 0.24).toFixed(3) + ')';
         });
       }
-      moveCards(layout.steps, (index) => (index === 1 ? 9 : 4));
-    }
-
-    if (id === 'skills') {
-      const progress = reveal(top, 0.98, 0.42);
-      layout.meters.forEach((meter) => {
-        const target = Number(meter.dataset.meterTarget || '0.8');
-        const scale = 0.12 + (target - 0.12) * progress;
-        meter.style.transform = 'scaleX(' + scale.toFixed(3) + ')';
-      });
-      moveCards(layout.skills, (index) => (index === 1 ? 10 : 4), progress);
     }
 
     if (desktopMotion && id === 'roadmap') {

@@ -38,11 +38,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .animated-btn:hover {
-    transform: translateY(-1.5px);
-  }
-
-  .animated-btn:hover::after {
+  .animated-btn:not(.send-button):hover::after {
     animation: none;
     transform: translateX(145%) skewX(-18deg);
   }
@@ -105,8 +101,12 @@ h2 {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .enhanced-brand:hover {
-    transform: translateY(-1px);
+  .enhanced-brand .brand-text {
+    transition: translate 0.18s ease-out;
+  }
+
+  .enhanced-brand:hover .brand-text {
+    translate: 0 -1px;
   }
 }
 
@@ -166,7 +166,7 @@ h2 {
 
   .magnetic-hit .magnetic-action[data-pulling],
   .magnetic-action[data-pulling] .magnetic-content {
-    will-change: translate;
+    will-change: translate, scale;
     transition-duration: 0.14s;
     transition-timing-function: ease-in-out;
   }

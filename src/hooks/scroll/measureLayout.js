@@ -26,17 +26,14 @@ export function measureLayout() {
     clientHeight: root.clientHeight,
     sections,
     facts: measureAll('.student-facts > div'),
-    steps: measureAll('.learning-step'),
-    skills: measureAll('.skill-card'),
     roadmap: measureAll('.roadmap-card'),
     projects: measureAll('.project-card'),
     contact: measureAll('.contact-form'),
     footer: measureAll('.footer-callout'),
     mobileCards: measureAll(
-      '.student-facts > div, .skill-card, .project-card, .contact-form, .footer-callout',
+      '.student-facts > div, .project-card, .contact-form, .footer-callout',
     ),
     pipeline: document.querySelector('.approach-pipeline-fill'),
     nodes: document.querySelectorAll('.approach-pipeline-node'),
-    meters: document.querySelectorAll('.skill-meter-fill[data-meter-target]'),
   };
 }

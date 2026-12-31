@@ -131,6 +131,11 @@ export function ContactForm({ nameInputRef }) {
     }
   }
 
+  let sendLabel = 'Hold to send message';
+  if (isSubmitting) sendLabel = 'Sending…';
+  else if (confirmation === 'ready') sendLabel = 'Release to send';
+  else if (confirmation === 'keyboard') sendLabel = 'Press again to send';
+
   return (
     <form
       id="contact-form"
@@ -251,8 +256,7 @@ export function ContactForm({ nameInputRef }) {
           <span className="magnetic-content" aria-live="polite">
             {isSubmitting && <LoaderCircle size={18} className="send-spinner" aria-hidden="true" />}
             <span className="send-label">
-              {isSubmitting ? 'Sending…' : confirmation === 'ready' ? 'Release to send' :
-                confirmation === 'keyboard' ? 'Press again to send' : 'Hold to send message'}
+              {sendLabel}
             </span>
           </span>
         </button>

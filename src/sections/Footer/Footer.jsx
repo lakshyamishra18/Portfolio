@@ -21,7 +21,7 @@ export const Footer = ({ theme, onToggleTheme, onFocusContactForm }) => {
               I’d be happy to walk you through it.
             </p>
           </div>
-          <div className="footer-callout-actions">
+          <div className="footer-callout-actions magnetic-hit">
             <button
               type="button"
               className="button button-primary animated-btn magnetic-action footer-cta-btn"
@@ -62,7 +62,7 @@ export const Footer = ({ theme, onToggleTheme, onFocusContactForm }) => {
               {FOOTER_EXPLORE_LINKS.map((link) => (
                 <li key={link.href}>
                   <a href={link.href} data-cursor-label="Go">
-                    {link.label}
+                    <span>{link.label}</span>
                   </a>
                 </li>
               ))}
@@ -80,7 +80,7 @@ export const Footer = ({ theme, onToggleTheme, onFocusContactForm }) => {
                     rel="noopener noreferrer"
                     data-cursor-label="Open"
                   >
-                    {profile.label} <ArrowUpRight size={13} aria-hidden="true" />
+                    <span>{profile.label} <ArrowUpRight size={13} aria-hidden="true" /></span>
                   </a>
                 </li>
               ))}

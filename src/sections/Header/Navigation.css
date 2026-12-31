@@ -76,19 +76,16 @@
     z-index: 1;
   }
 
-  .enhanced-nav-links .nav-pill-link:hover {
-    opacity: 1;
-    text-decoration: none !important;
+  @media (hover: hover) and (pointer: fine) {
+    .enhanced-nav-links .nav-pill-link:hover {
+      opacity: 1;
+      text-decoration: none !important;
+    }
   }
 
   .enhanced-nav-links .nav-pill-link:not(.is-active) {
     opacity: 0.84;
   }
-}
-
-.enhanced-brand.is-decoding .brand-tld {
-  color: var(--focus);
-  transition: color 0.18s ease;
 }
 
 .site-header.enhanced-header,
@@ -170,7 +167,6 @@
       background-color 0.2s ease;
   }
 
-  .navigation.navigation--balanced .nav-pill-link:hover,
   .navigation.navigation--balanced .nav-pill-link.is-active {
     opacity: 1;
     text-decoration: none;

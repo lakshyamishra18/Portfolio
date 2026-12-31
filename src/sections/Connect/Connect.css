@@ -36,10 +36,6 @@
   transition: transform 0.16s ease;
 }
 
-.social-links a:hover {
-  transform: translateY(-3px);
-}
-
 .contact-form {
   padding: 32px;
   border: 1px solid var(--form-border);

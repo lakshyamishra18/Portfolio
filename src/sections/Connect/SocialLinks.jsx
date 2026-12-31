@@ -21,7 +21,7 @@ export function SocialLinks() {
     <div
       className="social-links"
       data-tooltip-warm={String(tooltipWarm)}
-      onMouseLeave={resetTooltip}
+      onPointerLeave={resetTooltip}
     >
       {SOCIAL_PROFILES.map((profile) => {
         const SocialIcon = profile.icon;
@@ -36,7 +36,9 @@ export function SocialLinks() {
             }
             data-tooltip={profile.label}
             data-cursor-label={profile.cursorLabel}
-            onMouseEnter={showTooltip}
+            onPointerEnter={(event) => {
+              if (event.pointerType === 'mouse') showTooltip();
+            }}
             onFocus={showTooltip}
           >
             <span className="social-icon-inner">

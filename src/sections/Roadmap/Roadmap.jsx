@@ -21,33 +21,6 @@ export const Roadmap = () => {
           </p>
         </div>
 
-        <div ref={containerRef} className="roadmap-grid" {...deckEvents}>
-          {ROADMAP_ITEMS.map((item, index) => {
-            const TrackIcon = item.icon;
-            const isDeckActive = activeIndex === index;
-            return (
-              <article
-                key={item.key}
-                className={`roadmap-card sheen-card ${isDeckActive ? 'is-mobile-deck-active' : ''}`}
-                onClick={() => window.innerWidth <= 1100 ? showCard(index) : setActiveIndex(index)}
-                onMouseMove={handleCardPointerMove}
-              >
-                <div className="card-inner">
-                  <div className="roadmap-card-top">
-                    <span className="roadmap-icon" aria-hidden="true">
-                      <TrackIcon size={18} />
-                    </span>
-                    <span className="roadmap-status-text">{item.status}</span>
-                  </div>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                  <span className="roadmap-focus-tag">{item.focus}</span>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-
         <CarouselControls
           items={ROADMAP_ITEMS}
           activeIndex={activeIndex}
@@ -55,7 +28,34 @@ export const Roadmap = () => {
           hint="Swipe tracks"
           label="Roadmap navigation"
           itemName="roadmap track"
-        />
+        >
+          <div ref={containerRef} className="roadmap-grid" {...deckEvents}>
+            {ROADMAP_ITEMS.map((item, index) => {
+              const TrackIcon = item.icon;
+              const isDeckActive = activeIndex === index;
+              return (
+                <article
+                  key={item.key}
+                  className={`roadmap-card sheen-card ${isDeckActive ? 'is-mobile-deck-active' : ''}`}
+                  onClick={() => window.innerWidth <= 1100 ? showCard(index) : setActiveIndex(index)}
+                  onMouseMove={handleCardPointerMove}
+                >
+                  <div className="card-inner">
+                    <div className="roadmap-card-top">
+                      <span className="roadmap-icon" aria-hidden="true">
+                        <TrackIcon size={18} />
+                      </span>
+                      <span className="roadmap-status-text">{item.status}</span>
+                    </div>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                    <span className="roadmap-focus-tag">{item.focus}</span>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </CarouselControls>
       </div>
     </section>
   );

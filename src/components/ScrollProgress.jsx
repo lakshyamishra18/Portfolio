@@ -5,7 +5,7 @@ export const ScrollProgressBar = ({ progressBarRef }) => (
     ref={progressBarRef}
     className="scroll-progress-bar"
     aria-hidden="true"
-    style={{ width: '100%', transform: 'scaleX(0)' }}
+    style={{ width: '100%', transform: 'translateX(-100%)' }}
   />
 );
 

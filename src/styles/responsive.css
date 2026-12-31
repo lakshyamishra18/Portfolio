@@ -86,8 +86,8 @@
   .mobile-deck-controls {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    justify-content: center;
+    gap: 4px;
     margin-top: 10px;
     padding-inline: 2px;
   }
@@ -108,7 +108,7 @@
   .mobile-deck-dot {
     display: grid;
     place-items: center;
-    width: clamp(32px, 9.5vw, 44px);
+    width: 44px;
     height: 44px;
     padding: 0;
     border: 0;
@@ -135,9 +135,73 @@
     scale: 0.97;
   }
 
-  @media (max-width: 370px) {
-    .mobile-deck-hint { display: none; }
+  .deck-frame {
+    position: relative;
+    margin-inline: 26px;
   }
+
+  .deck-arrow.mobile-only {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: clamp(76px, 32%, 116px);
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--polish-accent);
+    z-index: 3;
+    transition: scale 0.14s ease-out;
+  }
+
+  .deck-arrow::before {
+    content: '';
+    position: absolute;
+    inset: 0 8px;
+    border-radius: 10px;
+    border: 1px solid var(--polish-accent-border);
+    background: var(--polish-glass-bg);
+    box-shadow: var(--polish-glass-highlight);
+  }
+
+  .deck-arrow svg {
+    position: relative;
+    transition: translate 0.18s var(--ease-out-custom);
+  }
+
+  .deck-previous { left: -40px; }
+  .deck-next { right: -40px; }
+
+  .deck-arrow:active { scale: 0.97; }
+  .deck-arrow:focus-visible { outline-offset: 1px; border-radius: 12px; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .deck-previous:hover svg { translate: -3px 0; }
+    .deck-next:hover svg { translate: 3px 0; }
+  }
+
+  @media (min-width: 601px) {
+    .deck-frame { margin-inline: 12px; }
+    .deck-previous { left: -56px; }
+    .deck-next { right: -56px; }
+  }
+
+  @media (max-width: 370px) {
+    .deck-frame { margin-inline: 24px; }
+    .deck-previous { left: -38px; }
+    .deck-next { right: -38px; }
+  }
+
+  .mobile-deck-hint { margin-right: auto; }
+  .mobile-deck-counter { margin-left: auto; }
+
+  @media (max-width: 480px) {
+    .mobile-deck-hint,
+    .mobile-deck-counter { display: none; }
+  }
+
 
   .mobile-deck-counter {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -259,7 +323,7 @@
 @media (max-width: 600px) {
   .learning-grid::after,
   .roadmap-grid::after {
-    flex-basis: calc(100% - min(83%, 312px) - 12px);
+    flex-basis: calc(100% - min(92%, 326px) - 12px);
   }
 }
 

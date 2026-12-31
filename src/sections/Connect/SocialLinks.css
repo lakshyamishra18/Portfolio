@@ -63,18 +63,18 @@
   filter: blur(0px);
 }
 
-.social-links[data-tooltip-warm='true'] a[data-tooltip]:hover::after,
-.social-links[data-tooltip-warm='true'] a[data-tooltip]:focus-visible::after {
+.social-links a[data-tooltip]:focus-visible::after {
   opacity: 1;
   transform: translate(-50%, 0) scale(1);
   filter: blur(0px);
 }
 
-.social-links a[data-tooltip]:hover::after,
-.social-links a[data-tooltip]:focus-visible::after {
-  opacity: 1;
-  transform: translate(-50%, 0) scale(1);
-  filter: blur(0px);
+@media (hover: hover) and (pointer: fine) {
+  .social-links a[data-tooltip]:hover::after {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+    filter: blur(0px);
+  }
 }
 
 .contact-form {

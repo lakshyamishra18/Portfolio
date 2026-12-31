@@ -97,7 +97,7 @@
   box-shadow:
     0 0 0 3px rgba(56, 189, 248, 0.22),
     0 0 10px rgba(56, 189, 248, 0.75);
-  animation: polish-pulse-dot 2.6s ease-in-out infinite;
+
 }
 
 :root[data-theme='light'] .hero-kicker-dot {
@@ -105,18 +105,6 @@
   box-shadow:
     0 0 0 3px rgba(37, 99, 235, 0.18),
     0 0 8px rgba(37, 99, 235, 0.45);
-}
-
-@keyframes polish-pulse-dot {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.65;
-    transform: scale(0.86);
-  }
 }
 
 .hero h1,

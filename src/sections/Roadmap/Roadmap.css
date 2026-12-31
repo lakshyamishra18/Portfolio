@@ -30,18 +30,6 @@
   overflow: hidden;
 }
 
-.roadmap-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: var(--gradient);
-  opacity: 0.65;
-  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 .roadmap-card .card-inner {
   display: flex;
   flex-direction: column;
@@ -103,10 +91,6 @@
       0 20px 38px -12px rgba(6, 4, 33, 0.34);
   }
 
-  .roadmap-card:hover::before {
-    opacity: 1;
-  }
-
   .roadmap-card:hover .roadmap-icon {
     transform: translateY(-2px) scale(1.06);
     border-color: var(--focus);
@@ -158,13 +142,6 @@
 .roadmap-focus-tag {
   padding-top: 8px;
   font-size: 11.5px;
-}
-
-.roadmap-card::before,
-.roadmap-card:hover::before {
-  display: none !important;
-  content: none !important;
-  opacity: 0 !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -261,12 +238,12 @@
   }
 
   .roadmap-card {
-    flex: 0 0 min(83%, 312px);
+    flex: 0 0 min(92%, 326px);
     min-width: 0;
     scroll-snap-align: start;
     scroll-snap-stop: always;
     border-radius: 18px;
-    padding: 20px 18px;
+    padding: 20px 16px;
     transition:
       transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 0.24s ease,
@@ -390,7 +367,13 @@
   letter-spacing: 0.03em;
 }
 
-.roadmap-card:hover .roadmap-status-text,
+@media (hover: hover) and (pointer: fine) {
+  .roadmap-card:hover .roadmap-status-text {
+    background: color-mix(in srgb, var(--polish-accent) 18%, transparent);
+    border-color: var(--polish-accent);
+  }
+}
+
 .roadmap-card.is-mobile-deck-active .roadmap-status-text {
   background: color-mix(in srgb, var(--polish-accent) 18%, transparent);
   border-color: var(--polish-accent);

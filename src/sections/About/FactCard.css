@@ -1,4 +1,4 @@
-/* Fact card states and story line */
+/* Fact card states and responsive layout */
 
 @media (hover: hover) and (pointer: fine) {
   .student-facts > div:hover {
@@ -155,11 +155,6 @@
 
   :root[data-theme='light'] .student-facts > div[data-mobile-focus='true'] {
     border-color: color-mix(in srgb, var(--ink) 48%, var(--skill-outline));
-  }
-
-  .student-facts > div[data-mobile-focus='true']::before {
-    transform: scaleX(0.92);
-    opacity: 1;
   }
 
   .student-facts > div:active {

@@ -166,3 +166,8 @@
     font-size: 12px !important;
   }
 }
+
+.project-showcase:has(.comparison-range:active) .comparison-divider,
+.project-showcase:has(.comparison-range:active) .comparison-dark {
+  will-change: transform, clip-path;
+}

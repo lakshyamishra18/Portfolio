@@ -14,7 +14,7 @@
 
 .scroll-arrow-glyph {
   display: inline-block;
-  animation: scroll-chevron-breathe 2.4s ease-in-out infinite;
+  animation: scroll-chevron-breathe 1.4s ease-in-out 2;
 }
 
 @media (prefers-reduced-motion: reduce) {

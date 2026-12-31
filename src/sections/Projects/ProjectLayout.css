@@ -153,9 +153,10 @@
   }
 
   .showcase-preset-bar button {
-    font-size: 10px !important;
+    font-size: 12px !important;
     padding: 4px 8px !important;
-    min-height: 24px !important;
+    min-height: 44px !important;
+    min-width: 44px;
   }
 
   .comparison-divider > span {
@@ -185,13 +186,6 @@
     border-color: var(--polish-glass-border-hover) !important;
     box-shadow: var(--polish-glass-shadow-hover) !important;
   }
-}
-
-.project-card::before {
-  height: 2px !important;
-  width: 100% !important;
-  background: linear-gradient(90deg, transparent, var(--polish-accent), transparent) !important;
-  opacity: 0.7;
 }
 
 .project-media {
@@ -230,7 +224,6 @@
   color: rgba(241, 245, 249, 0.82) !important;
 }
 
-.showcase-preset-bar button:hover,
 .showcase-preset-bar button.is-active {
   color: #ffffff !important;
 }
