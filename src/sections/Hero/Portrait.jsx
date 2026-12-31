@@ -47,14 +47,14 @@ export function Portrait({ theme, heroParallaxRef }) {
     const bounds = event.currentTarget.querySelector('.orbit-stage').getBoundingClientRect();
     const x = event.clientX - bounds.left - bounds.width / 2;
     const y = event.clientY - bounds.top - bounds.height / 2;
-    const angle = event.type === 'keydown' ? 0 : Math.atan2(y, x) * 180 / Math.PI + 90;
+    const angle = event.detail ? (Math.atan2(y, x) * 180) / Math.PI + 90 : 0;
     setPulse((previous) => ({ key: previous.key + 1, angle }));
     setOrbitBoost(true);
     orbitBoostTimerRef.current = window.setTimeout(() => setOrbitBoost(false), BOOST_DURATION);
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const rings = event.currentTarget.querySelectorAll('.orbit-art g');
+    const rings = event.currentTarget.querySelectorAll('.orbit-art g:not(.orbit-plane)');
     const animations = Array.from(rings).flatMap((ring) => ring.getAnimations?.() ?? []);
     const startTime = performance.now();
     const tick = boostOrbit(animations, startTime, rateRef.current);

@@ -18,7 +18,6 @@
   --rim: #1744c6;
   --glow: #2563eb;
   --trail: #4338ca;
-  --head: #ffffff;
 }
 
 .orbit-boost-rim,
@@ -78,7 +77,16 @@
   box-shadow: 0 0 0 2px var(--rim), 0 0 12px 5px var(--glow);
 }
 
+.orbit-plane {
+  transform-origin: 1010px 369px;
+  transform: rotate(var(--inclination));
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .identity.is-boosted .orbit-plane {
+    animation: orbit-align 1.2s ease-in-out;
+  }
+
   .orbit-boost-rim {
     animation: orbit-rim-pulse 1.2s ease-in-out both;
   }
@@ -105,6 +113,11 @@
   .orbit-comet {
     display: none;
   }
+}
+
+@keyframes orbit-align {
+  0%, 100% { transform: rotate(var(--inclination)); }
+  42%, 58% { transform: rotate(0deg); }
 }
 
 @keyframes orbit-rim-pulse {

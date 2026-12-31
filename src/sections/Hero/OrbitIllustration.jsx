@@ -154,7 +154,7 @@ const drawOrbit = (variant) => {
         <circle cx="1010" cy="369" r="218" fill={`url(#${idPrefix}-halo)`} />
 
         {/* 1. Third Steep Meridian Gyroscopic Plane (+64deg) — Chromatic Indigo Depth */}
-        <g transform="rotate(64 1010 369)">
+        <g className="orbit-plane" style={{ '--inclination': '64deg' }}>
           <ellipse
             cx="1010"
             cy="369"
@@ -181,7 +181,7 @@ const drawOrbit = (variant) => {
         </g>
 
         {/* 2. Primary 3D Inclined Gyroscopic Elliptical Plane (-24deg) */}
-        <g transform="rotate(-24 1010 369)">
+        <g className="orbit-plane" style={{ '--inclination': '-24deg' }}>
           <ellipse
             cx="1010"
             cy="369"
@@ -207,7 +207,7 @@ const drawOrbit = (variant) => {
         </g>
 
         {/* 3. Mirror Counter-Inclined Gyroscopic Elliptical Plane (+24deg) */}
-        <g transform="rotate(24 1010 369)">
+        <g className="orbit-plane" style={{ '--inclination': '24deg' }}>
           <ellipse
             cx="1010"
             cy="369"
