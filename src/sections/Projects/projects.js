@@ -8,7 +8,7 @@ export const PROJECTS = [
     imageAlt: 'CropLift screen for sending a load to the mandi',
     statusLabel: 'In progress',
     summary:
-      'Lets farmers with small loads share one vehicle to the mandi. The fare is split between them, and a trip is booked only when everyone agrees to it.',
+      'CropLift is a shared agricultural freight prototype that connects farmers with compatible shipments, optimises vehicle routes, and fairly distributes transport costs while improving vehicle utilisation and driver earnings.',
     tags: ['React', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'OR-Tools'],
     details: {
       subtitle: 'Shared agricultural freight and intelligent vehicle routing',
