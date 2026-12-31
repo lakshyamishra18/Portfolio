@@ -9,34 +9,38 @@ export function Hero({ theme, heroCopyRef, heroParallaxRef }) {
         <div ref={heroCopyRef} className="hero-copy">
           <p className="hero-kicker">
             <span className="hero-kicker-dot" aria-hidden="true" />
-            <span className="cipher-text">First-year B.Tech CSE (AI) · CBSOT, GLA University</span>
+            <span className="cipher-text">CBSOT · GLA University, Greater Noida</span>
           </p>
 
           <HeroTitle />
           <RoleTicker />
 
           <p className="hero-description">
-            I enjoy the moment a tricky problem starts to make sense, whether I’m working through
-            a Java algorithm or figuring out how a React interface should behave. Here’s what I’m
-            learning, what I’m building, and where I’m headed next.
+            I’m a first-year Computer Science and AI student. I love solving maths problems
+            and building websites. The part I enjoy most is taking a problem that looks
+            complicated and finding a simple way to solve it.
           </p>
 
           <div className="hero-actions">
             <a
-              className="button button-primary animated-btn"
+              className="button button-primary animated-btn magnetic-action"
               href="#projects"
               data-cursor-label="Work"
             >
-              <span className="btn-text">Explore my work</span>
-              <span className="arrow-right" aria-hidden="true" />
+              <span className="magnetic-content">
+                <span className="btn-text">Explore my work</span>
+                <span className="arrow-right" aria-hidden="true" />
+              </span>
             </a>
             <a
-              className="button button-secondary animated-btn"
+              className="button button-secondary animated-btn magnetic-action"
               href="#connect"
               data-cursor-label="Chat"
             >
-              <span className="btn-text">Let’s connect</span>
-              <span className="arrow-right" aria-hidden="true" />
+              <span className="magnetic-content">
+                <span className="btn-text">Let’s connect</span>
+                <span className="arrow-right" aria-hidden="true" />
+              </span>
             </a>
           </div>
         </div>
@@ -45,7 +49,7 @@ export function Hero({ theme, heroCopyRef, heroParallaxRef }) {
       </div>
 
       <div className="container hero-note">
-        <p>LEARNING, ONE EXPERIMENT AT A TIME</p>
+        <p>FROM DELHI, INDIA</p>
         <a href="#about" className="scroll-explore-link" data-cursor-label="Down">
           SCROLL TO EXPLORE{' '}
           <span className="scroll-arrow-glyph" aria-hidden="true">

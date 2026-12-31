@@ -1,32 +1,32 @@
-import { Building2, Code2, GraduationCap, Users } from 'lucide-react';
+import { Building2, Calendar, Compass, GraduationCap } from 'lucide-react';
 
 export const ABOUT_FACTS = [
   {
     key: 'course',
     label: 'DEGREE TRACK',
     value: 'B.Tech CSE (AI)',
-    detail: 'First year · Computer Science and Engineering (Artificial Intelligence)',
+    detail: 'Core CS, discrete math, algorithms & AI foundations',
     icon: GraduationCap,
   },
   {
-    key: 'batch',
-    label: 'BATCH',
-    value: 'CBSOT',
-    detail: 'Coding Blocks School of Technology',
-    icon: Users,
+    key: 'year',
+    label: 'STANDING',
+    value: '1st Year',
+    detail: 'Building strong engineering & design habits from day one',
+    icon: Calendar,
   },
   {
     key: 'university',
     label: 'UNIVERSITY',
     value: 'GLA University',
-    detail: 'Greater Noida, Uttar Pradesh',
+    detail: 'Mathura, India · Class of 2029',
     icon: Building2,
   },
   {
-    key: 'leetcode',
-    label: 'LEETCODE',
-    value: '90+ problems solved',
-    detail: 'Most of my solutions are in Java.',
-    icon: Code2,
+    key: 'now',
+    label: 'CURRENT FOCUS',
+    value: 'Learning & building',
+    detail: 'Shipping real web projects alongside daily DSA practice',
+    icon: Compass,
   },
 ];

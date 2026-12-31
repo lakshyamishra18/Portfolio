@@ -1,0 +1,75 @@
+import { useEffect } from 'react';
+
+const REACH = 42;
+
+function nearestAction(event) {
+  const hovered = event.target.closest('button, a, [role="button"], input, textarea');
+  const actions = hovered ? [hovered] : document.querySelectorAll('.magnetic-action');
+  let nearest = null;
+  let distance = REACH;
+
+  for (const action of actions) {
+    if (!action.matches('.magnetic-action:not(:disabled)')) continue;
+    const bounds = action.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) continue;
+
+    const dx = event.clientX - (bounds.left + bounds.width / 2);
+    const dy = event.clientY - (bounds.top + bounds.height / 2);
+    const outsideX = Math.max(0, Math.abs(dx) - bounds.width / 2);
+    const outsideY = Math.max(0, Math.abs(dy) - bounds.height / 2);
+    const gap = Math.hypot(outsideX, outsideY);
+    if (gap >= distance) continue;
+
+    distance = gap;
+    const strength = 1 - gap / REACH;
+    const maxX = Math.min(12, bounds.width * 0.07);
+    const maxY = Math.min(8, bounds.height * 0.16);
+    nearest = {
+      content: action.querySelector('.magnetic-content'),
+      x: Math.sign(dx) * Math.min(Math.abs(dx) * 0.32, maxX) * strength,
+      y: Math.sign(dy) * Math.min(Math.abs(dy) * 0.32, maxY) * strength,
+    };
+  }
+  return nearest;
+}
+
+export function useMagneticButtons() {
+  useEffect(() => {
+    const enabled = window.matchMedia(
+      '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
+    );
+    let active = null;
+
+    function reset() {
+      active?.style.removeProperty('translate');
+      active = null;
+    }
+
+    function move(event) {
+      if (!enabled.matches || event.pointerType !== 'mouse') return;
+      const next = nearestAction(event);
+      if (active !== next?.content) reset();
+      if (!next) return;
+      active = next.content;
+      active.style.translate = next.x + 'px ' + next.y + 'px';
+    }
+
+    function leave(event) {
+      if (!event.relatedTarget) reset();
+    }
+
+    document.addEventListener('pointermove', move, { passive: true });
+    document.addEventListener('pointerout', leave);
+    window.addEventListener('scroll', reset, { passive: true });
+    window.addEventListener('blur', reset);
+    enabled.addEventListener('change', reset);
+    return () => {
+      document.removeEventListener('pointermove', move);
+      document.removeEventListener('pointerout', leave);
+      window.removeEventListener('scroll', reset);
+      window.removeEventListener('blur', reset);
+      enabled.removeEventListener('change', reset);
+      reset();
+    };
+  }, []);
+}

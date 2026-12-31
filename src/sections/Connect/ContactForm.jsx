@@ -178,24 +178,26 @@ export function ContactForm({ nameInputRef }) {
       </div>
 
       <button
-        className={`button send-button animated-btn ${submitPulse ? 'pulse-confirm' : ''}`}
+        className={`button send-button animated-btn magnetic-action ${submitPulse ? 'pulse-confirm' : ''}`}
         type="submit"
         data-cursor-label="Send"
         disabled={isSubmitting}
       >
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.span
-            key={isSubmitting ? 'sending' : 'send'}
-            className="send-label"
-            initial={{ opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.18, ease: EASE_OUT }}
-          >
-            {isSubmitting ? 'Sending…' : 'Send message'}
-          </motion.span>
-        </AnimatePresence>
-        <span className="arrow-right" aria-hidden="true" />
+        <span className="magnetic-content">
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.span
+              key={isSubmitting ? 'sending' : 'send'}
+              className="send-label"
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.18, ease: EASE_OUT }}
+            >
+              {isSubmitting ? 'Sending…' : 'Send message'}
+            </motion.span>
+          </AnimatePresence>
+          <span className="arrow-right" aria-hidden="true" />
+        </span>
       </button>
 
       <AnimatePresence mode="popLayout">

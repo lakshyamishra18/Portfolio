@@ -10,7 +10,7 @@ export const Projects = () => (
           <SectionHeading id="projects-title" text="Projects" />
         </div>
         <p className="section-note">
-          What I’m building, the problems behind each project, and what I’ve learned along the way.
+          A shared ride to the mandi and a space of my own on the web.
         </p>
       </div>
 

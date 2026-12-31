@@ -6,7 +6,7 @@ export const ROADMAP_ITEMS = [
     status: 'In Practice',
     title: 'Algorithmic Problem Solving',
     description:
-      'I’ve solved 90+ problems on LeetCode, mostly in Java. I’m working on recognising when a problem calls for a sliding window, binary search or backtracking.',
+      'I’m working on spotting patterns in unfamiliar problems. When can a sliding window replace a pair of nested loops?',
     focus: 'Java · DSA · Problem Solving',
     icon: Terminal,
   },
@@ -15,8 +15,8 @@ export const ROADMAP_ITEMS = [
     status: 'Active Build',
     title: 'Web & Interface Design',
     description:
-      'I’m using this portfolio to practise responsive layouts, keyboard navigation and React interactions. My next goal is to learn how the front end and server work together.',
-    focus: 'React · JavaScript · Figma',
+      'I want to follow a request from a button click to the database and back, including what happens when the connection drops.',
+    focus: 'React · APIs · Databases',
     icon: LayoutGrid,
   },
   {
@@ -24,7 +24,7 @@ export const ROADMAP_ITEMS = [
     status: 'Exploring',
     title: 'Python & Data Science',
     description:
-      'I’m curious about how maths and Python can help me make sense of data. I’d like to explore data science before choosing a specialisation.',
+      'I’d like to take a small dataset, explore it in Python and see how much I can learn from a few well-chosen plots.',
     focus: 'Python · Maths · Data',
     icon: BrainCircuit,
   },
@@ -33,7 +33,7 @@ export const ROADMAP_ITEMS = [
     status: 'Getting Started',
     title: 'Exploring Open Source',
     description:
-      'I’m starting to explore open source by reading project documentation and following how changes move from an issue to a pull request.',
+      'I’ve started exploring open source. My next step is to pick a small issue, understand the code around it and work through a pull request.',
     focus: 'Git · GitHub · Open Source',
     icon: GitBranch,
   },

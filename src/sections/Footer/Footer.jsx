@@ -12,26 +12,26 @@ export const Footer = ({ theme, onToggleTheme, onFocusContactForm }) => {
       <div className="container footer-shell">
         <div className="footer-callout sheen-card" onMouseMove={handleCardPointerMove}>
           <div className="footer-callout-copy">
-            <span className="footer-callout-kicker">
-              OPEN TO COLLABORATIONS &amp; OPPORTUNITIES
-            </span>
+            <span className="footer-callout-kicker">HAVE A QUESTION?</span>
             <h3>
-              <span className="cipher-text">Always learning, open to what’s next.</span>
+              <span className="cipher-text">Let’s talk about the details.</span>
             </h3>
             <p>
-              Open to student projects, internship conversations, collaborations, or honest feedback
-              on my work—my inbox is always open.
+              If you’re curious about a design choice or a piece of code, send me a note.
+              I’d be happy to walk you through it.
             </p>
           </div>
           <div className="footer-callout-actions">
             <button
               type="button"
-              className="button button-primary animated-btn footer-cta-btn"
+              className="button button-primary animated-btn magnetic-action footer-cta-btn"
               data-cursor-label="Chat"
               onClick={onFocusContactForm}
             >
-              <span className="btn-text">Write a message</span>
-              <span className="arrow-right" aria-hidden="true" />
+              <span className="magnetic-content">
+                <span className="btn-text">Write a message</span>
+                <span className="arrow-right" aria-hidden="true" />
+              </span>
             </button>
           </div>
         </div>
@@ -44,8 +44,7 @@ export const Footer = ({ theme, onToggleTheme, onFocusContactForm }) => {
               </span>
             </a>
             <p className="footer-bio">
-              First-year B.Tech CSE (AI) student at CBSOT, GLA University. I’m learning React,
-              practising DSA in Java and exploring where maths and programming meet.
+              My corner of the web for projects, ideas and the things I’m learning through college.
             </p>
             <button
               type="button"

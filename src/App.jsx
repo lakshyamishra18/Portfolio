@@ -3,6 +3,7 @@ import { BackgroundCanvas } from './components/background/BackgroundCanvas.jsx';
 import { InteractiveCursor } from './components/InteractiveCursor.jsx';
 import { ScrollRing, ScrollProgressBar } from './components/ScrollProgress.jsx';
 import { SectionDivider } from './components/SectionDivider.jsx';
+import { useMagneticButtons } from './hooks/useMagneticButtons.js';
 import { useScrollEffects } from './hooks/useScrollEffects.js';
 import { useTheme } from './hooks/useTheme.js';
 import { About } from './sections/About/About.jsx';
@@ -16,6 +17,7 @@ import { Roadmap } from './sections/Roadmap/Roadmap.jsx';
 import { Skills } from './sections/Skills/Skills.jsx';
 
 export default function App() {
+  useMagneticButtons();
   const { theme, themeSwitching, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
 

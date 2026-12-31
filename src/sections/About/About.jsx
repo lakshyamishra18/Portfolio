@@ -15,20 +15,19 @@ export const About = () => {
               </span>
               <div className="about-copy">
                 <p>
-                  I’m from Delhi, where I studied physics, chemistry and maths in school. I was
-                  curious about computers and AI long before college. Now I’m in my first year of
-                  B.Tech CSE (AI) at CBSOT, GLA University in Greater Noida.
+                  I’m Lakshya Mishra, a first-year B.Tech CSE (AI) student at GLA University,
+                  Mathura. I’m focused on building a strong foundation across software engineering,
+                  interface design, and modern web development.
                 </p>
                 <p>
-                  I like understanding why a solution works. In Java, that might mean tracing a
-                  recursive call. In React, it might mean following a change in state all the way
-                  to what you see on screen. I practise on LeetCode and I’ve started exploring
-                  open source.
+                  Whether I’m designing a clean layout or working through a tricky algorithm, I care
+                  about understanding the reasoning behind every decision—not just making something
+                  work on the surface.
                 </p>
                 <p>
-                  I’m still figuring out where I want to specialise. Data science interests me
-                  because it brings maths and programming together. Away from the keyboard, I
-                  enjoy chess, psychology, philosophy and astrophysics.
+                  Every project is a chance to raise my own bar. Right now, I’m balancing daily
+                  problem-solving in Java and Python with designing and shipping real websites from
+                  scratch.
                 </p>
               </div>
             </div>

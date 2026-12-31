@@ -1,9 +1,5 @@
 /* Summary, highlights, tags and expand button */
 
-.project-card:has(.project-copy:only-child) {
-  min-height: 0;
-}
-
 .project-list {
   margin-top: 24px;
 }
@@ -66,6 +62,14 @@
   color: var(--muted);
 }
 
+.project-details-lead h4,
+.project-highlights-list li strong {
+  display: block;
+  margin: 0 0 4px;
+  color: var(--text);
+  font-weight: 700;
+}
+
 .project-highlights-list {
   list-style: none;
   margin: 0;
@@ -88,11 +92,6 @@
   color: var(--muted);
 }
 
-.project-highlights-list li strong {
-  color: var(--text);
-  font-weight: 700;
-}
-
 .project-highlight-icon {
   margin-top: 3px;
   color: var(--focus);
@@ -109,21 +108,84 @@
   padding: 4px 10px;
 }
 
-.project-copy--fluid .project-toggle {
-  margin-top: 2px;
-  min-height: 40px;
-  line-height: 1;
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--rule);
-  background: color-mix(in srgb, var(--page) 32%, transparent);
-  font-size: 13.5px;
+.project-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-.project-toggle-inner {
+.project-actions .project-toggle,
+.project-actions .project-repo {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  justify-content: center;
+  --action-gap: 8px;
+  margin: 2px 0 0;
+  min-height: 44px;
+  line-height: 1;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.project-actions .project-toggle {
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--page) 32%, transparent);
+}
+
+@media (max-width: 380px) {
+  .project-actions {
+    gap: 8px;
+  }
+
+  .project-actions .project-toggle,
+  .project-actions .project-repo {
+    padding-inline: 10px;
+    font-size: 13px;
+    --action-gap: 6px;
+  }
+}
+
+.croplift-preview {
+  background:
+    radial-gradient(circle at center, var(--polish-accent-soft), transparent 75%),
+    radial-gradient(var(--rule) 1px, transparent 1px) center / 18px 18px;
+  color: var(--text);
+}
+
+.croplift-preview > span {
+  color: var(--muted);
+}
+
+.croplift-route {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--polish-accent);
+  margin-bottom: 6px;
+}
+
+.croplift-route::before,
+.croplift-route::after {
+  content: '';
+  width: clamp(18px, 5vw, 64px);
+  border-top: 2px dashed var(--polish-accent-border);
+}
+
+.croplift-route svg:first-child {
+  order: -1;
+}
+
+.croplift-route svg:last-child {
+  order: 1;
+}
+
+.croplift-route svg:nth-child(2) {
+  width: 34px;
+  height: 34px;
 }
 
 .showcase-preset-bar {

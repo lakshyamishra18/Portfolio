@@ -1,9 +1,5 @@
 /* Responsive card and preview layout */
 
-.project-copy:only-child {
-  grid-column: 1 / -1;
-}
-
 @media (min-width: 1101px) {
   .project-3d-stage {
     perspective: 1400px;

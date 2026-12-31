@@ -18,8 +18,7 @@ export const Approach = () => {
             <SectionHeading id="approach-title" text="How I learn." />
           </div>
           <p className="section-note">
-            I learn best when I can explain a solution, try it on a real example and spot where my
-            first attempt falls short.
+            A binary search is a good example of how I go from a question to a working solution.
           </p>
         </div>
 

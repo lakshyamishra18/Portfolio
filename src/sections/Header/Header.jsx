@@ -114,7 +114,7 @@ export const Header = ({
               <span className="drawer-brand">
                 lakshya<span className="brand-tld">.dev</span>
               </span>
-              <span className="drawer-subtitle mobile-only">B.Tech CSE (AI) · CBSOT, GLA University</span>
+              <span className="drawer-subtitle mobile-only">Lakshya Mishra · Computer Science &amp; AI</span>
             </div>
             <button
               ref={drawerCloseRef}

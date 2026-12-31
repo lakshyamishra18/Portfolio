@@ -3,11 +3,14 @@ export const PROJECTS = [
     id: 'croplift',
     eyebrow: 'SHARED FARM TRANSPORT',
     title: 'CropLift',
+    repo: 'https://github.com/lakshyamishra18/CropLift',
+    image: '',
+    imageAlt: 'CropLift screen for sending a load to the mandi',
     statusLabel: 'In progress',
     summary:
-      'A farmer with ten crates shouldn’t have to pay for a whole truck. CropLift lets nearby farmers share a vehicle to the mandi, split the fare and confirm the trip once everyone agrees.',
+      'CropLift helps farmers with small loads share a vehicle to the mandi. They split the fare, and the trip is booked only when every farmer and the driver agree.',
     details:
-      'The idea came from a rural freight problem I read while exploring CodeBuild 2.0. A driver can carry produce from several farms to different wholesale markets when the stops, timing and available space line up.',
+      'A farmer with ten crates of vegetables shouldn’t have to pay for a whole truck. Drivers lose money too when they run half empty. I came across this problem while exploring rural freight for CodeBuild 2.0. CropLift lets a driver carry produce from several farms to different mandis (wholesale markets) when the route, timing and space allow it.',
     highlights: [
       {
         label: 'From pickup to delivery',
@@ -31,7 +34,7 @@ export const PROJECTS = [
       },
       {
         label: 'Where it stands',
-        text: 'This is an English-language prototype. Payments use test mode and live truck routing still needs verification. I’d like to test it with farmers and drivers on a market day before adding Hindi booking, SMS updates and live tracking.',
+        text: 'The prototype is in English and uses test payments. I still need to check live truck routes and try it with farmers and drivers on a market day. Hindi booking, SMS updates and live tracking are on my list.',
       },
     ],
     tags: ['React', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'OR-Tools'],
@@ -40,24 +43,21 @@ export const PROJECTS = [
     id: 'portfolio',
     eyebrow: 'PERSONAL PROJECT',
     title: 'Personal Portfolio',
+    repo: 'https://github.com/lakshyamishra18/Portfolio',
     statusLabel: 'Still improving',
     preview: 'compare',
     summary:
-      'This is the site you’re on. It brings my projects, skills and learning journey together in one place, with light and dark themes, a layout that adapts to your screen and a contact form that reaches my inbox.',
+      'The site you’re on. It has light and dark themes, works on phone and laptop, and has a contact form that reaches my email.',
     details:
-      'I wanted a space that could grow with me through college. The challenge was making the same page easy to explore on a phone, a laptop or with just a keyboard. I’ve been refining it one section at a time.',
+      'This is my own space on the web: who I am, what I’m learning and what I’ve built, all on one page. I plan to keep updating it as I learn more.',
     highlights: [
       {
-        label: 'Two themes, one page',
-        text: 'CSS variables change the colours across the site. Your browser remembers the theme you choose, and the slider lets you compare both versions side by side.',
+        label: 'How I built it',
+        text: 'I used AI tools to build it. The first version came from Google AI Studio. I then reworked it section by section in Antigravity, removing effects that got in the way, correcting the text and making it simpler to use on a phone.',
       },
       {
-        label: 'How it’s organised',
-        text: 'React components handle the layout and interactions. Each section keeps its content and styles close to the code that uses them, so I can update a project without digging through the entire page.',
-      },
-      {
-        label: 'Getting in touch',
-        text: 'The form checks your details before sending them through Formspree. If the request fails, your message stays in the form so you can try again.',
+        label: 'Good to know',
+        text: 'It is still a work in progress. I’ll add more projects here as I finish them.',
       },
     ],
     tags: ['React', 'JavaScript', 'CSS', 'Vite', 'Formspree'],

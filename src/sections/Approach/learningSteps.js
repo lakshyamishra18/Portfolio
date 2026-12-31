@@ -4,22 +4,22 @@ export const LEARNING_STEPS = [
   {
     key: 'understand',
     title: 'Understand first',
-    body: 'Before I write a binary search, I work out what I’m searching for and which half I can safely rule out.',
+    body: 'I start with a sorted list and a target. I compare the target with the middle value and work out which half I can safely discard.',
     note: 'Can I explain why the answer is still in range?',
     icon: UnderstandIcon,
   },
   {
     key: 'practice',
-    title: 'Learn by building',
-    body: 'I try out a concept in a small project. A contact form, for example, gives me a reason to use React state, validation and fetch together.',
-    note: 'What should happen if the request fails?',
+    title: 'Try it by hand',
+    body: 'I trace the search on paper, then write it in Java. A list with just one element is a handy way to catch a mistake in the loop.',
+    note: 'What if the target isn’t in the list?',
     icon: PracticeIcon,
   },
   {
     key: 'refine',
     title: 'Refine the details',
-    body: 'Once a solution works, I revisit it. I look for a simpler way to express the logic and check how much time and space it needs.',
-    note: 'Can I make the next read easier?',
+    body: 'Once the search works, I try a variation. If a number appears several times, I want the first match, so I keep looking to the left.',
+    note: 'What changes when there are duplicates?',
     icon: RefineIcon,
   },
 ];

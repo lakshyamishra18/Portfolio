@@ -134,10 +134,6 @@
     background-color: var(--nav-hover-bg);
     text-decoration: none;
   }
-
-  .project-toggle:hover .project-toggle-inner {
-    transform: translateX(4px);
-  }
 }
 
 .technology-tags li {
