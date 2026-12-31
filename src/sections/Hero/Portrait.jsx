@@ -4,11 +4,9 @@ import { OrbitIllustration } from './OrbitIllustration.jsx';
 import { PORTRAITS } from '../../data/images.js';
 import { computePortraitTilt } from '../../utils/scrollMath.js';
 
-const STARDUST_ANGLES = [0, 60, 120, 180, 240, 300];
-
 export function Portrait({ theme, heroParallaxRef }) {
   const [orbitBoost, setOrbitBoost] = useState(false);
-  const [orbitPulseKey, setOrbitPulseKey] = useState(0);
+  const [pulse, setPulse] = useState({ key: 0, angle: 0 });
   const orbitBoostTimerRef = useRef(null);
   const frameRef = useRef(0);
   const rateRef = useRef(1);
@@ -46,7 +44,11 @@ export function Portrait({ theme, heroParallaxRef }) {
   function triggerOrbitBoost(event) {
     clearTimeout(orbitBoostTimerRef.current);
     cancelAnimationFrame(frameRef.current);
-    setOrbitPulseKey((key) => key + 1);
+    const bounds = event.currentTarget.querySelector('.orbit-stage').getBoundingClientRect();
+    const x = event.clientX - bounds.left - bounds.width / 2;
+    const y = event.clientY - bounds.top - bounds.height / 2;
+    const angle = event.type === 'keydown' ? 0 : Math.atan2(y, x) * 180 / Math.PI + 90;
+    setPulse((previous) => ({ key: previous.key + 1, angle }));
     setOrbitBoost(true);
     orbitBoostTimerRef.current = window.setTimeout(() => setOrbitBoost(false), BOOST_DURATION);
 
@@ -73,7 +75,7 @@ export function Portrait({ theme, heroParallaxRef }) {
         role="button"
         tabIndex={0}
         data-cursor-label="Orbit"
-        aria-label="Portrait orbital frame for Lakshya Mishra. Click to boost orbital speed."
+        aria-label="Portrait orbital frame for Lakshya Mishra. Activate to send a pulse around the orbit."
         onClick={triggerOrbitBoost}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
@@ -88,27 +90,20 @@ export function Portrait({ theme, heroParallaxRef }) {
           <OrbitIllustration />
 
           {orbitBoost && (
-            <div key={orbitPulseKey} className="orbit-slingshot-origin" aria-hidden="true">
+            <div
+              key={pulse.key}
+              className="orbit-slingshot-origin"
+              style={{ '--launch-angle': pulse.angle + 'deg' }}
+              aria-hidden="true"
+            >
               <span className="orbit-boost-rim" />
-              <span className="orbit-eclipse-arc orbit-eclipse-arc--cyan" />
-              <span className="orbit-eclipse-arc orbit-eclipse-arc--indigo" />
-              <div className="orbit-stardust-spiral">
-                {STARDUST_ANGLES.map((deg, index) => (
-                  <span
-                    key={deg}
-                    className="orbit-star-arm"
-                    style={{ '--star-angle': `${deg}deg` }}
-                  >
-                    <span
-                      className={`orbit-star-mote ${index % 2 === 0 ? 'is-cyan' : 'is-indigo'}`}
-                      style={{
-                        '--star-delay': `${index * 0.025}s`,
-                        '--star-reach': `${index % 2 === 0 ? 40 : 28}px`,
-                      }}
-                    />
-                  </span>
-                ))}
-              </div>
+              <span className="orbit-wave" />
+              <span className="orbit-comet">
+                <span className="orbit-comet-tail" />
+              </span>
+              <span className="orbit-comet orbit-comet--opposite">
+                <span className="orbit-comet-tail" />
+              </span>
             </div>
           )}
 

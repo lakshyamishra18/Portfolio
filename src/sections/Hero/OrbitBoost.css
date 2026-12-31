@@ -1,9 +1,9 @@
-/* Click feedback follows the portrait edge, outside the photo. */
+/* Two comets launch from opposite sides of the portrait. */
 .orbit-slingshot-origin {
   --rim: #e0f2fe;
   --glow: #7dd3fc;
   --trail: #a5b4fc;
-  --spark: #ffffff;
+  --head: #ffffff;
   position: absolute;
   inset: 0;
   margin: auto;
@@ -11,17 +11,20 @@
   aspect-ratio: 1;
   pointer-events: none;
   z-index: 5;
+  transform: rotate(var(--launch-angle));
 }
 
 :root[data-theme='light'] .orbit-slingshot-origin {
   --rim: #1744c6;
   --glow: #2563eb;
   --trail: #4338ca;
-  --spark: #ffffff;
+  --head: #ffffff;
 }
 
 .orbit-boost-rim,
-.orbit-eclipse-arc {
+.orbit-wave,
+.orbit-comet,
+.orbit-comet-tail {
   position: absolute;
   border-radius: 50%;
 }
@@ -35,49 +38,44 @@
     0 0 36px 6px color-mix(in srgb, var(--glow) 34%, transparent);
 }
 
-.orbit-eclipse-arc {
-  inset: -9px;
+.orbit-wave {
+  inset: 0;
+  border: 1.5px solid var(--glow);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--glow) 60%, transparent);
+}
+
+.orbit-comet {
+  inset: -8px;
+}
+
+.orbit-comet--opposite {
+  --glow: var(--trail);
+  transform: rotate(180deg);
+}
+
+.orbit-comet-tail {
+  inset: 0;
   background: conic-gradient(
-    transparent 0deg 175deg,
-    color-mix(in srgb, var(--glow) 16%, transparent) 210deg,
-    var(--glow) 306deg,
-    var(--rim) 349deg,
+    transparent 0deg 200deg,
+    color-mix(in srgb, var(--glow) 30%, transparent) 260deg,
+    var(--glow) 325deg,
+    var(--rim) 358deg,
     transparent 360deg
   );
   mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
 }
 
-.orbit-eclipse-arc--indigo {
-  inset: -15px;
-  --glow: var(--trail);
-  --rim: var(--trail);
-  opacity: 0.72;
-  mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
-}
-
-.orbit-stardust-spiral,
-.orbit-star-arm {
+.orbit-comet::after {
+  content: '';
   position: absolute;
-  inset: 0;
-}
-
-.orbit-star-arm {
-  transform: rotate(var(--star-angle));
-}
-
-.orbit-star-mote {
-  position: absolute;
-  top: -3px;
-  left: calc(50% - 3px);
-  width: 6px;
-  height: 6px;
+  left: 50%;
+  top: 2px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: var(--spark);
-  box-shadow: 0 0 0 1.5px var(--rim), 0 0 9px 3px var(--glow);
-}
-
-.orbit-star-mote.is-indigo {
-  background: var(--trail);
+  background: var(--head);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 2px var(--rim), 0 0 12px 5px var(--glow);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -85,21 +83,16 @@
     animation: orbit-rim-pulse 1.2s ease-in-out both;
   }
 
-  .orbit-eclipse-arc {
-    animation: orbit-sweep 1.15s linear both;
+  .orbit-wave {
+    animation: orbit-wave 1s var(--ease-out-custom) 160ms both;
   }
 
-  .orbit-eclipse-arc--indigo {
-    animation-direction: reverse;
-    animation-duration: 1.2s;
+  .orbit-comet {
+    animation: orbit-comet 1.2s cubic-bezier(0.32, 0.04, 0.2, 1) both;
   }
 
-  .orbit-stardust-spiral {
-    animation: orbit-spin-clockwise 5s linear both;
-  }
-
-  .orbit-star-mote {
-    animation: orbit-spark 0.95s var(--ease-out-custom) var(--star-delay) both;
+  .orbit-comet--opposite {
+    animation-name: orbit-comet-opposite;
   }
 
   .identity.is-boosted .orbit-hover-ring {
@@ -108,29 +101,33 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .orbit-eclipse-arc,
-  .orbit-stardust-spiral {
+  .orbit-wave,
+  .orbit-comet {
     display: none;
   }
 }
 
 @keyframes orbit-rim-pulse {
   0%, 100% { opacity: 0; }
-  12%, 55% { opacity: 1; }
-  78% { opacity: 0.72; }
+  12%, 52% { opacity: 1; }
+  80% { opacity: 0.55; }
 }
 
-@keyframes orbit-sweep {
-  0% { opacity: 0; transform: rotate(-55deg); }
-  14% { opacity: 1; }
-  72% { opacity: 0.92; }
-  100% { opacity: 0; transform: rotate(300deg); }
+@keyframes orbit-wave {
+  from { opacity: 0.95; transform: scale(1.04); }
+  to { opacity: 0; transform: scale(1.42); }
 }
 
-@keyframes orbit-spark {
-  0% { opacity: 0; transform: translateY(0) scale(0.6); }
-  22% { opacity: 1; }
-  100% { opacity: 0; transform: translateY(calc(-1 * var(--star-reach))) scale(0.3); }
+@keyframes orbit-comet {
+  0% { opacity: 0; transform: rotate(0deg); }
+  10%, 65% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(450deg); }
+}
+
+@keyframes orbit-comet-opposite {
+  0% { opacity: 0; transform: rotate(180deg); }
+  10%, 65% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(630deg); }
 }
 
 @media (max-width: 820px) {
