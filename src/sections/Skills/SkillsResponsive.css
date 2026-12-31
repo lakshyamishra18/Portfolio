@@ -121,7 +121,7 @@
   }
 
   .skill-tool-btn:active {
-    transform: scale(0.968);
+    border-color: var(--polish-accent);
   }
 }
 
@@ -307,7 +307,7 @@
 
 .skill-tool-btn:hover {
   border-color: var(--polish-accent) !important;
-  transform: translateY(-1px);
+  background: var(--polish-accent-soft) !important;
 }
 
 .skill-tool-btn.is-selected {

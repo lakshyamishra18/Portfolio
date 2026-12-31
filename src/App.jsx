@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { MotionConfig, useReducedMotion } from 'motion/react';
 import { BackgroundCanvas } from './components/background/BackgroundCanvas.jsx';
 import { InteractiveCursor } from './components/InteractiveCursor.jsx';
 import { ScrollRing, ScrollProgressBar } from './components/ScrollProgress.jsx';
@@ -18,6 +19,7 @@ import { Skills } from './sections/Skills/Skills.jsx';
 
 export default function App() {
   useMagneticButtons();
+  const reduceMotion = useReducedMotion();
   const { theme, themeSwitching, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -30,63 +32,65 @@ export default function App() {
 
   const focusContactForm = useCallback(() => {
     const form = document.getElementById('contact-form');
-    form?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    form?.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'center' });
     clearTimeout(focusTimer.current);
     focusTimer.current = window.setTimeout(
       () => nameInputRef.current?.focus({ preventScroll: true }),
-      380,
+      reduceMotion ? 0 : 380,
     );
-  }, []);
+  }, [reduceMotion]);
 
   return (
-    <div id="top" className="app-shell">
-      <BackgroundCanvas theme={theme} />
-      <InteractiveCursor />
-      <ScrollProgressBar progressBarRef={progressBarRef} />
+    <MotionConfig reducedMotion="user">
+      <div id="top" className="app-shell">
+        <BackgroundCanvas theme={theme} />
+        <InteractiveCursor />
+        <ScrollProgressBar progressBarRef={progressBarRef} />
 
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
 
-      <Header
-        headerRef={headerRef}
-        navRef={navRef}
-        theme={theme}
-        themeSwitching={themeSwitching}
-        onToggleTheme={toggleTheme}
-        menuOpen={menuOpen}
-        setMenuOpen={setMenuOpen}
-      />
+        <Header
+          headerRef={headerRef}
+          navRef={navRef}
+          theme={theme}
+          themeSwitching={themeSwitching}
+          onToggleTheme={toggleTheme}
+          menuOpen={menuOpen}
+          setMenuOpen={setMenuOpen}
+        />
 
-      <SectionDivider />
-
-      <main id="main">
-        <Hero theme={theme} heroCopyRef={heroCopyRef} heroParallaxRef={heroParallaxRef} />
         <SectionDivider />
 
-        <About />
+        <main id="main">
+          <Hero theme={theme} heroCopyRef={heroCopyRef} heroParallaxRef={heroParallaxRef} />
+          <SectionDivider />
+
+          <About />
+          <SectionDivider />
+
+          <Approach />
+          <SectionDivider />
+
+          <Skills />
+          <SectionDivider />
+
+          <Roadmap />
+          <SectionDivider />
+
+          <Projects />
+          <SectionDivider />
+
+          <Connect nameInputRef={nameInputRef} />
+        </main>
+
         <SectionDivider />
 
-        <Approach />
-        <SectionDivider />
+        <Footer theme={theme} onToggleTheme={toggleTheme} onFocusContactForm={focusContactForm} />
 
-        <Skills />
-        <SectionDivider />
-
-        <Roadmap />
-        <SectionDivider />
-
-        <Projects />
-        <SectionDivider />
-
-        <Connect nameInputRef={nameInputRef} />
-      </main>
-
-      <SectionDivider />
-
-      <Footer theme={theme} onToggleTheme={toggleTheme} onFocusContactForm={focusContactForm} />
-
-      <ScrollRing {...ringRefs} hidden={menuOpen} />
-    </div>
+        <ScrollRing {...ringRefs} hidden={menuOpen} />
+      </div>
+    </MotionConfig>
   );
 }

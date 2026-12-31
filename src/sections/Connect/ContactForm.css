@@ -25,6 +25,11 @@
   min-height: 160px;
 }
 
+.form-field input,
+.form-field textarea {
+  transition: border-color 0.18s ease, box-shadow 0.22s var(--ease-out-custom);
+}
+
 .form-field input:focus,
 .form-field textarea:focus {
   border-color: var(--focus);
@@ -111,4 +116,15 @@
     width: 40px;
     height: 40px;
   }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .field-error:not([hidden]) {
+    animation: field-feedback 0.22s var(--ease-out-custom) both;
+  }
+}
+
+@keyframes field-feedback {
+  from { opacity: 0; translate: 0 -3px; }
+  to { opacity: 1; translate: 0 0; }
 }

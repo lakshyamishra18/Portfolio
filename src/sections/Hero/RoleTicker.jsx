@@ -1,13 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { EASE_OUT } from '../../utils/cardSpotlight.js';
 import { HERO_ROLES } from './heroText.js';
 
 export const RoleTicker = React.memo(() => {
   const [roleIndex, setRoleIndex] = useState(0);
+  const reduceMotion = useReducedMotion();
   const tickerRef = useRef(null);
 
   useEffect(() => {
+    if (reduceMotion) return;
     let inView = true;
     const node = tickerRef.current;
     let observer = null;
@@ -25,25 +27,25 @@ export const RoleTicker = React.memo(() => {
       if (inView && !document.hidden) {
         setRoleIndex((prev) => (prev + 1) % HERO_ROLES.length);
       }
-    }, 3600);
+    }, 4600);
 
     return () => {
       window.clearInterval(id);
       observer?.disconnect();
     };
-  }, []);
+  }, [reduceMotion]);
 
   return (
     <div ref={tickerRef} className="hero-kinetic-role">
       <span className="hero-role-marker" aria-hidden="true" />
-      <div className="hero-role-viewport" aria-live="polite">
+      <div className="hero-role-viewport" aria-live="off">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span
             key={HERO_ROLES[roleIndex]}
-            initial={{ opacity: 0, y: 5 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -5 }}
-            transition={{ duration: 0.2, ease: EASE_OUT }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.32, ease: EASE_OUT }}
           >
             {HERO_ROLES[roleIndex]}
           </motion.span>

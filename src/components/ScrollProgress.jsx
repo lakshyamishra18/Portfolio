@@ -27,10 +27,13 @@ export const ScrollRing = ({
     title="0%"
     hidden={hidden}
     onClick={() => {
+      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'instant'
+        : 'smooth';
       if (isRingScrolledRef.current) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior });
       } else {
-        document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('about')?.scrollIntoView({ behavior });
       }
     }}
   >

@@ -45,7 +45,7 @@ export const Approach = () => {
                   <motion.span
                     layoutId="approach-active-indicator"
                     className="approach-active-indicator"
-                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    transition={{ type: 'spring', stiffness: 350, damping: 35 }}
                     aria-hidden="true"
                   />
                 )}

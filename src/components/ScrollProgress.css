@@ -35,7 +35,7 @@
 }
 
 @media (max-width: 640px) {
-  .compact-scroll-ring:not(.is-scrolled) {
+  .compact-scroll-ring:not(.is-scrolled):not(:focus-visible) {
     opacity: 0;
     pointer-events: none;
     transform: translateY(12px) scale(0.86);
@@ -97,8 +97,8 @@
   .compact-scroll-ring {
     right: 14px;
     bottom: 16px;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     opacity: 0.92;
   }
 
@@ -121,18 +121,26 @@
   -webkit-backdrop-filter: none !important;
 }
 
+.compact-ring-arrow,
+.compact-ring-pct {
+  grid-area: 1 / 1;
+  transition: opacity 0.16s ease, transform 0.26s var(--ease-out-custom);
+}
+
 .compact-ring-arrow {
-  display: none;
-  align-items: center;
-  justify-content: center;
+  display: inline-flex;
+  opacity: 0;
+  transform: translateY(5px);
 }
 
 .compact-scroll-ring.is-scrolled .compact-ring-arrow {
-  display: inline-flex;
+  opacity: 1;
+  transform: none;
 }
 
 .compact-scroll-ring.is-scrolled .compact-ring-pct {
-  display: none;
+  opacity: 0;
+  transform: translateY(-5px);
 }
 
 .compact-scroll-ring {
@@ -140,7 +148,8 @@
   border: 1px solid var(--polish-glass-border-hover) !important;
   box-shadow: 0 10px 26px -8px rgba(2, 8, 24, 0.65) !important;
   transition:
-    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.2s var(--ease-out-custom),
+    opacity 0.2s ease,
     border-color 0.2s ease !important;
 }
 

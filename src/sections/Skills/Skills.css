@@ -219,23 +219,6 @@
     filter 0.22s var(--ease-out-custom);
 }
 
-.skill-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: var(--gradient);
-  opacity: 0.9;
-  transform: scaleX(0.45);
-  transform-origin: left center;
-  will-change: transform;
-  transition:
-    opacity 0.2s var(--ease-out-custom),
-    transform 0.24s var(--ease-in-out-custom);
-}
-
 .skill-icon {
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
   will-change: transform;
@@ -260,13 +243,8 @@
       inset 0 0 0 1px var(--focus);
   }
 
-  .skill-card:hover::before {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-
   .skill-card:hover .card-inner {
-    transform: translate3d(0, -4px, 14px);
+    transform: translateY(-2px);
   }
 
   .skill-card:hover .skill-icon {
@@ -275,7 +253,7 @@
   }
 
   .skill-tools li:hover {
-    transform: translateY(-3px) scale(1.04);
+    transform: none;
     filter: brightness(1.08);
     border-color: var(--focus);
   }

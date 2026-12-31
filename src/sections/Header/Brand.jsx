@@ -24,7 +24,7 @@ export const Brand = () => {
           timerRef.current = null;
         }
       }
-    }, 30);
+    }, 20);
   };
 
   useEffect(

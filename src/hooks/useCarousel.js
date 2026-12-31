@@ -27,7 +27,10 @@ export function useCarousel(itemCount) {
     setActiveIndex(index);
     // Use the distance between the two edges, even when the parent is positioned.
     const offset = card.getBoundingClientRect().left - container.getBoundingClientRect().left;
-    container.scrollTo({ left: Math.max(0, container.scrollLeft + offset), behavior: 'smooth' });
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 'instant'
+      : 'smooth';
+    container.scrollTo({ left: Math.max(0, container.scrollLeft + offset), behavior });
   }
 
   return { containerRef, activeIndex, setActiveIndex, handleScroll, showCard };

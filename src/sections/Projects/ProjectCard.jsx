@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, CheckCircle2, Store, Truck, Wheat } from 'lucide-react';
-import { EASE_OUT, handleCardPointerMove } from '../../utils/cardSpotlight.js';
+import { handleCardPointerMove } from '../../utils/cardSpotlight.js';
 import { GithubMark } from '../../components/SocialIcons.jsx';
 import { ThemeComparison } from './ThemeComparison.jsx';
 
@@ -27,49 +26,26 @@ export function ProjectCard({ project }) {
         </div>
 
         <div id={`${project.id}-description`} className="project-fluid-copy">
-          <AnimatePresence mode="wait" initial={false}>
-            {!expanded ? (
-              <motion.p
-                key="summary"
-                className="project-summary-clean"
-                initial={{ opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
-                transition={{ duration: 0.18, ease: EASE_OUT }}
-              >
-                {project.summary}
-              </motion.p>
-            ) : (
-              <motion.div
-                key="details"
-                className="project-details-expanded"
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
-                transition={{ duration: 0.2, ease: EASE_OUT }}
-              >
-                <div className="project-details-lead">
-                  <h4>About this project</h4>
-                  <p>{project.details}</p>
-                </div>
-                <ul className="project-highlights-list">
-                  {project.highlights.map((item) => (
-                    <li key={item.label}>
-                      <CheckCircle2
-                        size={14}
-                        className="project-highlight-icon"
-                        aria-hidden="true"
-                      />
-                      <span>
-                        <strong>{item.label}</strong>
-                        {item.text}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            )}
-          </AnimatePresence>
+          <div className="project-summary" aria-hidden={expanded}>
+            <p className="project-summary-clean">{project.summary}</p>
+          </div>
+          <div className="project-details-expanded" aria-hidden={!expanded}>
+            <div className="project-details-lead">
+              <h4>About this project</h4>
+              <p>{project.details}</p>
+            </div>
+            <ul className="project-highlights-list">
+              {project.highlights.map((item) => (
+                <li key={item.label}>
+                  <CheckCircle2 size={14} className="project-highlight-icon" aria-hidden="true" />
+                  <span>
+                    <strong>{item.label}</strong>
+                    {item.text}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <ul className="technology-tags" aria-label="Technology stack">
@@ -88,15 +64,10 @@ export function ProjectCard({ project }) {
             onClick={() => setExpanded((prev) => !prev)}
           >
             <span className="magnetic-content">
-              {expanded ? (
-                <>
-                  Read less <span aria-hidden="true">↑</span>
-                </>
-              ) : (
-                <>
-                  Read more <span aria-hidden="true">↓</span>
-                </>
-              )}
+              {expanded ? 'Read less' : 'Read more'}
+              <span className="project-toggle-arrow" aria-hidden="true">
+                ↓
+              </span>
             </span>
           </button>
           <a

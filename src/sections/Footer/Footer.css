@@ -322,7 +322,7 @@
 
   .footer-col ul a:hover {
     opacity: 1;
-    transform: translateX(3px);
+    transform: translateX(2px);
   }
 }
 

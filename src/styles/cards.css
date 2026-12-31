@@ -27,7 +27,7 @@
     transparent 74%
   );
   opacity: 0;
-  transition: opacity 0.22s ease;
+  transition: opacity 0.26s var(--ease-out-custom);
   pointer-events: none;
   z-index: 1;
 }
@@ -126,13 +126,13 @@ main {
   background-size: 16px 8px;
   background-repeat: repeat-x;
   will-change: transform;
-  animation: divider-belt-glide 2.4s linear infinite;
+  animation: divider-belt-glide 8s linear infinite;
   pointer-events: none;
 }
 
 main > .divider:nth-of-type(even)::before {
   animation-direction: reverse;
-  animation-duration: 2.8s;
+  animation-duration: 9s;
 }
 
 .divider::after {
@@ -148,5 +148,46 @@ main > .divider:nth-of-type(even)::before {
 @media (prefers-reduced-motion: reduce) {
   .divider::before {
     animation: none !important;
+  }
+}
+
+/* Keep entrance motion separate from the card's own hover transform. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .section-heading-title,
+    .about-copy-wrap,
+    .invitation,
+    .footer-columns,
+    .sheen-card {
+      animation: section-arrival linear backwards;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 70%;
+    }
+
+    .section-heading-title {
+      --arrival-distance: 12px;
+    }
+
+    .sheen-card {
+      --arrival-distance: 18px;
+    }
+
+    .sheen-card:nth-child(2n) {
+      --arrival-distance: 26px;
+    }
+
+    .divider::before {
+      animation-timeline: view(block);
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+@keyframes section-arrival {
+  from {
+    translate: 0 var(--arrival-distance, 16px);
+  }
+  to {
+    translate: 0 0;
   }
 }

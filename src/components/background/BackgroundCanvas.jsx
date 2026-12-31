@@ -20,7 +20,8 @@ export const BackgroundCanvas = ({ theme }) => {
     const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
 
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let prefersReduced = reducedMotion.matches;
     const isCoarsePointer = window.matchMedia('(hover: none), (pointer: coarse)').matches;
     let animationId = 0;
     let width = window.innerWidth;
@@ -47,6 +48,7 @@ export const BackgroundCanvas = ({ theme }) => {
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      redrawOnThemeRef.current?.();
     };
 
     resize();
@@ -55,6 +57,7 @@ export const BackgroundCanvas = ({ theme }) => {
     const orbits = createOrbits();
 
     const onPointerMove = (e) => {
+      if (prefersReduced) return;
       if (e.pointerType === 'mouse') {
         pointer.targetX = e.clientX;
         pointer.targetY = e.clientY;
@@ -106,6 +109,18 @@ export const BackgroundCanvas = ({ theme }) => {
       }
     };
 
+    function onMotionChange() {
+      prefersReduced = reducedMotion.matches;
+      if (prefersReduced) {
+        cancelAnimationFrame(animationId);
+        animationId = 0;
+        pointer.active = false;
+      } else {
+        onVisibilityChange();
+      }
+    }
+
+    reducedMotion.addEventListener('change', onMotionChange);
     window.addEventListener('resize', resize, { passive: true });
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -136,7 +151,7 @@ export const BackgroundCanvas = ({ theme }) => {
 
     const render = (now) => {
       animationId = 0;
-      if (!isVisible || isScrolling) return;
+      if (!isVisible || isScrolling || prefersReduced) return;
 
       if (document.documentElement.classList.contains('is-view-transitioning')) {
         transitionTimer = window.setTimeout(() => {
@@ -148,7 +163,7 @@ export const BackgroundCanvas = ({ theme }) => {
         return;
       }
 
-      const minInterval = isCompactTouch ? 44 : 33;
+      const minInterval = isCompactTouch ? 44 : 24;
       if (now - lastDrawTimestamp < minInterval) {
         animationId = requestAnimationFrame(render);
         return;
@@ -198,6 +213,7 @@ export const BackgroundCanvas = ({ theme }) => {
       }
       if (transitionTimer) window.clearTimeout(transitionTimer);
       if (scrollResumeTimer) window.clearTimeout(scrollResumeTimer);
+      reducedMotion.removeEventListener('change', onMotionChange);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('scroll', onScroll);

@@ -31,6 +31,14 @@
   object-fit: initial;
 }
 
+.project-showcase[data-preset='true'] .comparison-dark {
+  transition: clip-path 0.44s var(--ease-out-custom);
+}
+
+.project-showcase[data-preset='true'] .comparison-divider {
+  transition: left 0.44s var(--ease-out-custom);
+}
+
 .comparison-dark {
   position: absolute;
   inset: 0;

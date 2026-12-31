@@ -58,7 +58,7 @@ export function SkillCard({ track, skillFocus }) {
             ))}
           </ul>
 
-          <AnimatePresence mode="popLayout">
+          <AnimatePresence initial={false}>
             {activeTool && (
               <motion.p
                 key={activeTool}
@@ -66,7 +66,7 @@ export function SkillCard({ track, skillFocus }) {
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
-                transition={{ duration: 0.18, ease: EASE_OUT }}
+                transition={{ duration: 0.26, ease: EASE_OUT }}
               >
                 <strong>{activeTool}:</strong> {TOOL_NOTES[activeTool]}
               </motion.p>

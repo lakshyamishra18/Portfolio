@@ -191,7 +191,7 @@ export function ContactForm({ nameInputRef }) {
               initial={{ opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.18, ease: EASE_OUT }}
+              transition={{ duration: 0.22, ease: EASE_OUT }}
             >
               {isSubmitting ? 'Sending…' : 'Send message'}
             </motion.span>
@@ -208,10 +208,10 @@ export function ContactForm({ nameInputRef }) {
             data-kind={formStatus.kind}
             role={formStatus.kind === 'error' ? 'alert' : 'status'}
             aria-live={formStatus.kind === 'error' ? 'assertive' : 'polite'}
-            initial={{ opacity: 0, y: 6 }}
+            initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.2, ease: EASE_OUT }}
+            transition={{ duration: 0.26, ease: EASE_OUT }}
           >
             {formStatus.message}
           </motion.p>

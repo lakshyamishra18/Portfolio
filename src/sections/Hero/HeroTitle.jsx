@@ -16,7 +16,7 @@ export const HeroTitle = React.memo(() => {
 
   useEffect(() => {
     if (typedCount >= totalChars) return;
-    const delay = computeNextCharDelayMs(HERO_NAME_LINE_1, HERO_NAME_LINE_2, typedCount, 78);
+    const delay = computeNextCharDelayMs(HERO_NAME_LINE_1, HERO_NAME_LINE_2, typedCount, 49);
     const id = window.setTimeout(() => {
       setTypedCount((prev) => Math.min(totalChars, prev + 1));
     }, delay);

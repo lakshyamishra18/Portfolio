@@ -43,7 +43,7 @@ export function FactCard({ fact }) {
               initial={{ opacity: 0, y: 5 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -5 }}
-              transition={{ duration: 0.18, ease: EASE_OUT }}
+              transition={{ duration: 0.24, ease: EASE_OUT }}
             >
               {isOpen ? fact.detail : fact.value}
             </motion.dd>

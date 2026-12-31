@@ -36,6 +36,7 @@
 
 .learning-step .learning-icon {
   animation: none !important;
+  transition: transform 0.26s var(--ease-out-custom);
   will-change: auto;
 }
 
@@ -332,4 +333,10 @@
   border-top: 1px solid var(--polish-glass-border) !important;
   color: var(--polish-subtle) !important;
   font-size: 13px !important;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .learning-step:hover .learning-icon {
+    transform: translateY(-2px) rotate(-4deg);
+  }
 }

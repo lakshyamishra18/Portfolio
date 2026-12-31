@@ -25,7 +25,7 @@
   transform: translateX(-135%) skewX(-18deg);
   pointer-events: none;
   z-index: 1;
-  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.52s var(--ease-out-custom);
 }
 
 .button-primary.animated-btn::after {
@@ -53,7 +53,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .animated-btn:hover {
-    transform: translateY(-2.5px);
+    transform: translateY(-1.5px);
   }
 
   .animated-btn:hover::after {
@@ -168,14 +168,24 @@ h2 {
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .magnetic-content {
-    transition: translate 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .magnetic-content[style*='translate'] {
-    transition-duration: 0.14s;
+    transition: translate 0.38s var(--ease-out-custom), scale 0.18s var(--ease-out-custom);
   }
 }
 
 .magnetic-action:hover .arrow-right {
   transform: translateY(7px);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .magnetic-action:hover .magnetic-content {
+    transition-duration: 0.14s;
+  }
+
+  .magnetic-action:active .magnetic-content {
+    scale: 0.97;
+  }
+
+  .magnetic-action:hover::before {
+    transform: translateX(-130%) skewX(-18deg);
+  }
 }

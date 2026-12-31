@@ -177,11 +177,12 @@
     visibility: hidden;
     pointer-events: none;
     opacity: 0;
-    transform: translate3d(106%, 0, 0);
+    transform: translate3d(32px, 0, 0) scale(0.98);
+    transform-origin: top right;
     transition:
-      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.32s var(--ease-out-custom),
       opacity 0.2s ease,
-      visibility 0.28s ease;
+      visibility 0.32s ease;
   }
 
   :root[data-theme='light'] .navigation.navigation--balanced .enhanced-nav-links {
@@ -244,9 +245,9 @@
   .drawer-close {
     display: grid;
     place-items: center;
-    width: 38px;
-    height: 38px;
-    flex: 0 0 38px;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
     padding: 0;
     border-radius: 11px;
     border: 1px solid color-mix(in srgb, var(--project-border) 82%, transparent);
@@ -283,7 +284,7 @@
   .navigation.navigation--balanced .enhanced-nav-links[data-open='true'] .resume-popover-wrap {
     opacity: 1;
     transform: translate3d(0, 0, 0);
-    transition-delay: calc(30ms + var(--drawer-stagger, 0) * 24ms);
+    transition-delay: calc(30ms + var(--drawer-stagger, 0) * 18ms);
   }
 
   .navigation.navigation--balanced .enhanced-nav-links .resume-popover-wrap .nav-pill-link {

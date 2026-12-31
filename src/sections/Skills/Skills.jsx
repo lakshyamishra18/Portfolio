@@ -35,7 +35,7 @@ export const Skills = () => {
                     <motion.span
                       layoutId="skill-focus-pill"
                       className="skill-focus-tab-bg"
-                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      transition={{ type: 'spring', stiffness: 360, damping: 36 }}
                     />
                   )}
                   <span className="skill-focus-tab-label">{tab.label}</span>

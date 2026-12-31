@@ -4,7 +4,7 @@ import { PREVIEWS } from '../../data/images.js';
 
 export function ThemeComparison() {
   const [reveal, setReveal] = useState(50);
-  const [userControlled, setUserControlled] = useState(false);
+  const [preset, setPreset] = useState(false);
   const [keyboardActive, setKeyboardActive] = useState(false);
   const [edgeBounce, setEdgeBounce] = useState(null);
   const [lightLoaded, setLightLoaded] = useState(true);
@@ -23,7 +23,7 @@ export function ThemeComparison() {
   function handleSliderKeyDown(event) {
     const { key } = event;
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(key)) return;
-    setUserControlled(true);
+    setPreset(false);
     setKeyboardActive(true);
     if (key === 'ArrowLeft' || key === 'ArrowDown') {
       if (reveal === 0) bounceAtEdge(0);
@@ -34,13 +34,13 @@ export function ThemeComparison() {
 
   function handleSliderChange(event) {
     const value = Number(event.target.value);
-    setUserControlled(true);
+    setPreset(false);
     setReveal(value);
     if (!keyboardActive) bounceAtEdge(value);
   }
 
   function selectPreset(value) {
-    setUserControlled(true);
+    setPreset(true);
     setKeyboardActive(false);
     setReveal(value);
   }
@@ -62,7 +62,7 @@ export function ThemeComparison() {
         className="project-showcase"
         hidden={bothFailed}
         data-single={singleTheme}
-        data-scroll-compare={userControlled ? 'manual' : 'auto'}
+        data-preset={String(preset)}
         data-keyboard-active={String(keyboardActive)}
         data-edge-bounce={edgeBounce ?? undefined}
         style={{ '--reveal': `${reveal}%` }}
@@ -108,6 +108,7 @@ export function ThemeComparison() {
           <button
             type="button"
             data-cursor-label="View"
+            aria-pressed={reveal >= 95}
             className={reveal >= 95 ? 'is-active' : ''}
             onClick={() => selectPreset(100)}
           >
@@ -116,6 +117,7 @@ export function ThemeComparison() {
           <button
             type="button"
             data-cursor-label="View"
+            aria-pressed={reveal > 40 && reveal < 60}
             className={reveal > 40 && reveal < 60 ? 'is-active' : ''}
             onClick={() => selectPreset(50)}
           >
@@ -124,6 +126,7 @@ export function ThemeComparison() {
           <button
             type="button"
             data-cursor-label="View"
+            aria-pressed={reveal <= 5}
             className={reveal <= 5 ? 'is-active' : ''}
             onClick={() => selectPreset(0)}
           >
@@ -138,7 +141,7 @@ export function ThemeComparison() {
           max={100}
           value={reveal}
           onPointerDown={() => {
-            setUserControlled(true);
+            setPreset(false);
             setKeyboardActive(false);
           }}
           onKeyDown={handleSliderKeyDown}

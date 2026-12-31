@@ -374,6 +374,7 @@
 }
 
 .roadmap-status-text {
+  transition: background-color 0.24s ease, border-color 0.24s ease;
   padding: 4px 10px;
   border-radius: 999px;
   background: var(--polish-accent-soft);
@@ -389,4 +390,10 @@
   font-size: 12px !important;
   font-weight: 600;
   letter-spacing: 0.03em;
+}
+
+.roadmap-card:hover .roadmap-status-text,
+.roadmap-card.is-mobile-deck-active .roadmap-status-text {
+  background: color-mix(in srgb, var(--polish-accent) 18%, transparent);
+  border-color: var(--polish-accent);
 }

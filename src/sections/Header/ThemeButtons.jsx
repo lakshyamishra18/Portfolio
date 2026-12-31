@@ -39,7 +39,7 @@ export function ThemeButtons({ theme, themeSwitching, onToggleTheme }) {
             initial={{ opacity: 0, scale: 0.88, rotate: -rotation }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
             exit={{ opacity: 0, scale: 0.88, rotate: rotation }}
-            transition={{ duration: 0.2, ease: EASE_OUT }}
+            transition={{ duration: 0.26, ease: EASE_OUT }}
             style={{ display: 'grid', placeItems: 'center' }}
             aria-hidden="true"
           >

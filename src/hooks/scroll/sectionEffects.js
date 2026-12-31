@@ -53,7 +53,9 @@ export function updateSections(layout, sections, scrollY, desktopMotion, reduced
   const height = layout.height;
 
   function reveal(top, start, end) {
-    return reducedMotion ? 1 : computeSectionRevealProgress(top, height, start, end);
+    if (reducedMotion) return 1;
+    const progress = computeSectionRevealProgress(top, height, start, end);
+    return progress * progress * (3 - 2 * progress);
   }
 
   function moveCards(cards, distance, brightness) {
@@ -68,7 +70,7 @@ export function updateSections(layout, sections, scrollY, desktopMotion, reduced
   for (const { id, top, height: sectionHeight, rail } of sections) {
     if (!isVisible(top, sectionHeight, height)) continue;
     if (rail) {
-      const progress = reveal(top, 0.96, 0.36);
+      const progress = reveal(top, 0.98, 0.52);
       rail.style.transform = 'scaleX(' + (0.2 + progress * 0.8).toFixed(3) + ')';
     }
 
@@ -96,10 +98,10 @@ export function updateSections(layout, sections, scrollY, desktopMotion, reduced
     }
 
     if (id === 'skills') {
-      const progress = reveal(top, 0.94, 0.34);
+      const progress = reveal(top, 0.98, 0.42);
       layout.meters.forEach((meter) => {
         const target = Number(meter.dataset.meterTarget || '0.8');
-        const scale = 0.24 + (target - 0.24) * progress;
+        const scale = 0.12 + (target - 0.12) * progress;
         meter.style.transform = 'scaleX(' + scale.toFixed(3) + ')';
       });
       moveCards(layout.skills, (index) => (index === 1 ? 10 : 4), progress);

@@ -111,6 +111,16 @@ header[data-scrolled='true'] {
   opacity: 0.84;
 }
 
+@media (min-width: 1101px) and (hover: hover) and (pointer: fine) {
+  .nav-pill-link .nav-link-text {
+    transition: translate 0.2s var(--ease-out-custom);
+  }
+
+  .nav-pill-link:hover .nav-link-text {
+    translate: 0 -1px;
+  }
+}
+
 .enhanced-nav-links .nav-pill-link:hover {
   opacity: 1;
   background: var(--polish-accent-soft);
