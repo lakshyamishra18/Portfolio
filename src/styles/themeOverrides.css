@@ -62,24 +62,7 @@ body {
     box-shadow 0.2s ease,
     border-color 0.2s ease,
     background-color 0.2s ease,
-    filter 0.2s ease !important;
-}
-
-.button .arrow-right {
-  width: 15px !important;
-  height: 15px !important;
-  flex-shrink: 0;
-  border-top: 1.75px solid currentColor !important;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.button .arrow-right::after {
-  border-top-width: 1.75px !important;
-  border-right-width: 1.75px !important;
-}
-
-.button:hover .arrow-right {
-  transform: translate(3px, 7px);
+    filter 0.2s ease;
 }
 
 .button-primary {
@@ -91,11 +74,12 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
 }
 
-.button-primary:hover {
-  transform: translateY(-2px) !important;
-  box-shadow:
-    0 16px 32px -10px rgba(127, 208, 255, 0.58),
-    inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+@media (hover: hover) and (pointer: fine) {
+  .button-primary:hover {
+      box-shadow:
+      0 16px 32px -10px rgba(127, 208, 255, 0.58),
+      inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+  }
 }
 
 :root[data-theme='light'] .button-primary {
@@ -114,13 +98,14 @@ body {
   box-shadow: var(--polish-glass-highlight) !important;
 }
 
-.button-secondary:hover {
-  transform: translateY(-2px) !important;
-  background: var(--polish-glass-bg-hover) !important;
-  border-color: var(--polish-accent) !important;
-  box-shadow:
-    0 12px 28px -12px rgba(2, 8, 24, 0.55),
-    0 0 16px -6px var(--polish-accent-soft) !important;
+@media (hover: hover) and (pointer: fine) {
+  .button-secondary:hover {
+      background: var(--polish-glass-bg-hover) !important;
+    border-color: var(--polish-accent) !important;
+    box-shadow:
+      0 12px 28px -12px rgba(2, 8, 24, 0.55),
+      0 0 16px -6px var(--polish-accent-soft) !important;
+  }
 }
 
 .section {

@@ -165,15 +165,16 @@ main > .divider:nth-of-type(even)::before {
     }
 
     .section-heading-title {
-      --arrival-distance: 12px;
+      animation-name: heading-reveal;
+      animation-range: entry 0% entry 100%;
     }
 
     .sheen-card {
-      --arrival-distance: 18px;
+      --arrival-distance: 28px;
     }
 
     .sheen-card:nth-child(2n) {
-      --arrival-distance: 26px;
+      --arrival-distance: 38px;
     }
 
     .divider::before {
@@ -190,4 +191,9 @@ main > .divider:nth-of-type(even)::before {
   to {
     translate: 0 0;
   }
+}
+
+@keyframes heading-reveal {
+  from { clip-path: inset(0 0 92% 0); translate: 0 24px; }
+  to { clip-path: inset(0 0 0 0); translate: 0 0; }
 }

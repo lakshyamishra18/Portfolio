@@ -243,12 +243,8 @@
       inset 0 0 0 1px var(--focus);
   }
 
-  .skill-card:hover .card-inner {
-    transform: translateY(-2px);
-  }
-
   .skill-card:hover .skill-icon {
-    animation: arc-travel-peak 0.24s var(--ease-in-out-custom) forwards;
+    transform: translateY(-4px) rotate(-7deg) scale(1.1);
     border-color: var(--focus);
   }
 
@@ -263,14 +259,4 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-}
-
-.skill-card .skill-icon {
-  animation: icon-zero-gravity 4.4s ease-in-out infinite;
-  animation-delay: calc(var(--float-idx, 0) * 0.55s);
-}
-
-.skill-tools li {
-  animation: chip-wave-float 4.2s ease-in-out infinite;
-  animation-delay: calc(var(--float-idx, 0) * 0.35s);
 }

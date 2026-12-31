@@ -157,6 +157,8 @@
     overflow-x: auto;
     overflow-y: visible;
     scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline-start: 2px;
     -webkit-overflow-scrolling: touch;
     gap: 12px;
     margin-top: 22px;
@@ -231,7 +233,7 @@
   }
 
   .learning-step:active {
-    transform: scale(0.968);
+    transform: scale(0.97);
   }
 }
 
@@ -299,14 +301,10 @@
     opacity 0.22s ease !important;
 }
 
-.learning-step:hover {
-  border-color: var(--polish-glass-border-hover) !important;
-  box-shadow: var(--polish-glass-shadow-hover) !important;
-}
-
 @media (hover: hover) and (pointer: fine) {
   .learning-step:hover {
-    transform: translate3d(0, calc(var(--s-ty, 0px) - 3px), 0) !important;
+    border-color: var(--polish-glass-border-hover) !important;
+    box-shadow: var(--polish-glass-shadow-hover) !important;
   }
 }
 

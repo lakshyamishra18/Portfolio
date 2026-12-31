@@ -35,7 +35,6 @@ export function measureLayout() {
     mobileCards: measureAll(
       '.student-facts > div, .skill-card, .project-card, .contact-form, .footer-callout',
     ),
-    storyLine: document.querySelector('.about-story-spine-fill'),
     pipeline: document.querySelector('.approach-pipeline-fill'),
     nodes: document.querySelectorAll('.approach-pipeline-node'),
     meters: document.querySelectorAll('.skill-meter-fill[data-meter-target]'),

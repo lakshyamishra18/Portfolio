@@ -10,9 +10,6 @@ export const About = () => {
           <div>
             <SectionHeading id="about-title" text="A little about me." />
             <div className="about-copy-wrap">
-              <span className="about-story-spine" aria-hidden="true">
-                <span className="about-story-spine-fill" />
-              </span>
               <div className="about-copy">
                 <p>
                   I’m from Delhi, where I studied physics, chemistry and maths in school.

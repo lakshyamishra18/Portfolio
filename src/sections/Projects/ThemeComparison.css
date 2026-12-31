@@ -32,11 +32,11 @@
 }
 
 .project-showcase[data-preset='true'] .comparison-dark {
-  transition: clip-path 0.44s var(--ease-out-custom);
+  transition: clip-path 0.34s ease-in-out;
 }
 
 .project-showcase[data-preset='true'] .comparison-divider {
-  transition: left 0.44s var(--ease-out-custom);
+  transition: transform 0.34s ease-in-out;
 }
 
 .comparison-dark {
@@ -49,11 +49,20 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  left: var(--reveal);
-  width: 1px;
-  background: var(--primary);
+  left: 0;
+  width: 100%;
+  transform: translateX(clamp(18px, var(--reveal), calc(100% - 18px)));
+  background: transparent;
   pointer-events: none;
   z-index: 2;
+}
+
+.comparison-divider::before {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 100%;
+  background: var(--primary);
 }
 
 .comparison-divider > span {
@@ -81,6 +90,7 @@
   opacity: 0;
   z-index: 3;
   cursor: ew-resize;
+  touch-action: pan-y;
 }
 
 .project-showcase:has(.comparison-range:focus-visible) .comparison-divider > span {
@@ -123,4 +133,36 @@
     transform 0.18s var(--ease-in-out-custom),
     border-color 0.18s var(--ease-out-custom),
     filter 0.18s var(--ease-out-custom);
+}
+
+.project-showcase[aria-busy='true'] > :not(.preview-skeleton) {
+  visibility: hidden;
+}
+
+.preview-skeleton {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle closest-side, var(--rule) 98%, transparent) 85% 50% / 34% 70% no-repeat,
+    linear-gradient(var(--rule), var(--rule)) 12% 36% / 30% 14% no-repeat,
+    linear-gradient(var(--rule), var(--rule)) 10% 59% / 22% 6% no-repeat,
+    var(--page);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-showcase[aria-busy='false'] {
+    animation: preview-ready 0.22s ease-out;
+  }
+}
+
+@keyframes preview-ready {
+  from { opacity: 0.45; }
+}
+
+@media (pointer: coarse) {
+  .showcase-preset-bar button {
+    min-height: 44px !important;
+    min-width: 46px;
+    font-size: 12px !important;
+  }
 }

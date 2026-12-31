@@ -28,7 +28,7 @@
 
   .skill-card.is-dimmed {
     opacity: 0.44;
-    transform: perspective(1200px) translate3d(0, var(--s-ty, 0px), 0) scale(0.975) !important;
+    transform: perspective(1200px) translate3d(0, var(--s-ty, 0px), 0) scale(0.97) !important;
   }
 }
 
@@ -195,7 +195,7 @@
   }
 
   .skill-card.is-dimmed {
-    transform: translate3d(0, var(--s-ty, 0px), 0) scale(0.98) !important;
+    transform: translate3d(0, var(--s-ty, 0px), 0) scale(0.97) !important;
   }
 }
 
@@ -230,14 +230,10 @@
     opacity 0.22s ease !important;
 }
 
-.skill-card:hover {
-  border-color: var(--polish-glass-border-hover) !important;
-  box-shadow: var(--polish-glass-shadow-hover) !important;
-}
-
 @media (hover: hover) and (pointer: fine) {
   .skill-card:hover {
-    transform: translate3d(0, calc(var(--s-ty, 0px) - 3px), 0) !important;
+    border-color: var(--polish-glass-border-hover) !important;
+    box-shadow: var(--polish-glass-shadow-hover) !important;
   }
 }
 
@@ -305,9 +301,11 @@
   background: rgba(255, 255, 255, 0.65) !important;
 }
 
-.skill-tool-btn:hover {
-  border-color: var(--polish-accent) !important;
-  background: var(--polish-accent-soft) !important;
+@media (hover: hover) and (pointer: fine) {
+  .skill-tool-btn:hover {
+    border-color: var(--polish-accent) !important;
+    background: var(--polish-accent-soft) !important;
+  }
 }
 
 .skill-tool-btn.is-selected {
@@ -383,4 +381,15 @@
   background: rgba(29, 78, 216, 0.13) !important;
   border-color: #1d4ed8 !important;
   color: #0b1e5b !important;
+}
+
+@media (pointer: coarse), (max-width: 1100px) {
+  .skill-tool-btn,
+  .skill-focus-tab {
+    min-height: 44px;
+  }
+}
+
+.skill-tool-btn:active {
+  scale: 0.97;
 }

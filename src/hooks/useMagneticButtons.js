@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const REACH = 42;
+const REACH = 54;
 
 function nearestAction(event) {
   const hovered = event.target.closest('button, a, [role="button"], input, textarea');
@@ -10,7 +10,7 @@ function nearestAction(event) {
 
   for (const action of actions) {
     if (!action.matches('.magnetic-action:not(:disabled)')) continue;
-    const bounds = action.getBoundingClientRect();
+    const bounds = action.parentElement.getBoundingClientRect();
     if (!bounds.width || !bounds.height) continue;
 
     const dx = event.clientX - (bounds.left + bounds.width / 2);
@@ -25,7 +25,7 @@ function nearestAction(event) {
     const maxX = Math.min(12, bounds.width * 0.07);
     const maxY = Math.min(8, bounds.height * 0.16);
     nearest = {
-      content: action.querySelector('.magnetic-content'),
+      action,
       x: Math.sign(dx) * Math.min(Math.abs(dx) * 0.32, maxX) * strength,
       y: Math.sign(dy) * Math.min(Math.abs(dy) * 0.32, maxY) * strength,
     };
@@ -41,17 +41,21 @@ export function useMagneticButtons() {
     let active = null;
 
     function reset() {
-      active?.style.removeProperty('translate');
+      active?.removeAttribute('data-pulling');
+      active?.style.removeProperty('--pull-x');
+      active?.style.removeProperty('--pull-y');
       active = null;
     }
 
     function move(event) {
       if (!enabled.matches || event.pointerType !== 'mouse') return;
       const next = nearestAction(event);
-      if (active !== next?.content) reset();
+      if (active !== next?.action) reset();
       if (!next) return;
-      active = next.content;
-      active.style.translate = next.x + 'px ' + next.y + 'px';
+      active = next.action;
+      active.setAttribute('data-pulling', '');
+      active.style.setProperty('--pull-x', next.x.toFixed(1) + 'px');
+      active.style.setProperty('--pull-y', next.y.toFixed(1) + 'px');
     }
 
     function leave(event) {

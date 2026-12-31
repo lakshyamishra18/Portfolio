@@ -10,12 +10,21 @@ import { updateProgress } from './scroll/updateProgress.js';
 
 function updateNavigation(nav, activeId) {
   const currentId = activeId === 'approach' ? 'about' : activeId;
-  nav?.querySelectorAll('a[data-nav-id]').forEach((link) => {
+  if (!nav) return;
+  nav.querySelectorAll('a[data-nav-id]').forEach((link) => {
     const active = link.dataset.navId === currentId;
     link.classList.toggle('is-active', active);
     if (active) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
+
+  const pill = nav.querySelector('.navigation-pill');
+  const selected = nav.querySelector('a.is-active');
+  pill.hidden = !selected;
+  if (!selected) return;
+  pill.style.height = selected.offsetHeight + 'px';
+  const position = 'translate3d(' + selected.offsetLeft + 'px, ' + selected.offsetTop + 'px, 0)';
+  pill.style.transform = position + ' scaleX(' + selected.offsetWidth / 100 + ')';
 }
 
 function moveHero(copy, portrait, scrollY, height) {
@@ -134,6 +143,9 @@ export function useScrollEffects() {
     update();
 
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    const navigation = navRef.current;
+    const navObserver = new ResizeObserver(() => updateNavigation(navigation, lastSection));
+    navObserver.observe(navigation);
     window.addEventListener('resize', onResize);
     window.addEventListener('hashchange', onHashChange);
     reducedMotion.addEventListener('change', onResize);
@@ -141,6 +153,7 @@ export function useScrollEffects() {
 
     return () => {
       observer?.disconnect();
+      navObserver.disconnect();
       cancelAnimationFrame(frameId);
       clearTimeout(hashTimer);
       window.removeEventListener('scroll', scheduleUpdate);

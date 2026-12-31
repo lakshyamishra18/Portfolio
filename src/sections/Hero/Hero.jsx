@@ -22,26 +22,28 @@ export function Hero({ theme, heroCopyRef, heroParallaxRef }) {
           </p>
 
           <div className="hero-actions">
-            <a
-              className="button button-primary animated-btn magnetic-action"
-              href="#projects"
-              data-cursor-label="Work"
-            >
-              <span className="magnetic-content">
-                <span className="btn-text">Explore my work</span>
-                <span className="arrow-right" aria-hidden="true" />
-              </span>
-            </a>
-            <a
-              className="button button-secondary animated-btn magnetic-action"
-              href="#connect"
-              data-cursor-label="Chat"
-            >
-              <span className="magnetic-content">
-                <span className="btn-text">Let’s connect</span>
-                <span className="arrow-right" aria-hidden="true" />
-              </span>
-            </a>
+            <span className="magnetic-hit">
+              <a
+                className="button button-primary animated-btn magnetic-action"
+                href="#projects"
+                data-cursor-label="Work"
+              >
+                <span className="magnetic-content">
+                  <span className="btn-text">Explore my work</span>
+                </span>
+              </a>
+            </span>
+            <span className="magnetic-hit">
+              <a
+                className="button button-secondary animated-btn magnetic-action"
+                href="#connect"
+                data-cursor-label="Chat"
+              >
+                <span className="magnetic-content">
+                  <span className="btn-text">Let’s connect</span>
+                </span>
+              </a>
+            </span>
           </div>
         </div>
 

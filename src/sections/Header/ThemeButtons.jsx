@@ -36,9 +36,9 @@ export function ThemeButtons({ theme, themeSwitching, onToggleTheme }) {
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span
             key={theme}
-            initial={{ opacity: 0, scale: 0.88, rotate: -rotation }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
-            exit={{ opacity: 0, scale: 0.88, rotate: rotation }}
+            initial={{ opacity: 0, filter: 'blur(3px)', scale: 0.88, rotate: -rotation }}
+            animate={{ opacity: 1, filter: 'blur(0px)', scale: 1, rotate: 0 }}
+            exit={{ opacity: 0, filter: 'blur(3px)', scale: 0.88, rotate: rotation }}
             transition={{ duration: 0.26, ease: EASE_OUT }}
             style={{ display: 'grid', placeItems: 'center' }}
             aria-hidden="true"

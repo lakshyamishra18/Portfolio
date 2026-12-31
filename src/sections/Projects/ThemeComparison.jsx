@@ -7,8 +7,8 @@ export function ThemeComparison() {
   const [preset, setPreset] = useState(false);
   const [keyboardActive, setKeyboardActive] = useState(false);
   const [edgeBounce, setEdgeBounce] = useState(null);
-  const [lightLoaded, setLightLoaded] = useState(true);
-  const [darkLoaded, setDarkLoaded] = useState(true);
+  const [lightLoaded, setLightLoaded] = useState(null);
+  const [darkLoaded, setDarkLoaded] = useState(null);
 
   const bounceTimer = useRef(null);
   useEffect(() => () => clearTimeout(bounceTimer.current), []);
@@ -45,7 +45,8 @@ export function ThemeComparison() {
     setReveal(value);
   }
 
-  const bothFailed = !lightLoaded && !darkLoaded;
+  const loading = lightLoaded === null || darkLoaded === null;
+  const bothFailed = lightLoaded === false && darkLoaded === false;
   let singleTheme;
   if (lightLoaded && !darkLoaded) singleTheme = 'light';
   if (darkLoaded && !lightLoaded) singleTheme = 'dark';
@@ -61,12 +62,15 @@ export function ThemeComparison() {
       <div
         className="project-showcase"
         hidden={bothFailed}
+        inert={loading}
+        aria-busy={loading}
         data-single={singleTheme}
         data-preset={String(preset)}
         data-keyboard-active={String(keyboardActive)}
         data-edge-bounce={edgeBounce ?? undefined}
         style={{ '--reveal': `${reveal}%` }}
       >
+        {loading && <div className="preview-skeleton" aria-hidden="true" />}
         <img
           className="project-image comparison-light"
           src={PREVIEWS.light}

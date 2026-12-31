@@ -20,21 +20,11 @@
     filter 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.send-button.animated-btn::after {
-  animation: btn-ambient-glint 6.5s ease-in-out infinite;
-}
-
 @media (hover: hover) and (pointer: fine) {
   .send-button.animated-btn:hover {
     box-shadow:
       0 12px 26px -6px rgba(6, 16, 44, 0.42),
       0 0 0 2px var(--focus-ring);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .send-button.animated-btn::after {
-    animation: none !important;
   }
 }
 
@@ -49,8 +39,7 @@
   gap: 16px;
 }
 
-.social-links a .social-icon-inner,
-.send-button.animated-btn::after {
+.social-links a .social-icon-inner {
   animation: none !important;
   will-change: auto;
 }
@@ -61,7 +50,6 @@
 
 .invitation > p {
   transform: translate3d(0, calc((1 - var(--copy-p, 1)) * 7px), 0);
-  opacity: calc(0.74 + var(--copy-p, 1) * 0.26);
 }
 
 .connect-heading-wrap {
@@ -197,7 +185,7 @@
   }
 
   .social-links a:active {
-    transform: scale(0.968);
+    transform: scale(0.97);
   }
 }
 
@@ -340,12 +328,13 @@
     box-shadow 0.2s ease !important;
 }
 
-.social-links a:hover {
-  transform: translateY(-3px) !important;
-  border-color: var(--polish-accent) !important;
-  box-shadow:
-    0 12px 24px -10px rgba(2, 8, 24, 0.5),
-    0 0 16px -4px var(--polish-accent-soft) !important;
+@media (hover: hover) and (pointer: fine) {
+  .social-links a:hover {
+    border-color: var(--polish-accent) !important;
+    box-shadow:
+      0 12px 24px -10px rgba(2, 8, 24, 0.5),
+      0 0 16px -4px var(--polish-accent-soft) !important;
+  }
 }
 
 .form-kicker {

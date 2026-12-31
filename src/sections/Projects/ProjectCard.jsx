@@ -1,11 +1,25 @@
-import { useState } from 'react';
-import { ArrowUpRight, CheckCircle2, Store, Truck, Wheat } from 'lucide-react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { ArrowUpRight, CheckCircle2, Plus, Store, Truck, Wheat } from 'lucide-react';
 import { handleCardPointerMove } from '../../utils/cardSpotlight.js';
 import { GithubMark } from '../../components/SocialIcons.jsx';
 import { ThemeComparison } from './ThemeComparison.jsx';
 
 export function ProjectCard({ project }) {
   const [expanded, setExpanded] = useState(false);
+  const [topic, setTopic] = useState(null);
+  const [compact, setCompact] = useState(() => window.matchMedia('(max-width: 959px)').matches);
+
+  useEffect(() => {
+    const layout = window.matchMedia('(max-width: 959px)');
+    const update = () => setCompact(layout.matches);
+    layout.addEventListener('change', update);
+    return () => layout.removeEventListener('change', update);
+  }, []);
+
+  function toggleDetails() {
+    setExpanded(!expanded);
+    setTopic(null);
+  }
 
   return (
     <article
@@ -34,35 +48,37 @@ export function ProjectCard({ project }) {
         </ul>
 
         <div className="project-actions">
-          <button
-            className="project-toggle animated-btn magnetic-action"
-            type="button"
-            data-cursor-label={expanded ? 'Less' : 'More'}
-            aria-expanded={expanded}
-            aria-controls={`${project.id}-description`}
-            onClick={() => setExpanded((prev) => !prev)}
-          >
-            <span className="magnetic-content">
-              {expanded ? 'Read less' : 'Read more'}
-              <span className="project-toggle-arrow" aria-hidden="true">
-                ↓
+          <span className="magnetic-hit">
+            <button
+              className="project-toggle animated-btn magnetic-action"
+              type="button"
+              data-cursor-label={expanded ? 'Less' : 'More'}
+              aria-expanded={expanded}
+              aria-controls={`${project.id}-description`}
+              onClick={toggleDetails}
+            >
+              <span className="magnetic-content">
+                {expanded ? 'Read less' : 'Read more'}
+                <Plus className="project-toggle-icon" size={16} aria-hidden="true" />
               </span>
-            </span>
-          </button>
-          <a
-            className="button-primary animated-btn project-repo magnetic-action"
-            href={project.repo}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`View on GitHub — ${project.title} (opens in a new tab)`}
-            data-cursor-label="GitHub"
-          >
-            <span className="magnetic-content">
-              <GithubMark />
-              View on GitHub
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </span>
-          </a>
+            </button>
+          </span>
+          <span className="magnetic-hit">
+            <a
+              className="button-primary animated-btn project-repo magnetic-action"
+              href={project.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View on GitHub — ${project.title} (opens in a new tab)`}
+              data-cursor-label="GitHub"
+            >
+              <span className="magnetic-content">
+                <GithubMark />
+                View on GitHub
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </span>
+            </a>
+          </span>
         </div>
       </div>
 
@@ -77,8 +93,18 @@ export function ProjectCard({ project }) {
             {project.details.subtitle && (
               <p className="project-details-subtitle">{project.details.subtitle}</p>
             )}
-            <DetailColumn blocks={project.details.overview} />
-            <DetailColumn blocks={project.details.story} />
+            <DetailColumn
+              blocks={project.details.overview}
+              compact={compact}
+              topic={topic}
+              setTopic={setTopic}
+            />
+            <DetailColumn
+              blocks={project.details.story}
+              compact={compact}
+              topic={topic}
+              setTopic={setTopic}
+            />
           </div>
         </div>
       </div>
@@ -86,27 +112,54 @@ export function ProjectCard({ project }) {
   );
 }
 
-function DetailColumn({ blocks }) {
+function DetailColumn({ blocks, compact, topic, setTopic }) {
+  const id = useId();
+  const selected = useRef(null);
+
+  useLayoutEffect(() => {
+    if (compact && topic && selected.current) {
+      selected.current.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }, [compact, topic]);
   return (
-    <div className="project-detail-column">
-      {blocks.map(({ title, paragraphs, items }) => (
-        <div key={title}>
-          <h4>{title}</h4>
-          {paragraphs?.map((text) => (
-            <p key={text}>{text}</p>
-          ))}
-          {items && (
-            <ul>
-              {items.map((item) => (
-                <li key={item}>
-                  <CheckCircle2 size={16} aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      ))}
+    <div className="project-detail-column" data-selected={Boolean(topic)}>
+      {blocks.map(({ title, paragraphs, items }, index) => {
+        const open = !compact || topic === title;
+        const panelId = id + '-' + index;
+        return (
+          <div key={title}>
+            <h4>
+              {compact ? (
+                <button
+                  ref={open ? selected : null}
+                  type="button"
+                  aria-expanded={open}
+                  aria-controls={panelId}
+                  onClick={() => setTopic(open ? null : title)}
+                >
+                  {title}
+                  <Plus size={18} aria-hidden="true" />
+                </button>
+              ) : title}
+            </h4>
+            <div className="project-topic" id={panelId} inert={!open} aria-hidden={!open}>
+              <div>
+                {paragraphs?.map((text) => <p key={text}>{text}</p>)}
+                {items && (
+                  <ul>
+                    {items.map((item) => (
+                      <li key={item}>
+                        <CheckCircle2 size={16} aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -125,11 +178,16 @@ function ProjectPreview({ project }) {
         />
       ) : (
         <div className="project-placeholder croplift-preview">
-          <div className="croplift-route" aria-hidden="true">
-            <Wheat />
-            <Truck />
-            <Store />
-          </div>
+          <svg className="croplift-route" viewBox="0 0 320 100" aria-hidden="true">
+            <path d="M42 27 C100 27 82 54 144 54 M64 78 Q94 78 112 54 M176 54 C229 54 220 27 278 27" />
+            <g transform="translate(26 11)"><Wheat size={28} /></g>
+            <g transform="translate(45 66)"><Wheat size={22} /></g>
+            <circle cx="160" cy="54" r="33" />
+            <g transform="translate(141 35)"><Truck size={38} /></g>
+            <g transform="translate(274 11)"><Store size={31} /></g>
+            <circle cx="112" cy="54" r="4" />
+            <circle cx="232" cy="38" r="4" />
+          </svg>
           <strong>From farm to mandi</strong>
           <span>CropLift screenshots coming soon</span>
         </div>

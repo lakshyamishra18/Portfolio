@@ -121,10 +121,12 @@ header[data-scrolled='true'] {
   }
 }
 
-.enhanced-nav-links .nav-pill-link:hover {
-  opacity: 1;
-  background: var(--polish-accent-soft);
-  text-decoration: none !important;
+@media (hover: hover) and (pointer: fine) {
+  .enhanced-nav-links .nav-pill-link:hover {
+    opacity: 1;
+    background: var(--polish-accent-soft);
+    text-decoration: none !important;
+  }
 }
 
 .enhanced-nav-links .nav-pill-link.is-active,
@@ -150,10 +152,11 @@ header[data-scrolled='true'] {
     background-color 0.18s ease;
 }
 
-.mobile-theme-toggle:hover,
-.menu-toggle:hover {
-  border-color: var(--polish-glass-border-hover) !important;
-  transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+  .mobile-theme-toggle:hover,
+  .menu-toggle:hover {
+    border-color: var(--polish-glass-border-hover) !important;
+  }
 }
 
 .mobile-theme-toggle.pulse-confirm,
@@ -244,5 +247,53 @@ header[data-scrolled='true'] {
   :root[data-theme='light'] .nav-links {
     background: #eef4ff !important;
     border-right-color: rgba(15, 38, 102, 0.18) !important;
+  }
+}
+
+.navigation-pill {
+  display: none;
+}
+
+@media (min-width: 1101px) {
+  .navigation.navigation--balanced .enhanced-nav-links {
+    position: relative;
+  }
+
+  .navigation-pill:not([hidden]) {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    border-radius: 999px;
+    border: 1px solid var(--polish-accent-border);
+    background: color-mix(in srgb, var(--polish-accent) 21%, transparent);
+    width: 100px;
+    transform-origin: left center;
+    transition: transform 0.35s ease-in-out;
+    will-change: transform;
+  }
+
+  .enhanced-nav-links .nav-pill-link {
+    position: relative;
+  }
+
+  .enhanced-nav-links .nav-pill-link.is-active {
+    border-color: transparent !important;
+    background: transparent !important;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .navigation .enhanced-nav-links .nav-pill-link {
+    min-height: 50px;
+  }
+
+  .navigation .mobile-theme-toggle,
+  .navigation .menu-toggle,
+  .navigation .drawer-close {
+    min-width: 44px;
+    min-height: 44px;
   }
 }

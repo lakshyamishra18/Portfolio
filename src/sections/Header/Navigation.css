@@ -176,8 +176,10 @@
     text-decoration: none;
   }
 
+  @media (hover: hover) and (pointer: fine) {
   .navigation.navigation--balanced .nav-pill-link:hover {
     background: color-mix(in srgb, var(--focus) 12%, transparent);
+  }
   }
 
   .nav-zone-actions {

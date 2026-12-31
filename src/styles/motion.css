@@ -113,11 +113,6 @@ main,
   pointer-events: none;
 }
 
-.button .arrow-right {
-  will-change: transform;
-  transition: transform 0.2s var(--ease-in-out-custom);
-}
-
 @keyframes satellite-beacon-pulse {
   0%,
   100% {
@@ -231,10 +226,6 @@ main,
 
   .button:hover::before {
     transform: translateX(135%) skewX(-18deg);
-  }
-
-  .button:hover .arrow-right {
-    transform: translate(6px, 5px) scale(1.18);
   }
 
   .sheen-card:hover::after {

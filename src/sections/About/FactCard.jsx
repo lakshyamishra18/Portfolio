@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { EASE_OUT, handleCardPointerMove } from '../../utils/cardSpotlight.js';
+import { handleCardPointerMove } from '../../utils/cardSpotlight.js';
 
 export function FactCard({ fact }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -14,19 +13,26 @@ export function FactCard({ fact }) {
       aria-pressed={isOpen}
       data-cursor-label={isOpen ? undefined : 'Peek'}
       data-cursor-pushed={isOpen ? 'true' : undefined}
-      onClick={() => setIsOpen((open) => !open)}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
+      onPointerEnter={(event) => {
+        if (event.pointerType === 'mouse') setIsOpen(true);
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType === 'mouse') setIsOpen(false);
+      }}
+      onClick={(event) => {
+        if (event.detail === 0 || event.nativeEvent.pointerType !== 'mouse') {
           setIsOpen((open) => !open);
         }
       }}
-      onMouseMove={handleCardPointerMove}
-      onMouseLeave={() => {
-        if (isOpen && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-          setIsOpen(false);
+      onBlur={() => setIsOpen(false)}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') setIsOpen(false);
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          if (!event.repeat) setIsOpen((open) => !open);
         }
       }}
+      onMouseMove={handleCardPointerMove}
     >
       <div className="card-inner">
         <span className="fact-tile-top">
@@ -36,22 +42,9 @@ export function FactCard({ fact }) {
           </span>
         </span>
         <div className="fact-value-swap">
-          <AnimatePresence mode="popLayout" initial={false}>
-            <motion.dd
-              key={isOpen ? 'back' : 'front'}
-              className={isOpen ? 'fact-detail-note' : undefined}
-              initial={{ opacity: 0, y: 5 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -5 }}
-              transition={{ duration: 0.24, ease: EASE_OUT }}
-            >
-              {isOpen ? fact.detail : fact.value}
-            </motion.dd>
-          </AnimatePresence>
+          <dd aria-hidden={isOpen}>{fact.value}</dd>
+          <dd className="fact-detail-note" aria-hidden={!isOpen}>{fact.detail}</dd>
         </div>
-        <span className="fact-tap-hint" aria-hidden="true">
-          {isOpen ? 'Tap to reset' : 'Tap to peek →'}
-        </span>
       </div>
     </div>
   );

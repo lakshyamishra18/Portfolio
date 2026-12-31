@@ -144,12 +144,12 @@
 }
 
 .theme-toggle.unified-theme-switch:active {
-  transform: scale(0.96) !important;
+  transform: scale(0.97) !important;
 }
 
 .theme-toggle.unified-theme-switch .theme-toggle-thumb {
   transition:
-    transform 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.42s ease-in-out,
     background-color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -163,7 +163,7 @@
     scale: 1 1;
   }
   45% {
-    scale: 1.15 0.88;
+    scale: 1.21 0.82;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.34);
   }
   100% {
@@ -216,4 +216,34 @@
   position: relative;
   z-index: 60;
   pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-view-transitioning .unified-theme-switch,
+  .is-view-transitioning .mobile-theme-toggle {
+    view-transition-name: theme-control;
+  }
+
+  ::view-transition-group(theme-control) {
+    z-index: 10000;
+    animation-duration: 0.42s;
+  }
+
+  ::view-transition-old(theme-control) {
+    animation: theme-icon-out 0.18s ease-out both;
+  }
+
+  ::view-transition-new(theme-control) {
+    animation: theme-icon-in 0.36s ease-out both;
+  }
+}
+
+@keyframes theme-icon-out {
+  to { opacity: 0; filter: blur(3px); }
+}
+
+@keyframes theme-icon-in {
+  from { opacity: 0; filter: blur(3px); scale: 0.94 1.04; }
+  55% { opacity: 1; filter: blur(0); scale: 1.09 0.9; }
+  to { scale: 1; }
 }

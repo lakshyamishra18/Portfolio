@@ -5,7 +5,7 @@ import { useCarousel } from '../../hooks/useCarousel.js';
 import { handleCardPointerMove } from '../../utils/cardSpotlight.js';
 
 export const Roadmap = () => {
-  const { containerRef, activeIndex, setActiveIndex, handleScroll, showCard } = useCarousel(
+  const { containerRef, activeIndex, setActiveIndex, deckEvents, showCard } = useCarousel(
     ROADMAP_ITEMS.length,
   );
 
@@ -21,7 +21,7 @@ export const Roadmap = () => {
           </p>
         </div>
 
-        <div ref={containerRef} className="roadmap-grid" onScroll={handleScroll}>
+        <div ref={containerRef} className="roadmap-grid" {...deckEvents}>
           {ROADMAP_ITEMS.map((item, index) => {
             const TrackIcon = item.icon;
             const isDeckActive = activeIndex === index;
@@ -29,7 +29,7 @@ export const Roadmap = () => {
               <article
                 key={item.key}
                 className={`roadmap-card sheen-card ${isDeckActive ? 'is-mobile-deck-active' : ''}`}
-                onClick={() => setActiveIndex(index)}
+                onClick={() => window.innerWidth <= 1100 ? showCard(index) : setActiveIndex(index)}
                 onMouseMove={handleCardPointerMove}
               >
                 <div className="card-inner">

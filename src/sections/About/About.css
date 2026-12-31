@@ -186,10 +186,6 @@
     transform: scaleX(1);
   }
 
-  .student-facts > div:hover .card-inner {
-    transform: translate3d(0, -4px, 14px);
-  }
-
   .student-facts > div:hover .fact-tile-icon {
     animation: arc-travel-peak 0.24s var(--ease-in-out-custom) forwards;
     border-color: var(--focus);
@@ -227,14 +223,6 @@
   line-height: 20px !important;
   font-weight: 600 !important;
   opacity: 0.94;
-}
-
-.fact-tap-hint {
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.4px;
-  opacity: 0.65;
-  margin-top: 2px;
 }
 
 .student-facts > div {

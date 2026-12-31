@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
+import { LoaderCircle } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { EASE_OUT, handleCardPointerMove } from '../../utils/cardSpotlight.js';
 import { sendMessage, validateField } from './contact.js';
 
+const HOLD_MS = 750;
 const EMPTY_FIELDS = { name: '', email: '', message: '' };
 
 export function ContactForm({ nameInputRef }) {
@@ -14,11 +16,19 @@ export function ContactForm({ nameInputRef }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitPulse, setSubmitPulse] = useState(false);
   const [formStatus, setFormStatus] = useState(null);
+  const [confirmation, setConfirmation] = useState(null);
+  const hold = useRef(null);
+  const holdTimer = useRef(null);
+  const sending = useRef(false);
+
 
   const emailInputRef = useRef(null);
   const messageInputRef = useRef(null);
   const pulseTimer = useRef(null);
-  useEffect(() => () => clearTimeout(pulseTimer.current), []);
+  useEffect(() => () => {
+    clearTimeout(holdTimer.current);
+    clearTimeout(pulseTimer.current);
+  }, []);
 
   function pulseButton() {
     setSubmitPulse(true);
@@ -27,6 +37,7 @@ export function ContactForm({ nameInputRef }) {
   }
 
   const handleFieldChange = (fieldName, value) => {
+    cancelConfirmation();
     setFields((prev) => ({ ...prev, [fieldName]: value }));
 
     if (touched[fieldName]) {
@@ -35,10 +46,14 @@ export function ContactForm({ nameInputRef }) {
     }
   };
 
-  async function handleContactSubmit(event) {
-    event.preventDefault();
-    if (isSubmitting || honeypot) return;
+  function cancelConfirmation() {
+    clearTimeout(holdTimer.current);
+    hold.current = null;
+    setConfirmation(null);
+  }
 
+  function validate() {
+    if (sending.current || honeypot) return false;
     setFormStatus(null);
     const nameError = validateField('name', name);
     const emailError = validateField('email', email);
@@ -47,19 +62,48 @@ export function ContactForm({ nameInputRef }) {
     setTouched({ name: true, email: true, message: true });
     setErrors({ name: nameError, email: emailError, message: messageError });
 
-    if (nameError) {
-      nameInputRef.current?.focus();
-      return;
-    }
-    if (emailError) {
-      emailInputRef.current?.focus();
-      return;
-    }
-    if (messageError) {
-      messageInputRef.current?.focus();
-      return;
-    }
+    if (nameError) nameInputRef.current?.focus();
+    else if (emailError) emailInputRef.current?.focus();
+    else if (messageError) messageInputRef.current?.focus();
+    return !(nameError || emailError || messageError);
+  }
 
+  function beginHold(event) {
+    if (!event.isPrimary || event.button !== 0) return;
+    cancelConfirmation();
+    if (!validate()) {
+      event.preventDefault();
+      return;
+    }
+    event.currentTarget.setPointerCapture(event.pointerId);
+    hold.current = { id: event.pointerId, start: event.timeStamp };
+    setConfirmation('holding');
+    holdTimer.current = setTimeout(() => setConfirmation('ready'), HOLD_MS);
+  }
+
+  function insideButton(event) {
+    const bounds = event.currentTarget.parentElement.getBoundingClientRect();
+    return event.clientX >= bounds.left && event.clientX <= bounds.right &&
+      event.clientY >= bounds.top && event.clientY <= bounds.bottom;
+  }
+
+  function releaseHold(event) {
+    if (hold.current?.id !== event.pointerId) return;
+    const complete = event.timeStamp - hold.current.start >= HOLD_MS;
+    cancelConfirmation();
+    if (complete && insideButton(event)) submitMessage();
+  }
+
+  function confirmWithKeyboard(event) {
+    if (event.detail !== 0 || !validate()) return;
+    if (confirmation === 'keyboard') submitMessage();
+    else setConfirmation('keyboard');
+  }
+
+  async function submitMessage() {
+    if (!validate()) return;
+    cancelConfirmation();
+    sending.current = true;
     setIsSubmitting(true);
     pulseButton();
 
@@ -82,6 +126,7 @@ export function ContactForm({ nameInputRef }) {
         kind: 'error',
       });
     } finally {
+      sending.current = false;
       setIsSubmitting(false);
     }
   }
@@ -93,7 +138,7 @@ export function ContactForm({ nameInputRef }) {
       method="post"
       noValidate
       aria-busy={isSubmitting}
-      onSubmit={handleContactSubmit}
+      onSubmit={(event) => event.preventDefault()}
       onMouseMove={handleCardPointerMove}
     >
       <div className="form-heading">
@@ -177,28 +222,41 @@ export function ContactForm({ nameInputRef }) {
         />
       </div>
 
-      <button
-        className={`button send-button animated-btn magnetic-action ${submitPulse ? 'pulse-confirm' : ''}`}
-        type="submit"
-        data-cursor-label="Send"
-        disabled={isSubmitting}
-      >
-        <span className="magnetic-content">
-          <AnimatePresence mode="popLayout" initial={false}>
-            <motion.span
-              key={isSubmitting ? 'sending' : 'send'}
-              className="send-label"
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.22, ease: EASE_OUT }}
-            >
-              {isSubmitting ? 'Sending…' : 'Send message'}
-            </motion.span>
-          </AnimatePresence>
-          <span className="arrow-right" aria-hidden="true" />
-        </span>
-      </button>
+      <span className="magnetic-hit">
+        <button
+          className={`button send-button animated-btn magnetic-action ${submitPulse ? 'pulse-confirm' : ''}`}
+          type="button"
+          data-confirmation={confirmation}
+          onPointerDown={beginHold}
+          onPointerLeave={(event) => {
+            if (hold.current?.id === event.pointerId) cancelConfirmation();
+          }}
+          onPointerMove={(event) => {
+            if (hold.current?.id === event.pointerId && !insideButton(event)) cancelConfirmation();
+          }}
+          onPointerUp={releaseHold}
+          onPointerCancel={cancelConfirmation}
+          onLostPointerCapture={cancelConfirmation}
+          onBlur={cancelConfirmation}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') cancelConfirmation();
+            if (event.repeat) event.preventDefault();
+          }}
+          onClick={confirmWithKeyboard}
+          onContextMenu={(event) => event.preventDefault()}
+          style={{ '--hold-duration': HOLD_MS + 'ms' }}
+          data-cursor-label="Send"
+          disabled={isSubmitting}
+        >
+          <span className="magnetic-content" aria-live="polite">
+            {isSubmitting && <LoaderCircle size={18} className="send-spinner" aria-hidden="true" />}
+            <span className="send-label">
+              {isSubmitting ? 'Sending…' : confirmation === 'ready' ? 'Release to send' :
+                confirmation === 'keyboard' ? 'Press again to send' : 'Hold to send message'}
+            </span>
+          </span>
+        </button>
+      </span>
 
       <AnimatePresence mode="popLayout">
         {formStatus && (

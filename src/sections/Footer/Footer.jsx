@@ -30,7 +30,6 @@ export const Footer = ({ theme, onToggleTheme, onFocusContactForm }) => {
             >
               <span className="magnetic-content">
                 <span className="btn-text">Write a message</span>
-                <span className="arrow-right" aria-hidden="true" />
               </span>
             </button>
           </div>

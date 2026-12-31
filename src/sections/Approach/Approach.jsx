@@ -6,7 +6,7 @@ import { useCarousel } from '../../hooks/useCarousel.js';
 import { handleCardPointerMove } from '../../utils/cardSpotlight.js';
 
 export const Approach = () => {
-  const { containerRef, activeIndex, setActiveIndex, handleScroll, showCard } = useCarousel(
+  const { containerRef, activeIndex, setActiveIndex, deckEvents, showCard } = useCarousel(
     LEARNING_STEPS.length,
   );
 
@@ -29,7 +29,7 @@ export const Approach = () => {
           ))}
         </div>
 
-        <div ref={containerRef} className="learning-grid" onScroll={handleScroll}>
+        <div ref={containerRef} className="learning-grid" {...deckEvents}>
           {LEARNING_STEPS.map((step, index) => {
             const StepIcon = step.icon;
             const isActive = activeIndex === index;
@@ -37,8 +37,10 @@ export const Approach = () => {
               <article
                 key={step.key}
                 className={`learning-step sheen-card ${isActive ? 'is-step-active' : ''}`}
-                onClick={() => setActiveIndex(index)}
-                onMouseEnter={() => setActiveIndex(index)}
+                onClick={() => window.innerWidth <= 1100 ? showCard(index) : setActiveIndex(index)}
+                onPointerEnter={(event) => {
+                  if (event.pointerType === 'mouse' && window.innerWidth > 1100) setActiveIndex(index);
+                }}
                 onMouseMove={handleCardPointerMove}
               >
                 {isActive && (

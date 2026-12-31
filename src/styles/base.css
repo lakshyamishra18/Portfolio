@@ -123,9 +123,11 @@ textarea:focus-visible,
     transform 0.16s ease;
 }
 
-.button:hover {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
 }
 
 .button:active {
@@ -142,28 +144,6 @@ textarea:focus-visible,
   background: var(--secondary);
   color: var(--secondary-text);
   border-color: var(--secondary-border);
-}
-
-.arrow-right {
-  display: block;
-  width: 16px;
-  height: 16px;
-  position: relative;
-  border-top: 1.5px solid currentColor;
-  transform: translateY(7px);
-}
-
-.arrow-right:after {
-  content: '';
-  display: block;
-  position: absolute;
-  right: 0;
-  top: -6px;
-  width: 10px;
-  height: 10px;
-  border-top: 1.5px solid currentColor;
-  border-right: 1.5px solid currentColor;
-  transform: rotate(45deg);
 }
 
 .section {

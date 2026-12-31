@@ -75,10 +75,6 @@ export function updateSections(layout, sections, scrollY, desktopMotion, reduced
     }
 
     if (id === 'about') {
-      if (layout.storyLine) {
-        const progress = reveal(top, 0.9, 0.16);
-        layout.storyLine.style.transform = 'scaleY(' + (0.18 + progress * 0.82).toFixed(3) + ')';
-      }
       moveCards(layout.facts, (index) => (index % 2 === 0 ? 5 : 10));
     }
 

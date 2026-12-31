@@ -109,6 +109,7 @@ export const Header = ({
           role={menuOpen ? 'dialog' : undefined}
           aria-modal={menuOpen ? 'true' : undefined}
         >
+          <span className="navigation-pill" aria-hidden="true" />
           <div className="drawer-header">
             <div className="drawer-brand-stack">
               <span className="drawer-brand">

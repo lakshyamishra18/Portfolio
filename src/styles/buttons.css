@@ -28,20 +28,6 @@
   transition: transform 0.52s var(--ease-out-custom);
 }
 
-.button-primary.animated-btn::after {
-  animation: btn-ambient-glint 6.5s ease-in-out infinite;
-}
-
-@keyframes btn-ambient-glint {
-  0%,
-  76% {
-    transform: translateX(-135%) skewX(-18deg);
-  }
-  100% {
-    transform: translateX(145%) skewX(-18deg);
-  }
-}
-
 .animated-btn > * {
   position: relative;
   z-index: 2;
@@ -72,16 +58,6 @@
     box-shadow: 0 10px 22px -8px rgba(6, 16, 44, 0.34);
   }
 
-  .animated-btn:hover .arrow-right {
-    transform: translateX(5px);
-    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .button-primary.animated-btn::after {
-    animation: none !important;
-  }
 }
 
 .container {
@@ -151,11 +127,26 @@ h2 {
   position: relative;
 }
 
-/* Keep the hit area fixed while the label and its icon follow the pointer. */
-.animated-btn.magnetic-action,
-.animated-btn.magnetic-action:hover,
-.animated-btn.magnetic-action:active {
+/* The stationary wrapper supplies the pointer coordinates throughout the pull. */
+.magnetic-hit {
+  display: inline-flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.contact-form .magnetic-hit {
+  width: 100%;
+}
+
+.magnetic-hit .magnetic-action {
+  width: 100%;
   transform: none !important;
+  transition: translate 0.32s var(--ease-out-custom), scale 0.14s ease-out,
+    box-shadow 0.22s ease-out, border-color 0.22s ease-out;
+}
+
+.magnetic-hit .magnetic-action:active {
+  scale: 0.97;
 }
 
 .magnetic-content {
@@ -168,24 +159,25 @@ h2 {
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .magnetic-content {
-    transition: translate 0.38s var(--ease-out-custom), scale 0.18s var(--ease-out-custom);
+    translate: calc(var(--pull-x, 0px) * 0.8) calc(var(--pull-y, 0px) * 0.8);
+    transition: translate 0.32s var(--ease-out-custom), scale 0.14s ease-out,
+      box-shadow 0.22s ease-out, border-color 0.22s ease-out;
   }
-}
 
-.magnetic-action:hover .arrow-right {
-  transform: translateY(7px);
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .magnetic-action:hover .magnetic-content {
+  .magnetic-hit .magnetic-action[data-pulling],
+  .magnetic-action[data-pulling] .magnetic-content {
+    will-change: translate;
     transition-duration: 0.14s;
+    transition-timing-function: ease-in-out;
   }
 
-  .magnetic-action:active .magnetic-content {
-    scale: 0.97;
+  .magnetic-hit .magnetic-action {
+    translate: calc(var(--pull-x, 0px) * 0.55) calc(var(--pull-y, 0px) * 0.55);
   }
+}
 
-  .magnetic-action:hover::before {
-    transform: translateX(-130%) skewX(-18deg);
+@media (max-width: 600px) {
+  .hero-actions .magnetic-hit {
+    flex: 1 1 auto;
   }
 }
