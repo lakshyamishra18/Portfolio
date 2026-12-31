@@ -16,7 +16,7 @@ export function ProjectCard({ project }) {
     >
       {project.preview === 'compare' ? <ThemeComparison /> : <ProjectPreview project={project} />}
 
-      <div className="project-copy project-copy--fluid">
+      <div className="project-copy">
         <div className="project-heading">
           <p className="project-kicker">{project.eyebrow}</p>
           <div className="project-title-row">
@@ -25,28 +25,7 @@ export function ProjectCard({ project }) {
           </div>
         </div>
 
-        <div id={`${project.id}-description`} className="project-fluid-copy">
-          <div className="project-summary" aria-hidden={expanded}>
-            <p className="project-summary-clean">{project.summary}</p>
-          </div>
-          <div className="project-details-expanded" aria-hidden={!expanded}>
-            <div className="project-details-lead">
-              <h4>About this project</h4>
-              <p>{project.details}</p>
-            </div>
-            <ul className="project-highlights-list">
-              {project.highlights.map((item) => (
-                <li key={item.label}>
-                  <CheckCircle2 size={14} className="project-highlight-icon" aria-hidden="true" />
-                  <span>
-                    <strong>{item.label}</strong>
-                    {item.text}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <p className="project-summary-clean">{project.summary}</p>
 
         <ul className="technology-tags" aria-label="Technology stack">
           {project.tags.map((tag) => (
@@ -86,7 +65,46 @@ export function ProjectCard({ project }) {
           </a>
         </div>
       </div>
+
+      <div
+        id={`${project.id}-description`}
+        className="project-details"
+        aria-hidden={!expanded}
+        inert={!expanded}
+      >
+        <div className="project-details-body">
+          <div className="project-details-grid">
+            <DetailColumn blocks={project.details.overview} />
+            <DetailColumn blocks={project.details.story} />
+          </div>
+        </div>
+      </div>
     </article>
+  );
+}
+
+function DetailColumn({ blocks }) {
+  return (
+    <div className="project-detail-column">
+      {blocks.map(({ title, paragraphs, items }) => (
+        <div key={title}>
+          <h4>{title}</h4>
+          {paragraphs?.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+          {items && (
+            <ul>
+              {items.map((item) => (
+                <li key={item}>
+                  <CheckCircle2 size={16} aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))}
+    </div>
   );
 }
 

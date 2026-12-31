@@ -7,7 +7,7 @@
 .project-card {
   padding: 24px;
   gap: 32px;
-  align-items: center;
+  align-items: start;
   box-shadow:
     var(--card-shadow),
     inset 0 0 0 1px var(--project-border);
@@ -133,13 +133,6 @@
 
 .comparison-divider > span {
   animation: comparison-handle-breathe 3s ease-in-out infinite;
-}
-
-@media (min-width: 1320px) {
-  .project-card {
-    height: auto;
-    min-height: 360px;
-  }
 }
 
 .project-card {

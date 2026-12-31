@@ -88,10 +88,6 @@
   outline-offset: 3px;
 }
 
-.project-details {
-  padding: 4px 3px 34px 0;
-}
-
 .project-showcase[data-single] .comparison-divider,
 .project-showcase[data-single] .comparison-range {
   display: none;

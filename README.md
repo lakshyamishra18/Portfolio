@@ -2,6 +2,17 @@
 
 A single-page portfolio built with React 19, JavaScript, HTML and CSS. The page introduces me, shows how I learn, and includes a project preview with a dark and light comparison slider. Visitors can switch themes, explore skills and send a message through Formspree.
 
+## Tech stack
+
+| Part | Technology |
+| --- | --- |
+| Page and interface | HTML, CSS, JavaScript, React 19 and JSX |
+| Animations | CSS transitions, Motion for React, the Web Animations API and Canvas |
+| Icons | Lucide React and custom SVGs |
+| Contact form | Formspree via the browser Fetch API |
+| Build tools | Vite with the React and Tailwind CSS plugins |
+| Code checks | ESLint and Node.js test runner |
+
 ## Run locally
 
 Use Node.js 24 with npm. The committed lockfile pins the dependencies.
@@ -71,7 +82,7 @@ Each folder in [src/sections](src/sections) has a main JSX component. Open it fi
 | [Approach](src/sections/Approach/Approach.jsx) | [learningSteps.js](src/sections/Approach/learningSteps.js) defines each learning step. [LearningIcons.jsx](src/sections/Approach/LearningIcons.jsx) contains the illustrations. | Approach renders the steps and the connecting line. It shares swipe controls with Roadmap. |
 | [Skills](src/sections/Skills/Skills.jsx) | [skills.js](src/sections/Skills/skills.js) defines filter tabs, tracks, tools and notes. [SkillIcons.jsx](src/sections/Skills/SkillIcons.jsx) contains the icons. | Skills selects the highlighted track. [SkillCard.jsx](src/sections/Skills/SkillCard.jsx) opens a note when a visitor selects a tool. |
 | [Roadmap](src/sections/Roadmap/Roadmap.jsx) | [roadmap.js](src/sections/Roadmap/roadmap.js) holds the current learning goals, statuses and focus areas. | Roadmap renders each track and manages the selected card through the shared carousel hook. |
-| [Projects](src/sections/Projects/Projects.jsx) | [projects.js](src/sections/Projects/projects.js) holds the title, status, summary, details, highlights, repository URL and technology tags. | [ProjectCard.jsx](src/sections/Projects/ProjectCard.jsx) handles **Read more**. [ThemeComparison.jsx](src/sections/Projects/ThemeComparison.jsx) controls the slider and presets. [PreviewIcons.jsx](src/sections/Projects/PreviewIcons.jsx) supplies the handle and fallback icon. |
+| [Projects](src/sections/Projects/Projects.jsx) | [projects.js](src/sections/Projects/projects.js) holds the title, status, summary, detail sections, repository URL and technology tags. | [ProjectCard.jsx](src/sections/Projects/ProjectCard.jsx) handles **Read more**. [ThemeComparison.jsx](src/sections/Projects/ThemeComparison.jsx) controls the slider and presets. [PreviewIcons.jsx](src/sections/Projects/PreviewIcons.jsx) supplies the handle and fallback icon. |
 | [Connect](src/sections/Connect/Connect.jsx) | Connect contains the invitation. [SocialLinks.jsx](src/sections/Connect/SocialLinks.jsx) displays the shared profiles and tooltips. | [ContactForm.jsx](src/sections/Connect/ContactForm.jsx) manages input, errors and submission status. [contact.js](src/sections/Connect/contact.js) validates fields and sends the request. |
 | [Footer](src/sections/Footer/Footer.jsx) | Footer contains the callout, bio and copyright. [footerLinks.js](src/sections/Footer/footerLinks.js) lists the Explore links. | It uses the shared profile list, theme switch and contact shortcut. The back-to-top link targets `#top`. |
 
@@ -81,7 +92,7 @@ Each folder in [src/sections](src/sections) has a main JSX component. Open it fi
 
 **Add a skill.** In [skills.js](src/sections/Skills/skills.js), add the tool name to a track's `tools` array. Use the same spelling as a key in `TOOL_NOTES`. For example, adding `'Git'` to the design track requires a `Git` entry in the notes object. The card displays the note on click.
 
-**Update a project.** Edit `PROJECTS` in [projects.js](src/sections/Projects/projects.js). Give each entry a unique `id`. The summary appears first. The expanded view reads `details` and the `highlights` array. The portfolio card uses the comparison slider through its `preview` setting. For CropLift, put a 16:9 screenshot in `public/assets/croplift.jpg` and set its `image` to `/assets/croplift.jpg`. Update `imageAlt` to describe the screen. An empty `image` shows the illustrated placeholder. Both GitHub buttons open in a new tab.
+**Update a project.** Edit `PROJECTS` in [projects.js](src/sections/Projects/projects.js). Give each entry a unique `id`. The summary stays visible above the buttons. **Read more** shows `details.overview` and `details.story` below the preview and summary. Each block has a title and either paragraphs or a list of items. The two columns stack on narrow screens. The portfolio card uses the comparison slider through its `preview` setting. For CropLift, put a 16:9 screenshot in `public/assets/croplift.jpg` and set its `image` to `/assets/croplift.jpg`. Update `imageAlt` to describe the screen. An empty `image` shows the illustrated placeholder. Both GitHub buttons open in a new tab.
 
 **Replace images.** The two portraits in [src/assets/portraits](src/assets/portraits) are imported by [images.js](src/data/images.js). Vite gives them hashed filenames during the build. The comparison images in [public/assets](public/assets) keep their names. Replace `portfolio-full-dark.jpg` and `portfolio-full-light.jpg` together so the slider compares matching views.
 
