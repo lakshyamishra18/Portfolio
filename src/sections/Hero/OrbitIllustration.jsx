@@ -1,5 +1,25 @@
 const ORBIT_TICKS = Array.from({ length: 36 }, (_, i) => i * 10);
 
+function OrbitStream({ className, rx, ry, stroke, width, dash, glow, opacity, dot, radius, dotRadius }) {
+  const ellipse = { cx: 1010, cy: 369, rx, ry, pathLength: 1000, strokeLinecap: 'round' };
+
+  // Round caps on zero-length dashes form two dots half a lap apart.
+  // The arc, glow and dot share the group's animated stroke-dashoffset.
+  return (
+    <g className={className}>
+      <ellipse {...ellipse} stroke={stroke} strokeWidth={width} strokeDasharray={dash} />
+      <ellipse
+        {...ellipse}
+        stroke={glow}
+        strokeOpacity={opacity}
+        strokeWidth={radius * 2}
+        strokeDasharray="0 500"
+      />
+      <ellipse {...ellipse} stroke={dot} strokeWidth={dotRadius * 2} strokeDasharray="0 500" />
+    </g>
+  );
+}
+
 const drawOrbit = (variant) => {
   const isDark = variant === 'dark';
   const idPrefix = isDark ? 'ui-orbit-dark' : 'ui-orbit-light';
@@ -145,22 +165,19 @@ const drawOrbit = (variant) => {
             strokeWidth={isDark ? '1' : '1.15'}
             strokeDasharray="3 7"
           />
-          <ellipse
+          <OrbitStream
             className="orbit-meridian-stream"
-            cx="1010"
-            cy="369"
-            rx="206"
-            ry="94"
+            rx={206}
+            ry={94}
             stroke={`url(#${idPrefix}-meridian)`}
-            strokeWidth={isDark ? '1.6' : '1.85'}
-            strokeLinecap="round"
-            pathLength={1000}
-            strokeDasharray="110 890"
+            width={isDark ? 1.6 : 1.85}
+            dash="110 890"
+            glow={indigo}
+            opacity={isDark ? 0.22 : 0.26}
+            dot={isDark ? bright : indigo}
+            radius={6}
+            dotRadius={2.6}
           />
-          <circle cx="1216" cy="369" r="6" fill={indigo} fillOpacity={isDark ? 0.22 : 0.26} />
-          <circle cx="1216" cy="369" r="2.6" fill={isDark ? bright : indigo} />
-          <circle cx="804" cy="369" r="6" fill={indigo} fillOpacity={isDark ? 0.22 : 0.26} />
-          <circle cx="804" cy="369" r="2.6" fill={isDark ? bright : indigo} />
         </g>
 
         {/* 2. Primary 3D Inclined Gyroscopic Elliptical Plane (-24deg) */}
@@ -174,23 +191,19 @@ const drawOrbit = (variant) => {
             strokeOpacity={isDark ? 0.26 : 0.42}
             strokeWidth={isDark ? '1.15' : '1.25'}
           />
-          <ellipse
+          <OrbitStream
             className="orbit-outer-arc-stream"
-            cx="1010"
-            cy="369"
-            rx="228"
-            ry="116"
+            rx={228}
+            ry={116}
             stroke={`url(#${idPrefix}-gyro-a)`}
-            strokeWidth={isDark ? '2.1' : '2.25'}
-            strokeLinecap="round"
-            pathLength={1000}
-            strokeDasharray="145 355 145 355"
+            width={isDark ? 2.1 : 2.25}
+            dash="145 355 145 355"
+            glow={primary}
+            opacity={isDark ? 0.18 : 0.24}
+            dot={bright}
+            radius={9}
+            dotRadius={3.6}
           />
-          {/* Balanced Twin Orbital Moons */}
-          <circle cx="1238" cy="369" r="9" fill={primary} fillOpacity={isDark ? 0.18 : 0.24} />
-          <circle cx="1238" cy="369" r="3.6" fill={bright} />
-          <circle cx="782" cy="369" r="9" fill={primary} fillOpacity={isDark ? 0.18 : 0.24} />
-          <circle cx="782" cy="369" r="3.6" fill={bright} />
         </g>
 
         {/* 3. Mirror Counter-Inclined Gyroscopic Elliptical Plane (+24deg) */}
@@ -205,22 +218,19 @@ const drawOrbit = (variant) => {
             strokeWidth={isDark ? '1.05' : '1.15'}
             strokeDasharray="5 8"
           />
-          <ellipse
+          <OrbitStream
             className="orbit-outer-arc-stream-reverse"
-            cx="1010"
-            cy="369"
-            rx="222"
-            ry="112"
+            rx={222}
+            ry={112}
             stroke={`url(#${idPrefix}-gyro-b)`}
-            strokeWidth={isDark ? '1.8' : '1.95'}
-            strokeLinecap="round"
-            pathLength={1000}
-            strokeDasharray="120 380 120 380"
+            width={isDark ? 1.8 : 1.95}
+            dash="120 380 120 380"
+            glow={primary}
+            opacity={isDark ? 0.2 : 0.24}
+            dot={isDark ? bright : primary}
+            radius={6.8}
+            dotRadius={3}
           />
-          <circle cx="788" cy="369" r="6.8" fill={primary} fillOpacity={isDark ? 0.2 : 0.24} />
-          <circle cx="788" cy="369" r="3" fill={isDark ? bright : primary} />
-          <circle cx="1232" cy="369" r="6.8" fill={primary} fillOpacity={isDark ? 0.2 : 0.24} />
-          <circle cx="1232" cy="369" r="3" fill={isDark ? bright : primary} />
         </g>
 
         {/* 4. Precision Astrolabe Degree Ticks Ring (r=190, 36 radial observatory ticks) */}

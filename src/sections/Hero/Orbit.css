@@ -18,26 +18,6 @@
   }
 }
 
-@keyframes orbit-outer-arc-flow {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 0.95;
-  }
-}
-
-@keyframes orbit-outer-arc-flow-reverse {
-  0%,
-  100% {
-    opacity: 0.9;
-  }
-  50% {
-    opacity: 0.45;
-  }
-}
-
 .identity-3d-wrap {
   perspective: 1100px;
   will-change: transform;
@@ -74,14 +54,6 @@
   z-index: 1;
   overflow: hidden;
   animation: identity-gentle-float 6.5s ease-in-out infinite;
-}
-
-.orbit-art .orbit-outer-arc-stream {
-  animation: orbit-outer-arc-flow 5.5s linear infinite;
-}
-
-.orbit-art .orbit-outer-arc-stream-reverse {
-  animation: orbit-outer-arc-flow-reverse 6.2s linear infinite;
 }
 
 .orbit-art .orbit-outermost-spin {

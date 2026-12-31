@@ -216,22 +216,24 @@
   }
 }
 
-.orbit-art .orbit-outer-arc-stream {
-  animation: orbit-comet-flow 12s linear infinite !important;
-}
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-art .orbit-outer-arc-stream {
+    animation: orbit-comet-flow 12s linear infinite;
+  }
 
-.orbit-art .orbit-outer-arc-stream-reverse {
-  animation: orbit-comet-flow-rev 15s linear infinite !important;
-}
+  .orbit-art .orbit-outer-arc-stream-reverse {
+    animation: orbit-comet-flow-rev 15s linear infinite;
+  }
 
-.orbit-art .orbit-meridian-stream {
-  animation: orbit-comet-flow 18s linear infinite !important;
-}
+  .orbit-art .orbit-meridian-stream {
+    animation: orbit-comet-flow 18s linear infinite;
+  }
 
-.identity.is-boosted .orbit-art .orbit-outer-arc-stream,
-.identity.is-boosted .orbit-art .orbit-outer-arc-stream-reverse,
-.identity.is-boosted .orbit-art .orbit-meridian-stream {
-  animation-duration: 3.2s !important;
+  .identity.is-boosted .orbit-art .orbit-outer-arc-stream,
+  .identity.is-boosted .orbit-art .orbit-outer-arc-stream-reverse,
+  .identity.is-boosted .orbit-art .orbit-meridian-stream {
+    animation-duration: 3.2s;
+  }
 }
 
 @keyframes orbit-comet-flow {
