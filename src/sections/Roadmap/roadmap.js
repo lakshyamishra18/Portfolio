@@ -30,11 +30,11 @@ export const ROADMAP_ITEMS = [
   },
   {
     key: 'workflow',
-    status: 'Getting Started',
+    status: 'Exploring',
     title: 'Exploring Open Source',
     description:
-      'I’ve started exploring open source. My next step is to pick a small issue, understand the code around it and work through a pull request.',
-    focus: 'Git · GitHub · Open Source',
+      'I’m running SageMath locally to understand how its codebase works. My next step is to pick an issue and open my first pull request.',
+    focus: 'SageMath · Git · GitHub',
     icon: GitBranch,
   },
 ];

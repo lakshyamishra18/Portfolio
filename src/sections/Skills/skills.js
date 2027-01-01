@@ -51,6 +51,6 @@ export const TOOL_NOTES = {
   Python: 'Strings, lists, tuples, sets, dictionaries, functions, lambda expressions and OOP.',
   Git: 'I use branches to try changes, review diffs and keep related edits together in commits.',
   GitHub: 'I use it to share my projects, follow their history and explore open-source repositories.',
-  Figma: 'I’m learning the basics of spacing, alignment, colour and layout.',
+  Figma: 'I’m learning to design websites in Figma and explore how a page could look and feel before I start coding.',
   'Prompt engineering': 'Part of my coursework, with a focus on writing clear instructions and checking the results.',
 };

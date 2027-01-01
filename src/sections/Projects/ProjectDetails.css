@@ -28,50 +28,93 @@
   overflow: hidden;
 }
 
-.project-details-grid {
+.project-topics {
   margin-top: 24px;
   border-top: 1px solid var(--polish-glass-border-hover);
-  padding-top: 24px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
+  padding-top: 12px;
+  overflow-anchor: none;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
 }
 
 .project-details-subtitle {
-  grid-column: 1 / -1;
-  margin: 0;
-  font-size: 18px;
+  margin: 0 0 10px;
+  font-size: clamp(16px, 1.5vw, 18px);
   font-weight: 700;
   color: var(--polish-accent);
 }
 
-.project-detail-column {
-  display: grid;
-  align-content: start;
-  gap: 24px;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.65;
+.project-topics > div {
+  border-bottom: 1px solid var(--rule);
 }
 
-.project-detail-column h4 {
-  margin: 0 0 8px;
+.project-topics h4 {
+  margin: 0;
   color: var(--text);
-  font-size: 16px;
+  font-size: clamp(15px, 1.4vw, 17px);
   line-height: 1.4;
   font-weight: 700;
 }
 
-.project-detail-column p {
-  max-width: 65ch;
+.project-topics button {
+  display: flex;
+  scroll-margin-top: 14px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 54px;
+  padding: 10px 0;
+  text-align: left;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  font: inherit;
+}
+
+.project-topics button:active {
+  scale: 0.97;
+}
+
+.project-topics svg {
+  color: var(--polish-accent);
+  flex-shrink: 0;
+}
+
+.project-topic {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.3s var(--ease-out-custom);
+}
+
+.project-topic[aria-hidden='true'] {
+  grid-template-rows: 0fr;
+}
+
+.project-topics[data-selected='true'] .project-topic[aria-hidden='true'] {
+  transition: none;
+}
+
+.project-topic > div {
+  overflow: hidden;
+  min-height: 0;
+  max-width: 74ch;
+}
+
+.project-topic p {
   margin: 0;
 }
 
-.project-detail-column p + p {
+.project-topic p + p {
   margin-top: 12px;
 }
 
-.project-detail-column ul {
+.project-topic > div > :last-child {
+  margin-bottom: 18px;
+}
+
+.project-topic ul {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -79,15 +122,14 @@
   gap: 8px;
 }
 
-.project-detail-column li {
+.project-topic li {
   display: grid;
   grid-template-columns: 16px minmax(0, 1fr);
   gap: 10px;
 }
 
-.project-detail-column svg {
+.project-topic li svg {
   margin-top: 4px;
-  color: var(--polish-accent);
 }
 
 @media (max-width: 959px) {
@@ -95,96 +137,29 @@
     margin-top: 20px;
   }
 
-  .project-details-grid {
-    grid-template-columns: 1fr;
+  .project-topics {
     margin-top: 20px;
-    padding-top: 12px;
-  }
-
-  .project-details-grid,
-  .project-detail-column {
-    gap: 0;
-  }
-
-  .project-details-subtitle {
-    margin-bottom: 10px;
-    font-size: 16px;
-  }
-
-  .project-detail-column {
-    font-size: 15px;
     line-height: 1.55;
   }
 
-  .project-detail-column > div {
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .project-detail-column h4 {
-    margin: 0;
-    font-size: 15px;
-  }
-
-  .project-detail-column button {
-    display: flex;
-    scroll-margin-top: 14px;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    width: 100%;
+  .project-topics button {
     min-height: 50px;
-    padding: 10px 0;
-    text-align: left;
-    color: inherit;
-    background: transparent;
-    border: 0;
-    font: inherit;
   }
+}
 
-  .project-detail-column button:active {
-    scale: 0.97;
-  }
-
-  .project-detail-column button svg {
-    flex-shrink: 0;
-    margin: 0;
-  }
-
-  .project-topic {
-    display: grid;
-    grid-template-rows: 1fr;
-    transition: grid-template-rows 0.3s var(--ease-out-custom);
-  }
-
-  .project-topic[aria-hidden='true'] {
-    grid-template-rows: 0fr;
-  }
-
-  .project-details-grid:has([data-selected='true']) .project-topic[aria-hidden='true'] {
-    transition: none;
-  }
-
-  .project-details-grid {
-    overflow-anchor: none;
-  }
-
-  .project-topic > div {
-    overflow: hidden;
-    min-height: 0;
-  }
-
-  .project-topic > div > :last-child {
-    margin-bottom: 16px;
+@media (hover: hover) and (pointer: fine) {
+  .project-topics button:hover {
+    color: var(--polish-accent);
   }
 }
 
 .project-toggle-icon,
-.project-detail-column button svg {
+.project-topics button svg {
   transition: transform 0.26s ease-in-out;
 }
 
 .project-toggle[aria-expanded='true'] .project-toggle-icon,
-.project-detail-column button[aria-expanded='true'] svg {
+.project-topics button[aria-expanded='true'] svg {
   transform: rotate(45deg);
 }
 

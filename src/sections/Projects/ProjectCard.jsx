@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight, CheckCircle2, Plus, Store, Truck, Wheat } from 'lucide-react';
 import { handleCardPointerMove } from '../../utils/cardSpotlight.js';
 import { GithubMark } from '../../components/SocialIcons.jsx';
@@ -7,14 +7,14 @@ import { ThemeComparison } from './ThemeComparison.jsx';
 export function ProjectCard({ project }) {
   const [expanded, setExpanded] = useState(false);
   const [topic, setTopic] = useState(null);
-  const [compact, setCompact] = useState(() => window.matchMedia('(max-width: 959px)').matches);
+  const activeHeading = useRef(null);
+  const blocks = [...project.details.overview, ...project.details.story];
 
-  useEffect(() => {
-    const layout = window.matchMedia('(max-width: 959px)');
-    const update = () => setCompact(layout.matches);
-    layout.addEventListener('change', update);
-    return () => layout.removeEventListener('change', update);
-  }, []);
+  useLayoutEffect(() => {
+    if (topic && activeHeading.current) {
+      activeHeading.current.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }, [topic]);
 
   function toggleDetails() {
     setExpanded(!expanded);
@@ -89,78 +89,49 @@ export function ProjectCard({ project }) {
         inert={!expanded}
       >
         <div className="project-details-body">
-          <div className="project-details-grid">
+          <div className="project-topics" data-selected={Boolean(topic)}>
             {project.details.subtitle && (
               <p className="project-details-subtitle">{project.details.subtitle}</p>
             )}
-            <DetailColumn
-              blocks={project.details.overview}
-              compact={compact}
-              topic={topic}
-              setTopic={setTopic}
-            />
-            <DetailColumn
-              blocks={project.details.story}
-              compact={compact}
-              topic={topic}
-              setTopic={setTopic}
-            />
+            {blocks.map(({ title, paragraphs, items }, index) => {
+              const open = topic === title;
+              const panelId = project.id + '-topic-' + index;
+              return (
+                <div key={title}>
+                  <h4>
+                    <button
+                      ref={open ? activeHeading : null}
+                      type="button"
+                      aria-expanded={open}
+                      aria-controls={panelId}
+                      onClick={() => setTopic(open ? null : title)}
+                    >
+                      {title}
+                      <Plus size={18} aria-hidden="true" />
+                    </button>
+                  </h4>
+                  <div className="project-topic" id={panelId} inert={!open} aria-hidden={!open}>
+                    <div>
+                      {paragraphs?.map((text) => <p key={text}>{text}</p>)}
+                      {items && (
+                        <ul>
+                          {items.map((item) => (
+                            <li key={item}>
+                              <CheckCircle2 size={16} aria-hidden="true" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
     </article>
-  );
-}
-
-function DetailColumn({ blocks, compact, topic, setTopic }) {
-  const id = useId();
-  const selected = useRef(null);
-
-  useLayoutEffect(() => {
-    if (compact && topic && selected.current) {
-      selected.current.scrollIntoView({ block: 'start', behavior: 'instant' });
-    }
-  }, [compact, topic]);
-  return (
-    <div className="project-detail-column" data-selected={Boolean(topic)}>
-      {blocks.map(({ title, paragraphs, items }, index) => {
-        const open = !compact || topic === title;
-        const panelId = id + '-' + index;
-        return (
-          <div key={title}>
-            <h4>
-              {compact ? (
-                <button
-                  ref={open ? selected : null}
-                  type="button"
-                  aria-expanded={open}
-                  aria-controls={panelId}
-                  onClick={() => setTopic(open ? null : title)}
-                >
-                  {title}
-                  <Plus size={18} aria-hidden="true" />
-                </button>
-              ) : title}
-            </h4>
-            <div className="project-topic" id={panelId} inert={!open} aria-hidden={!open}>
-              <div>
-                {paragraphs?.map((text) => <p key={text}>{text}</p>)}
-                {items && (
-                  <ul>
-                    {items.map((item) => (
-                      <li key={item}>
-                        <CheckCircle2 size={16} aria-hidden="true" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </div>
-          </div>
-        );
-      })}
-    </div>
   );
 }
 
