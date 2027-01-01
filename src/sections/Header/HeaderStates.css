@@ -159,13 +159,6 @@ header[data-scrolled='true'] {
   }
 }
 
-.mobile-theme-toggle.pulse-confirm,
-.unified-theme-switch.pulse-confirm {
-  box-shadow:
-    0 0 0 3px var(--polish-accent-soft),
-    0 0 18px -2px var(--polish-accent) !important;
-}
-
 .site-header,
 .site-header.enhanced-header {
   position: sticky;

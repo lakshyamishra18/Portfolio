@@ -20,7 +20,7 @@ import { Skills } from './sections/Skills/Skills.jsx';
 export default function App() {
   useMagneticButtons();
   const reduceMotion = useReducedMotion();
-  const { theme, themeSwitching, toggleTheme } = useTheme();
+  const { theme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const { headerRef, navRef, heroCopyRef, heroParallaxRef, progressBarRef, ringRefs } =
@@ -55,7 +55,6 @@ export default function App() {
           headerRef={headerRef}
           navRef={navRef}
           theme={theme}
-          themeSwitching={themeSwitching}
           onToggleTheme={toggleTheme}
           menuOpen={menuOpen}
           setMenuOpen={setMenuOpen}

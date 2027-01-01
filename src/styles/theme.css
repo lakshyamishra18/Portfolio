@@ -153,25 +153,6 @@
   --orbit-caption-bg: rgba(204, 217, 243, 0.88);
 }
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-::view-transition-old(root) {
-  z-index: 1;
-}
-
-::view-transition-new(root) {
-  z-index: 9999;
-}
-
-html.is-view-transitioning,
-html.is-view-transitioning * {
-  transition: none !important;
-}
-
 :root {
   --header-height: 66px;
 }
@@ -186,15 +167,6 @@ html.is-view-transitioning * {
   :root {
     --header-height: 64px;
   }
-}
-
-::view-transition-old(root) {
-  animation: none !important;
-  mix-blend-mode: normal;
-}
-
-::view-transition-new(root) {
-  mix-blend-mode: normal;
 }
 
 :root {

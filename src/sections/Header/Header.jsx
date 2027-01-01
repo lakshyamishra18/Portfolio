@@ -30,7 +30,6 @@ export const Header = ({
   headerRef,
   navRef,
   theme,
-  themeSwitching,
   onToggleTheme,
   menuOpen,
   setMenuOpen,
@@ -203,7 +202,6 @@ export const Header = ({
         <div className="navigation-actions nav-zone-actions">
           <ThemeButtons
             theme={theme}
-            themeSwitching={themeSwitching}
             onToggleTheme={onToggleTheme}
           />
           <button

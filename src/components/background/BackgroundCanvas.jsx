@@ -75,26 +75,31 @@ export const BackgroundCanvas = ({ theme }) => {
 
     let lastScrollY = window.scrollY;
     let scrollVelocity = 0;
-    let isScrolling = false;
-    let scrollResumeTimer = 0;
+    let drawingPaused = false;
+    let resumeTimer = 0;
     // Pause animation during scrolling and resume after the last scroll event.
     const onScroll = () => {
       const scrollY = window.scrollY;
       scrollVelocity = Math.max(-14, Math.min(14, (scrollY - lastScrollY) * 0.18));
       lastScrollY = scrollY;
-      isScrolling = true;
+      pauseDrawing();
+    };
+
+    // Give input and layout changes priority over decorative canvas work.
+    const pauseDrawing = () => {
+      drawingPaused = true;
       if (animationId) {
         cancelAnimationFrame(animationId);
         animationId = 0;
       }
-      if (scrollResumeTimer) window.clearTimeout(scrollResumeTimer);
-      scrollResumeTimer = window.setTimeout(() => {
-        isScrolling = false;
+      if (resumeTimer) window.clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(() => {
+        drawingPaused = false;
         lastTime = performance.now();
         if (isVisible && !prefersReduced && !animationId) {
           animationId = requestAnimationFrame(render);
         }
-      }, 120);
+      }, 200);
     };
 
     let isVisible = !document.hidden;
@@ -123,6 +128,8 @@ export const BackgroundCanvas = ({ theme }) => {
     reducedMotion.addEventListener('change', onMotionChange);
     window.addEventListener('resize', resize, { passive: true });
     window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerdown', pauseDrawing, true);
+    window.addEventListener('keydown', pauseDrawing, true);
     window.addEventListener('scroll', onScroll, { passive: true });
     document.addEventListener('pointerleave', onPointerLeave, { passive: true });
     document.addEventListener('visibilitychange', onVisibilityChange);
@@ -146,22 +153,11 @@ export const BackgroundCanvas = ({ theme }) => {
       paint(performance.now(), 0);
     };
 
-    let transitionTimer = 0;
     let lastDrawTimestamp = 0;
 
     const render = (now) => {
       animationId = 0;
-      if (!isVisible || isScrolling || prefersReduced) return;
-
-      if (document.documentElement.classList.contains('is-view-transitioning')) {
-        transitionTimer = window.setTimeout(() => {
-          lastTime = performance.now();
-          if (isVisible && !prefersReduced && !animationId) {
-            animationId = requestAnimationFrame(render);
-          }
-        }, 90);
-        return;
-      }
+      if (!isVisible || drawingPaused || prefersReduced) return;
 
       const minInterval = isCompactTouch ? 44 : 24;
       if (now - lastDrawTimestamp < minInterval) {
@@ -211,11 +207,12 @@ export const BackgroundCanvas = ({ theme }) => {
           window.clearTimeout(idleStartId);
         }
       }
-      if (transitionTimer) window.clearTimeout(transitionTimer);
-      if (scrollResumeTimer) window.clearTimeout(scrollResumeTimer);
+      if (resumeTimer) window.clearTimeout(resumeTimer);
       reducedMotion.removeEventListener('change', onMotionChange);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerdown', pauseDrawing, true);
+      window.removeEventListener('keydown', pauseDrawing, true);
       window.removeEventListener('scroll', onScroll);
       document.removeEventListener('pointerleave', onPointerLeave);
       document.removeEventListener('visibilitychange', onVisibilityChange);
