@@ -304,3 +304,23 @@
 .student-facts > div.is-flipped .fact-tile-icon {
   transform: rotate(-10deg) scale(1.12);
 }
+
+.fact-touch-hint {
+  display: none;
+}
+
+@media (max-width: 1100px), (hover: none), (any-pointer: coarse) {
+  .fact-touch-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--polish-accent);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+  }
+
+  .student-facts > div {
+    padding-inline: 14px;
+  }
+}

@@ -117,7 +117,30 @@
   }
 }
 
-@media (max-width: 1100px), (hover: none), (pointer: coarse) {
+.social-link-label {
+  display: none;
+}
+
+@media (max-width: 1100px), (hover: none), (any-pointer: coarse) {
+  .social-links {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    max-width: 380px;
+  }
+
+  .social-links a .social-link-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+    color: var(--text);
+  }
+
+  .social-links a::before {
+    inset: 0;
+  }
+
   .social-links a::after {
     display: none !important;
   }
@@ -137,18 +160,6 @@
   .connect .contact-grid {
     padding-block: 52px;
     gap: 28px;
-  }
-
-  .social-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .social-links a {
-    width: 46px;
-    height: 46px;
-    border-radius: 13px;
   }
 
   .contact-form {
@@ -203,12 +214,6 @@
   .invitation {
     max-width: 640px;
     margin-inline: 0;
-  }
-
-  .social-links a {
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
   }
 
   .contact-form {
@@ -351,10 +356,30 @@
   place-items: center !important;
 }
 
-@media (max-width: 360px) {
+@media (max-width: 1100px), (hover: none), (any-pointer: coarse) {
   .social-links a {
-    width: 42px !important;
-    height: 42px !important;
+    width: 100% !important;
+    height: auto !important;
+    min-width: 0;
+    min-height: 68px;
+    padding: 8px 0 !important;
+    gap: 4px;
+    border-radius: 14px !important;
+  }
+
+  .social-links a .social-icon-inner {
+    box-shadow: none;
+  }
+
+  .social-links a svg {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (max-width: 360px) {
+  .social-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

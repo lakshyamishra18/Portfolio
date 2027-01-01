@@ -198,7 +198,17 @@
   .mobile-deck-counter { margin-left: auto; }
 
   @media (max-width: 480px) {
-    .mobile-deck-hint,
+    .mobile-deck-controls {
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .mobile-deck-hint {
+      width: 100%;
+      text-align: center;
+      margin: 0;
+    }
+
     .mobile-deck-counter { display: none; }
   }
 

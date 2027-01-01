@@ -10,7 +10,7 @@ export const Footer = ({ inert, theme, onToggleTheme, onFocusContactForm }) => {
   return (
     <footer inert={inert} className="site-footer">
       <div className="container footer-shell">
-        <div className="footer-callout sheen-card" onMouseMove={handleCardPointerMove}>
+        <div className="footer-callout sheen-card" onPointerMove={handleCardPointerMove}>
           <div className="footer-callout-copy">
             <span className="footer-callout-kicker">HAVE A QUESTION?</span>
             <h3>

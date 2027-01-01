@@ -4,6 +4,7 @@ let pendingFrame = 0;
 
 // Read the pointer position once per frame, even during fast mouse movement.
 export const handleCardPointerMove = (e) => {
+  if (e.pointerType !== 'mouse' || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const target = e.currentTarget;
   const clientX = e.clientX;
   const clientY = e.clientY;

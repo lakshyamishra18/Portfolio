@@ -48,7 +48,10 @@ export function useMagneticButtons() {
     }
 
     function move(event) {
-      if (!enabled.matches || event.pointerType !== 'mouse') return;
+      if (!enabled.matches || event.pointerType !== 'mouse') {
+        reset();
+        return;
+      }
       const next = nearestAction(event);
       if (active !== next?.action) reset();
       if (!next) return;
@@ -63,12 +66,14 @@ export function useMagneticButtons() {
     }
 
     document.addEventListener('pointermove', move, { passive: true });
+    document.addEventListener('touchstart', reset, { passive: true });
     document.addEventListener('pointerout', leave);
     window.addEventListener('scroll', reset, { passive: true });
     window.addEventListener('blur', reset);
     enabled.addEventListener('change', reset);
     return () => {
       document.removeEventListener('pointermove', move);
+      document.removeEventListener('touchstart', reset);
       document.removeEventListener('pointerout', leave);
       window.removeEventListener('scroll', reset);
       window.removeEventListener('blur', reset);

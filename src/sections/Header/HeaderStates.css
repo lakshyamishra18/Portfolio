@@ -291,8 +291,8 @@ header[data-scrolled='true'] {
   }
 }
 
-@media (pointer: coarse) {
-  .navigation .enhanced-nav-links .nav-pill-link,
+@media (any-pointer: coarse) {
+  .navigation.navigation--balanced .enhanced-nav-links .nav-pill-link,
   .navigation .theme-toggle {
     min-height: 44px;
   }

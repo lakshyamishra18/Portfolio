@@ -49,7 +49,7 @@ export const Approach = () => {
                   onPointerEnter={(event) => {
                     if (event.pointerType === 'mouse' && window.innerWidth > 1100) setActiveIndex(index);
                   }}
-                  onMouseMove={handleCardPointerMove}
+                  onPointerMove={handleCardPointerMove}
                 >
                   {isActive && (
                     <motion.span

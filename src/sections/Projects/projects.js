@@ -8,7 +8,7 @@ export const PROJECTS = [
     imageAlt: 'CropLift screen for sending a load to the mandi',
     statusLabel: 'In progress',
     summary:
-      'CropLift is a shared agricultural freight prototype that connects farmers with compatible shipments, optimises vehicle routes, and fairly distributes transport costs while improving vehicle utilisation and driver earnings.',
+      'CropLift helps farmers share a vehicle to transport their crops to nearby markets. It matches farmers travelling in the same direction, plans efficient routes, and fairly splits transport costs, helping farmers save money and drivers make better use of their vehicles.',
     tags: ['React', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'OR-Tools'],
     details: {
       subtitle: 'Shared agricultural freight and intelligent vehicle routing',
@@ -87,7 +87,7 @@ export const PROJECTS = [
     preview: 'compare',
     statusLabel: 'Still improving',
     summary:
-      'The site you’re on. It has light and dark themes, works on phone and laptop, and has a contact form that reaches my email.',
+      'I built this portfolio to share the thinking behind my projects. It’s also where I practise React, try out design ideas and learn from the things I have to rework.',
     tags: ['React', 'JavaScript', 'HTML', 'CSS', 'Vite', 'Motion', 'Lucide React', 'Formspree'],
     details: {
       overview: [

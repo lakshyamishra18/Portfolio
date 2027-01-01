@@ -84,7 +84,7 @@ export function Portrait({ theme, heroParallaxRef }) {
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            triggerOrbitBoost(e);
+            if (!e.repeat) triggerOrbitBoost(e);
           }
         }}
         onPointerMove={handleOrbitMove}
@@ -138,6 +138,7 @@ export function Portrait({ theme, heroParallaxRef }) {
 
         <span className="orbit-caption orbit-caption--centered">
           <span className="cipher-text">ALWAYS IN ORBIT</span>
+          <span className="orbit-touch-hint" aria-hidden="true">Tap for a pulse</span>
         </span>
       </div>
     </div>

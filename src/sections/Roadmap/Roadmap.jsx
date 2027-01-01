@@ -38,7 +38,7 @@ export const Roadmap = () => {
                   key={item.key}
                   className={`roadmap-card sheen-card ${isDeckActive ? 'is-mobile-deck-active' : ''}`}
                   onClick={() => window.innerWidth <= 1100 ? showCard(index) : setActiveIndex(index)}
-                  onMouseMove={handleCardPointerMove}
+                  onPointerMove={handleCardPointerMove}
                 >
                   <div className="card-inner">
                     <div className="roadmap-card-top">

@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { ArrowUpRight, CheckCircle2, Plus, Store, Truck, Wheat } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, CheckCircle2, Plus, Store, Truck, Wheat } from 'lucide-react';
 import { handleCardPointerMove } from '../../utils/cardSpotlight.js';
 import { GithubMark } from '../../components/SocialIcons.jsx';
 import { ThemeComparison } from './ThemeComparison.jsx';
@@ -7,14 +7,29 @@ import { ThemeComparison } from './ThemeComparison.jsx';
 export function ProjectCard({ project }) {
   const [expanded, setExpanded] = useState(false);
   const [topic, setTopic] = useState(null);
+  const detailsToggle = useRef(null);
   const activeHeading = useRef(null);
   const blocks = [...project.details.overview, ...project.details.story];
 
   useLayoutEffect(() => {
     if (topic && activeHeading.current) {
-      activeHeading.current.scrollIntoView({ block: 'start', behavior: 'instant' });
+      const heading = activeHeading.current;
+      const bounds = heading.getBoundingClientRect();
+      const headerHeight = document.querySelector('.site-header')?.offsetHeight ?? 0;
+      if (bounds.top < headerHeight || bounds.bottom > window.innerHeight) {
+        heading.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
     }
   }, [topic]);
+
+  function closeFromEnd(toggle) {
+    toggle.focus({ preventScroll: true });
+    const bounds = toggle.getBoundingClientRect();
+    const headerHeight = document.querySelector('.site-header')?.offsetHeight ?? 0;
+    if (bounds.top < headerHeight || bounds.bottom > window.innerHeight) {
+      toggle.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }
 
   function toggleDetails() {
     setExpanded(!expanded);
@@ -26,7 +41,7 @@ export function ProjectCard({ project }) {
       className="project-card sheen-card"
       data-expanded={String(expanded)}
       aria-labelledby={`${project.id}-project-title`}
-      onMouseMove={handleCardPointerMove}
+      onPointerMove={handleCardPointerMove}
     >
       {project.preview === 'compare' ? <ThemeComparison /> : <ProjectPreview project={project} />}
 
@@ -50,6 +65,7 @@ export function ProjectCard({ project }) {
         <div className="project-actions">
           <span className="magnetic-hit">
             <button
+              ref={detailsToggle}
               className="project-toggle animated-btn magnetic-action"
               type="button"
               data-cursor-label={expanded ? 'Less' : 'More'}
@@ -123,15 +139,42 @@ export function ProjectCard({ project }) {
                           ))}
                         </ul>
                       )}
+                      <CloseArrow
+                        label={title}
+                        onClick={() => {
+                          closeFromEnd(activeHeading.current);
+                          setTopic(null);
+                        }}
+                      />
                     </div>
                   </div>
                 </div>
               );
             })}
           </div>
+          <CloseArrow
+            label={project.title + ' details'}
+            onClick={() => {
+              closeFromEnd(detailsToggle.current);
+              toggleDetails();
+            }}
+          />
         </div>
       </div>
     </article>
+  );
+}
+
+function CloseArrow({ label, onClick }) {
+  return (
+    <button
+      type="button"
+      className="project-close-arrow"
+      aria-label={'Close ' + label}
+      onClick={onClick}
+    >
+      <ArrowUp size={20} aria-hidden="true" />
+    </button>
   );
 }
 

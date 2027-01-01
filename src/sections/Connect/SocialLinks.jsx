@@ -44,6 +44,7 @@ export function SocialLinks() {
             <span className="social-icon-inner">
               <SocialIcon />
             </span>
+            <span className="social-link-label" aria-hidden="true">{profile.label}</span>
           </a>
         );
       })}

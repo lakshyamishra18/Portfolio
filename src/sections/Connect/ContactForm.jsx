@@ -133,6 +133,7 @@ export function ContactForm({ nameInputRef }) {
 
   let sendLabel = 'Hold to send message';
   if (isSubmitting) sendLabel = 'Sending…';
+  else if (confirmation === 'holding') sendLabel = 'Keep holding…';
   else if (confirmation === 'ready') sendLabel = 'Release to send';
   else if (confirmation === 'keyboard') sendLabel = 'Press again to send';
 
@@ -144,7 +145,7 @@ export function ContactForm({ nameInputRef }) {
       noValidate
       aria-busy={isSubmitting}
       onSubmit={(event) => event.preventDefault()}
-      onMouseMove={handleCardPointerMove}
+      onPointerMove={handleCardPointerMove}
     >
       <div className="form-heading">
         <p className="form-kicker">DIRECT MESSAGE</p>

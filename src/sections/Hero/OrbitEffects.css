@@ -51,6 +51,28 @@
   border: 0 !important;
 }
 
+.orbit-touch-hint {
+  display: none;
+}
+
+@media (max-width: 1100px), (hover: none), (any-pointer: coarse) {
+  .orbit-caption--centered .cipher-text {
+    display: none;
+  }
+
+  .orbit-caption--centered .orbit-touch-hint {
+    display: inline;
+    line-height: 18px;
+    font-size: 13px;
+    letter-spacing: 0;
+    color: var(--polish-accent);
+  }
+
+  .identity.identity--aperture .orbit-caption--centered {
+    opacity: 1;
+  }
+}
+
 .orbit-caption--centered::before,
 .orbit-caption--centered::after {
   content: '';
@@ -103,8 +125,7 @@
   transition: box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
-.orbit-stage .avatar-photo,
-.identity.identity--aperture:hover .avatar-photo {
+.orbit-stage .avatar-photo {
   transform: none !important;
   transition: opacity 0.2s ease !important;
   image-rendering: auto !important;

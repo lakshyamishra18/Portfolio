@@ -19,7 +19,7 @@ export const ABOUT_FACTS = [
     key: 'university',
     label: 'UNIVERSITY',
     value: 'GLA University',
-    detail: 'Mathura, India · Class of 2029',
+    detail: 'Greater Noida campus',
     icon: Building2,
   },
   {

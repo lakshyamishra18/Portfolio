@@ -44,6 +44,7 @@ export function useCarousel(itemCount) {
 
   function startDrag(event) {
     requested.current = null;
+    endDrag();
     if (event.touches.length !== 1 || window.innerWidth > 1100) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const touch = event.touches[0];
@@ -53,14 +54,18 @@ export function useCarousel(itemCount) {
   function stretchEdge(event) {
     const start = drag.current;
     const deck = containerRef.current;
-    if (!start || event.touches.length !== 1) return;
+    if (!start || !deck || event.touches.length !== 1) return;
     const dx = event.touches[0].clientX - start.x;
     const dy = event.touches[0].clientY - start.y;
-    if (Math.abs(dx) <= Math.abs(dy)) return;
+    if (Math.abs(dx) <= Math.abs(dy)) {
+      deck.style.removeProperty('--edge-pull');
+      return;
+    }
     const atEnd = deck.scrollLeft >= deck.scrollWidth - deck.clientWidth - 1;
     const pulling = (dx > 0 && deck.scrollLeft <= 0) || (dx < 0 && atEnd);
     const distance = pulling ? Math.sign(dx) * Math.min(24, Math.abs(dx) * 0.2) : 0;
-    deck.style.setProperty('--edge-pull', distance + 'px');
+    if (distance) deck.style.setProperty('--edge-pull', distance + 'px');
+    else deck.style.removeProperty('--edge-pull');
   }
 
   function endDrag() {

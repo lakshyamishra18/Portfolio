@@ -90,7 +90,7 @@
   opacity: 0;
   z-index: 3;
   cursor: ew-resize;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
 
 .project-showcase:has(.comparison-range:focus-visible) .comparison-divider > span {
@@ -159,7 +159,7 @@
   from { opacity: 0.45; }
 }
 
-@media (pointer: coarse) {
+@media (max-width: 1100px), (hover: none), (any-pointer: coarse) {
   .showcase-preset-bar button {
     min-height: 44px !important;
     min-width: 46px;

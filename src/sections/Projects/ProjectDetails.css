@@ -57,7 +57,7 @@
   font-weight: 700;
 }
 
-.project-topics button {
+.project-topics h4 button {
   display: flex;
   scroll-margin-top: 14px;
   align-items: center;
@@ -73,7 +73,7 @@
   font: inherit;
 }
 
-.project-topics button:active {
+.project-topics h4 button:active {
   scale: 0.97;
 }
 
@@ -99,6 +99,10 @@
 .project-topic > div {
   overflow: hidden;
   min-height: 0;
+}
+
+.project-topic p,
+.project-topic ul {
   max-width: 74ch;
 }
 
@@ -110,8 +114,37 @@
   margin-top: 12px;
 }
 
-.project-topic > div > :last-child {
+.project-topic > div > :last-child:not(.project-close-arrow) {
   margin-bottom: 18px;
+}
+
+.project-close-arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 14px auto 0;
+  padding: 0;
+  border: 1px solid var(--polish-accent-border);
+  border-radius: 50%;
+  background: var(--polish-accent-soft);
+  color: var(--polish-accent);
+  touch-action: manipulation;
+}
+
+.project-close-arrow:active {
+  scale: 0.97;
+}
+
+.project-topic .project-close-arrow {
+  display: none;
+}
+
+@media (any-pointer: coarse), (pointer: coarse) {
+  .project-topic .project-close-arrow {
+    display: grid;
+    margin-bottom: 10px;
+  }
 }
 
 .project-topic ul {
@@ -142,24 +175,24 @@
     line-height: 1.55;
   }
 
-  .project-topics button {
+  .project-topics h4 button {
     min-height: 50px;
   }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .project-topics button:hover {
+  .project-topics h4 button:hover {
     color: var(--polish-accent);
   }
 }
 
 .project-toggle-icon,
-.project-topics button svg {
+.project-topics h4 button svg {
   transition: transform 0.26s ease-in-out;
 }
 
 .project-toggle[aria-expanded='true'] .project-toggle-icon,
-.project-topics button[aria-expanded='true'] svg {
+.project-topics h4 button[aria-expanded='true'] svg {
   transform: rotate(45deg);
 }
 
