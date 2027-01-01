@@ -3,13 +3,9 @@ import { flushSync } from 'react-dom';
 import { useImagePreload } from './useImagePreload.js';
 
 export function useTheme() {
-  const [theme, setThemeState] = useState(() => {
-    try {
-      return localStorage.getItem('lakshya-theme') === 'light' ? 'light' : 'dark';
-    } catch {
-      return 'dark';
-    }
-  });
+  const [theme, setThemeState] = useState(() =>
+    document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
+  );
 
   const activeReveal = useRef(null);
   const requestedTheme = useRef(theme);
@@ -20,7 +16,7 @@ export function useTheme() {
     document.documentElement.dataset.theme = nextTheme;
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', nextTheme === 'dark' ? '#071936' : '#eaf1ff');
+      metaTheme.setAttribute('content', nextTheme === 'dark' ? '#071936' : '#e3ecff');
     }
     if (persist) {
       try {
@@ -76,6 +72,8 @@ export function useTheme() {
       }
     });
     activeReveal.current = transition;
+    // Resizing or switching again can cancel the reveal before it starts.
+    transition.ready.catch(() => {});
     function finish() {
       if (activeReveal.current !== transition) return;
       activeReveal.current = null;

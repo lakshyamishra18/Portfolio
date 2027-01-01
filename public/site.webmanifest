@@ -4,8 +4,8 @@
   "description": "Projects and skills of Lakshya Mishra, a first-year B.Tech CSE (AI) student at CBSOT, GLA University.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0B2853",
-  "theme_color": "#0B2853",
+  "background_color": "#e3ecff",
+  "theme_color": "#e3ecff",
   "icons": [
     {
       "src": "/assets/favicon.svg",
