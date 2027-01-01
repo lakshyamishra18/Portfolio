@@ -1,0 +1,48 @@
+/* The page reveals from the pressed control. The switch stays above the circle. */
+.theme-reveal .theme-toggle,
+.theme-reveal .mobile-theme-toggle {
+  view-transition-name: theme-control;
+}
+
+.theme-reveal .theme-toggle[aria-checked] .theme-toggle-thumb {
+  view-transition-name: theme-thumb;
+  animation: none;
+  transition: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-new(theme-control),
+::view-transition-new(theme-thumb) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: reveal-theme 520ms cubic-bezier(0.32, 0.12, 0.28, 1) both;
+}
+
+@keyframes reveal-theme {
+  from { clip-path: circle(0px at var(--reveal-origin)); }
+  to { clip-path: circle(calc(var(--reveal-radius) + 2px) at var(--reveal-origin)); }
+}
+
+::view-transition-group(theme-control) {
+  z-index: 1;
+  animation-duration: 240ms;
+}
+
+::view-transition-group(theme-thumb) {
+  z-index: 2;
+  animation-duration: 240ms;
+  animation-timing-function: ease-in-out;
+}
+
+::view-transition-old(theme-control),
+::view-transition-old(theme-thumb) {
+  display: none;
+}
+
+::view-transition-new(theme-thumb) {
+  animation: squash-right 240ms ease-in-out;
+}

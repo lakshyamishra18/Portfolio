@@ -1,6 +1,7 @@
 /* The order matters. Section rules build on the global styles above them. */
 
 @import './theme.css';
+@import './themeTransition.css';
 @import './base.css';
 @import './motion.css';
 @import './buttons.css';
