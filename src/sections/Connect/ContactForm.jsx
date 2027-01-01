@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { LoaderCircle } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { EASE_OUT, handleCardPointerMove } from '../../utils/cardSpotlight.js';
+import { SOCIAL_PROFILES } from '../../data/socialProfiles.js';
 import { sendMessage, validateField } from './contact.js';
 
+const emailLink = SOCIAL_PROFILES.find((profile) => profile.key === 'email').href;
 const HOLD_MS = 750;
 const EMPTY_FIELDS = { name: '', email: '', message: '' };
 
@@ -12,7 +14,6 @@ export function ContactForm({ nameInputRef }) {
   const { name, email, message } = fields;
   const [honeypot, setHoneypot] = useState('');
   const [errors, setErrors] = useState({});
-  const [touched, setTouched] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitPulse, setSubmitPulse] = useState(false);
   const [formStatus, setFormStatus] = useState(null);
@@ -20,8 +21,6 @@ export function ContactForm({ nameInputRef }) {
   const hold = useRef(null);
   const holdTimer = useRef(null);
   const sending = useRef(false);
-
-
   const emailInputRef = useRef(null);
   const messageInputRef = useRef(null);
   const pulseTimer = useRef(null);
@@ -39,12 +38,15 @@ export function ContactForm({ nameInputRef }) {
   const handleFieldChange = (fieldName, value) => {
     cancelConfirmation();
     setFields((prev) => ({ ...prev, [fieldName]: value }));
-
-    if (touched[fieldName]) {
-      const err = validateField(fieldName, value);
-      setErrors((prev) => ({ ...prev, [fieldName]: err }));
-    }
+    setErrors((prev) => ({ ...prev, [fieldName]: '' }));
+    setFormStatus(null);
   };
+
+  function handleBlur(event) {
+    if (sending.current) return;
+    const { name, value } = event.currentTarget;
+    setErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
+  }
 
   function cancelConfirmation() {
     clearTimeout(holdTimer.current);
@@ -59,7 +61,6 @@ export function ContactForm({ nameInputRef }) {
     const emailError = validateField('email', email);
     const messageError = validateField('message', message);
 
-    setTouched({ name: true, email: true, message: true });
     setErrors({ name: nameError, email: emailError, message: messageError });
 
     if (nameError) nameInputRef.current?.focus();
@@ -95,7 +96,7 @@ export function ContactForm({ nameInputRef }) {
   }
 
   function confirmWithKeyboard(event) {
-    if (event.detail !== 0 || !validate()) return;
+    if (event.detail !== 0 || hold.current || !validate()) return;
     if (confirmation === 'keyboard') submitMessage();
     else setConfirmation('keyboard');
   }
@@ -115,7 +116,6 @@ export function ContactForm({ nameInputRef }) {
       });
       pulseButton();
       setFields(EMPTY_FIELDS);
-      setTouched({});
       setErrors({});
     } catch (error) {
       const isAbort = error instanceof Error && error.name === 'AbortError';
@@ -166,6 +166,8 @@ export function ContactForm({ nameInputRef }) {
             value={name}
             aria-invalid={Boolean(errors.name)}
             aria-describedby="name-error"
+            readOnly={isSubmitting}
+            onBlur={handleBlur}
             onChange={(e) => handleFieldChange('name', e.target.value)}
           />
           <span className="field-error" id="name-error" hidden={!errors.name}>
@@ -187,6 +189,8 @@ export function ContactForm({ nameInputRef }) {
             value={email}
             aria-invalid={Boolean(errors.email)}
             aria-describedby="email-error"
+            readOnly={isSubmitting}
+            onBlur={handleBlur}
             onChange={(e) => handleFieldChange('email', e.target.value)}
           />
           <span className="field-error" id="email-error" hidden={!errors.email}>
@@ -208,6 +212,8 @@ export function ContactForm({ nameInputRef }) {
           value={message}
           aria-invalid={Boolean(errors.message)}
           aria-describedby="message-error"
+          readOnly={isSubmitting}
+          onBlur={handleBlur}
           onChange={(e) => handleFieldChange('message', e.target.value)}
         />
         <span className="field-error" id="message-error" hidden={!errors.message}>
@@ -241,7 +247,9 @@ export function ContactForm({ nameInputRef }) {
           }}
           onPointerUp={releaseHold}
           onPointerCancel={cancelConfirmation}
-          onLostPointerCapture={cancelConfirmation}
+          onLostPointerCapture={(event) => {
+            if (hold.current?.id === event.pointerId) cancelConfirmation();
+          }}
           onBlur={cancelConfirmation}
           onKeyDown={(event) => {
             if (event.key === 'Escape') cancelConfirmation();
@@ -276,6 +284,9 @@ export function ContactForm({ nameInputRef }) {
             transition={{ duration: 0.26, ease: EASE_OUT }}
           >
             {formStatus.message}
+            {formStatus.kind === 'error' && (
+              <> Or email <a href={emailLink}>{emailLink.slice(7)}</a>.</>
+            )}
           </motion.p>
         )}
       </AnimatePresence>

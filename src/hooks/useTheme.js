@@ -12,8 +12,10 @@ export function useTheme() {
   });
 
   const activeReveal = useRef(null);
+  const requestedTheme = useRef(theme);
 
   const commitTheme = useCallback((nextTheme, persist = true) => {
+    requestedTheme.current = nextTheme;
     setThemeState(nextTheme);
     document.documentElement.dataset.theme = nextTheme;
     const metaTheme = document.querySelector('meta[name="theme-color"]');
@@ -39,6 +41,7 @@ export function useTheme() {
         event.key === 'lakshya-theme' &&
         (event.newValue === 'dark' || event.newValue === 'light')
       ) {
+        activeReveal.current?.skipTransition();
         commitTheme(event.newValue, false);
       }
     };
@@ -50,7 +53,7 @@ export function useTheme() {
   }, [commitTheme]);
 
   const toggleTheme = useCallback((event) => {
-    const nextTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    const nextTheme = requestedTheme.current === 'light' ? 'dark' : 'light';
     const root = document.documentElement;
     activeReveal.current?.skipTransition();
     if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -58,6 +61,7 @@ export function useTheme() {
       return;
     }
 
+    requestedTheme.current = nextTheme;
     const rect = event.currentTarget.getBoundingClientRect();
     const x = rect.left + rect.width / 2;
     const y = rect.top + rect.height / 2;
@@ -67,7 +71,9 @@ export function useTheme() {
     root.classList.add('theme-reveal');
 
     const transition = document.startViewTransition(() => {
-      flushSync(() => commitTheme(nextTheme));
+      if (activeReveal.current === transition && requestedTheme.current === nextTheme) {
+        flushSync(() => commitTheme(nextTheme));
+      }
     });
     activeReveal.current = transition;
     function finish() {

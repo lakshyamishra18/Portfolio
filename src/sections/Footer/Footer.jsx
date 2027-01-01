@@ -4,11 +4,11 @@ import { SOCIAL_PROFILES } from '../../data/socialProfiles.js';
 import { handleCardPointerMove } from '../../utils/cardSpotlight.js';
 import { FOOTER_EXPLORE_LINKS } from './footerLinks.js';
 
-export const Footer = ({ theme, onToggleTheme, onFocusContactForm }) => {
+export const Footer = ({ inert, theme, onToggleTheme, onFocusContactForm }) => {
   const externalProfiles = SOCIAL_PROFILES.filter((p) => p.external);
 
   return (
-    <footer className="site-footer">
+    <footer inert={inert} className="site-footer">
       <div className="container footer-shell">
         <div className="footer-callout sheen-card" onMouseMove={handleCardPointerMove}>
           <div className="footer-callout-copy">

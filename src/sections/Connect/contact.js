@@ -32,8 +32,9 @@ export async function sendMessage({ name, email, message }) {
       signal: controller.signal,
     });
 
-    const result = await response.json().catch(() => ({}));
-    if (!response.ok || result.ok === false) {
+    if (!response.ok) throw new Error('delivery-failed');
+    const result = await response.json();
+    if (result?.ok !== true) {
       throw new Error('delivery-failed');
     }
   } finally {

@@ -144,8 +144,10 @@ export function useScrollEffects() {
 
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     const navigation = navRef.current;
-    const navObserver = new ResizeObserver(() => updateNavigation(navigation, lastSection));
-    navObserver.observe(navigation);
+    const navObserver = navigation && typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(() => updateNavigation(navigation, lastSection))
+      : null;
+    navObserver?.observe(navigation);
     window.addEventListener('resize', onResize);
     window.addEventListener('hashchange', onHashChange);
     reducedMotion.addEventListener('change', onResize);
@@ -153,7 +155,7 @@ export function useScrollEffects() {
 
     return () => {
       observer?.disconnect();
-      navObserver.disconnect();
+      navObserver?.disconnect();
       cancelAnimationFrame(frameId);
       clearTimeout(hashTimer);
       window.removeEventListener('scroll', scheduleUpdate);

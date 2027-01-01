@@ -113,6 +113,11 @@
   overflow-wrap: anywhere;
 }
 
+.form-status a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .form-status[data-kind='error'] {
   color: var(--error);
 }

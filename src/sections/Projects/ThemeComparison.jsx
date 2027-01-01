@@ -47,12 +47,12 @@ export function ThemeComparison() {
 
   const loading = lightLoaded === null || darkLoaded === null;
   const bothFailed = lightLoaded === false && darkLoaded === false;
-  let singleTheme;
-  if (lightLoaded && !darkLoaded) singleTheme = 'light';
-  if (darkLoaded && !lightLoaded) singleTheme = 'dark';
+  const singleTheme = !loading && !bothFailed && lightLoaded !== darkLoaded
+    ? (lightLoaded ? 'light' : 'dark')
+    : undefined;
 
   return (
-    <div className="project-media" data-cursor-label="Drag">
+    <div className="project-media" data-cursor-label={loading || singleTheme || bothFailed ? undefined : "Drag"}>
       <div className="project-placeholder" hidden={!bothFailed}>
         <PlaceholderImageIcon />
         <strong>Project preview</strong>
@@ -108,7 +108,7 @@ export function ThemeComparison() {
           </span>
         </span>
 
-        <div className="showcase-preset-bar" role="group" aria-label="Theme split presets">
+        <div hidden={Boolean(singleTheme)} className="showcase-preset-bar" role="group" aria-label="Theme split presets">
           <button
             type="button"
             data-cursor-label="View"

@@ -79,7 +79,10 @@ export const Header = ({
       }
 
       if (!menuOpen || event.key !== 'Tab') return;
-      const controls = navRef.current.querySelectorAll('a[href], button:not(:disabled)');
+      const controls = Array.from(
+        navRef.current.querySelectorAll('a[href], button:not(:disabled)'),
+      ).filter((control) => control.getClientRects().length > 0);
+      if (!controls.length) return;
       const first = controls[0];
       const last = controls[controls.length - 1];
       const active = document.activeElement;
@@ -123,7 +126,7 @@ export const Header = ({
   return (
     <header ref={headerRef} className="site-header enhanced-header" data-scrolled="false">
       <div className="container navigation navigation--balanced">
-        <div className="nav-zone-brand">
+        <div className="nav-zone-brand" inert={menuOpen}>
           <Brand />
         </div>
 
@@ -165,7 +168,7 @@ export const Header = ({
               type="button"
               data-cursor-label="Info"
               aria-expanded={resumePopoverOpen}
-              aria-haspopup="dialog"
+              onBlur={() => setResumePopoverOpen(false)}
               onClick={handleToggleResumePopover}
             >
               <span className="drawer-link-index mobile-only" aria-hidden="true">
@@ -196,10 +199,10 @@ export const Header = ({
           </div>
 
           <NavLink item={CONNECT_LINK} index={NAV_ITEMS.length + 1} onClose={closeMenu} />
-          <DrawerFooter theme={theme} onToggleTheme={onToggleTheme} onClose={closeMenu} />
+          <DrawerFooter theme={theme} onToggleTheme={onToggleTheme} onClose={closeAndRestoreFocus} />
         </nav>
 
-        <div className="navigation-actions nav-zone-actions">
+        <div className="navigation-actions nav-zone-actions" inert={menuOpen}>
           <ThemeButtons
             theme={theme}
             onToggleTheme={onToggleTheme}

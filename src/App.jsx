@@ -47,7 +47,7 @@ export default function App() {
         <InteractiveCursor />
         <ScrollProgressBar progressBarRef={progressBarRef} />
 
-        <a className="skip-link" href="#main">
+        <a inert={menuOpen} className="skip-link" href="#main">
           Skip to content
         </a>
 
@@ -62,7 +62,7 @@ export default function App() {
 
         <SectionDivider />
 
-        <main id="main">
+        <main id="main" inert={menuOpen}>
           <Hero theme={theme} heroCopyRef={heroCopyRef} heroParallaxRef={heroParallaxRef} />
           <SectionDivider />
 
@@ -86,7 +86,7 @@ export default function App() {
 
         <SectionDivider />
 
-        <Footer theme={theme} onToggleTheme={toggleTheme} onFocusContactForm={focusContactForm} />
+        <Footer inert={menuOpen} theme={theme} onToggleTheme={toggleTheme} onFocusContactForm={focusContactForm} />
 
         <ScrollRing {...ringRefs} hidden={menuOpen} />
       </div>
