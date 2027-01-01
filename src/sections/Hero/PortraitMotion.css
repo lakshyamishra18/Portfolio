@@ -89,12 +89,6 @@
   z-index: 2;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .identity.identity--aperture:hover .avatar-photo {
-    transform: scale(1.07) !important;
-  }
-}
-
 .orbit-caption.orbit-caption--centered {
   padding: 0;
   margin-top: 2px;
